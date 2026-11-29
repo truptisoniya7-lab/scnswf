@@ -257,18 +257,20 @@ export default function Programs() {
                 <span>Ground-Level Health & Social Interventions · Odisha</span>
               </span>
 
-              {/* API Connection Indicator */}
-              <span
-                className="inline-flex items-center gap-1.5 text-xs px-2.5 py-1 rounded-full border font-mono"
-                style={{
-                  background: isError ? "rgba(239, 68, 68, 0.2)" : "rgba(34, 197, 94, 0.2)",
-                  borderColor: isError ? "rgba(239, 68, 68, 0.4)" : "rgba(34, 197, 94, 0.4)",
-                  color: isError ? "#fca5a5" : "#86efac",
-                }}
-              >
-                <Wifi size={12} className={isFetching ? "animate-pulse" : ""} />
-                {isLoading ? "Connecting to API…" : isError ? "Using Local Cache" : "Live API Connected"}
-              </span>
+              {/* API Connection Indicator (hidden once connected) */}
+              {(isLoading || isError) && (
+                <span
+                  className="inline-flex items-center gap-1.5 text-xs px-2.5 py-1 rounded-full border font-mono"
+                  style={{
+                    background: isError ? "rgba(239, 68, 68, 0.2)" : "rgba(34, 197, 94, 0.2)",
+                    borderColor: isError ? "rgba(239, 68, 68, 0.4)" : "rgba(34, 197, 94, 0.4)",
+                    color: isError ? "#fca5a5" : "#86efac",
+                  }}
+                >
+                  <Wifi size={12} className={isFetching ? "animate-pulse" : ""} />
+                  {isLoading ? "Connecting to API…" : "Using Local Cache"}
+                </span>
+              )}
             </div>
 
             <h1 className="font-display text-4xl sm:text-5xl font-extrabold text-white leading-tight mb-4">

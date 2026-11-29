@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from "framer-motion"
 import { ImagePlaceholder } from "../components/ui/ImagePlaceholder"
 import {
   Camera, Filter, X, ChevronLeft, ChevronRight,
-  ExternalLink, Calendar, ShieldCheck, ZoomIn, Wifi
+  ExternalLink, Calendar, ShieldCheck, ZoomIn
 } from "lucide-react"
 import { useGalleryAlbums } from "../hooks/useGallery"
 
@@ -305,11 +305,6 @@ export default function Gallery() {
               <Camera size={14} className="text-amber-300" />
               <span>Documented Activities & Campaigns</span>
             </span>
-            {apiAlbumsResponse?.data && (
-              <span className="inline-flex items-center gap-1.5 text-xs px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 font-mono">
-                <Wifi size={12} /> Live Albums API
-              </span>
-            )}
           </div>
           <h1 className="font-display text-4xl sm:text-5xl font-extrabold mb-4">
             Visual <span className="text-gradient">Gallery</span>

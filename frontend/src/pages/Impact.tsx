@@ -4,7 +4,7 @@ import { Link } from "react-router-dom"
 import {
   Heart, Users, MapPin, ArrowRight,
   TrendingUp, FileText, ChevronRight,
-  Stethoscope, ShieldCheck, CheckCircle2, Wifi
+  Stethoscope, ShieldCheck, CheckCircle2
 } from "lucide-react"
 import {
   PieChart, Pie, Cell, ResponsiveContainer, Tooltip, Legend
@@ -133,12 +133,6 @@ export default function Impact() {
                     <TrendingUp size={14} className="text-amber-300" />
                     <span>Transparent Grassroots Accountability</span>
                   </span>
-
-                  {apiMetrics && apiMetrics.length > 0 && (
-                    <span className="inline-flex items-center gap-1.5 text-xs px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 font-mono">
-                      <Wifi size={12} /> Live API Metrics
-                    </span>
-                  )}
                 </div>
 
                 <h1 className="font-display text-4xl sm:text-5xl font-extrabold text-white leading-tight mb-4">

@@ -3,7 +3,7 @@ import { motion } from "framer-motion"
 import {
   Heart, MapPin, ArrowLeft, Activity,
   Baby, GraduationCap, HandHeart,
-  Stethoscope, CheckCircle2, ShieldCheck, Wifi
+  Stethoscope, CheckCircle2, ShieldCheck
 } from "lucide-react"
 import { ImagePlaceholder } from "../components/ui/ImagePlaceholder"
 import { useProgramDetail, useProgramServices } from "../hooks/usePrograms"
@@ -180,12 +180,6 @@ export default function ProgramDetail() {
             >
               {tag}
             </span>
-
-            {apiProgram && (
-              <span className="inline-flex items-center gap-1.5 text-xs px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 font-mono">
-                <Wifi size={12} /> Live API Synced
-              </span>
-            )}
           </div>
 
           <h1 className="font-display text-3xl sm:text-4xl md:text-5xl font-extrabold text-white mb-4">
