@@ -17,7 +17,7 @@ const API_BASE = isLocalhost
 export const apiClient = axios.create({
   baseURL: API_BASE,
   headers: { 'Content-Type': 'application/json' },
-  timeout: 15000,
+  timeout: 65000,
 })
 
 // Request interceptor — attach JWT for admin routes
