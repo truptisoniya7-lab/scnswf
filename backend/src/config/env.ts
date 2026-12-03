@@ -31,6 +31,7 @@ const envSchema = z.object({
   // HTTPS-based Email API (bypasses Render/cloud free tier SMTP port 465/587 blocks)
   RESEND_API_KEY: z.string().optional(),
   BREVO_API_KEY: z.string().optional(),
+  BREVO_FROM: z.string().email().optional(),
 });
 
 const parseEnv = () => {

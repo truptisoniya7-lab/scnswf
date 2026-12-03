@@ -97,6 +97,10 @@ class EmailService {
 
     // 2. Brevo HTTPS REST API (Port 443)
     if (env.BREVO_API_KEY) {
+      const configuredSmtpFrom = env.SMTP_FROM || '';
+      const smtpSenderEmail = configuredSmtpFrom.match(/<([^>]+)>/)?.[1] || configuredSmtpFrom;
+      const brevoSender = env.BREVO_FROM || smtpSenderEmail || 'info@scnswf.org';
+
       try {
         const res = await fetch('https://api.brevo.com/v3/smtp/email', {
           method: 'POST',
@@ -105,7 +109,7 @@ class EmailService {
             'Content-Type': 'application/json',
           },
           body: JSON.stringify({
-            sender: { email: env.SMTP_FROM || 'info@scnswf.org', name: 'SCNSWF' },
+            sender: { email: brevoSender, name: 'SCNSWF' },
             to: [{ email: toEmail }],
             subject,
             textContent: text,
@@ -117,11 +121,20 @@ class EmailService {
           console.log(`✅ [EmailService:Brevo] Email delivered via HTTPS to ${toEmail}`);
           return { success: true };
         } else {
-          const errData = await res.text().catch(() => '');
-          console.error(`❌ [EmailService:Brevo] Error:`, errData);
+          const errData: any = await res.json().catch(() => ({}));
+          const providerMessage = typeof errData?.message === 'string' ? errData.message : 'Request rejected';
+          console.error(`❌ [EmailService:Brevo] HTTP ${res.status}:`, JSON.stringify(errData).slice(0, 1000));
+          return {
+            success: false,
+            error: `Brevo rejected the email (HTTP ${res.status}): ${providerMessage}`,
+          };
         }
       } catch (err: any) {
         console.error('❌ [EmailService:Brevo] Exception:', err.message);
+        return {
+          success: false,
+          error: 'Could not reach Brevo. Check Render outbound HTTPS access and the backend logs.',
+        };
       }
     }
 
@@ -158,7 +171,7 @@ class EmailService {
 
     return {
       success: false,
-      error: 'No email service configured. Please provide SMTP credentials or RESEND_API_KEY in server environment.',
+      error: 'No email service configured. Provide BREVO_API_KEY, RESEND_API_KEY, or SMTP credentials in the server environment.',
     };
   }
 
