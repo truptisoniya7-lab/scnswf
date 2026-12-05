@@ -43,7 +43,7 @@ export const FilterBar: React.FC<FilterBarProps> = ({
               value={searchValue || ''}
               onChange={(e) => onSearchChange(e.target.value)}
               placeholder={searchPlaceholder}
-              className="w-full rounded-lg border border-white/10 bg-[#081f15] py-2 pl-9 pr-3 text-xs sm:text-sm text-zinc-100 placeholder-zinc-500 focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500/40 transition-colors"
+              className="w-full rounded-lg border border-zinc-800 bg-[#131720] py-2 pl-9 pr-3 text-xs sm:text-sm text-zinc-100 placeholder-zinc-500 focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500/30 transition-colors"
             />
           </div>
         )}
@@ -56,11 +56,11 @@ export const FilterBar: React.FC<FilterBarProps> = ({
               value={dd.value}
               onChange={(e) => dd.onChange(e.target.value)}
               aria-label={dd.label}
-              className="rounded-lg border border-white/10 bg-[#081f15] px-3 py-2 text-xs sm:text-sm text-zinc-200 focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500/40 transition-colors cursor-pointer"
+              className="rounded-lg border border-zinc-800 bg-[#131720] px-3 py-2 text-xs sm:text-sm text-zinc-200 focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500/30 transition-colors cursor-pointer"
             >
               <option value="">{dd.label}: All</option>
               {dd.options.map((opt) => (
-                <option key={opt.value} value={opt.value} className="bg-[#081f15] text-white">
+                <option key={opt.value} value={opt.value} className="bg-[#131720] text-white">
                   {opt.label}
                 </option>
               ))}

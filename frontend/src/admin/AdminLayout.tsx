@@ -44,7 +44,7 @@ export default function AdminLayout() {
   const currentTitle = getPageTitle(location.pathname);
 
   return (
-    <div className="min-h-screen bg-[#04140c] text-zinc-100 flex font-sans antialiased selection:bg-emerald-500 selection:text-slate-950">
+    <div className="min-h-screen bg-[#090B0F] text-zinc-100 flex font-sans antialiased selection:bg-emerald-500 selection:text-slate-950">
       {/* Sidebar */}
       <AdminSidebar
         isCollapsed={isCollapsed}

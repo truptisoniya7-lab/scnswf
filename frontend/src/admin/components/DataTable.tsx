@@ -49,12 +49,12 @@ export function DataTable<T extends { id?: string | number }>({
   const totalPages = total ? Math.max(1, Math.ceil(total / pageSize)) : 1;
 
   return (
-    <div className="flex flex-col rounded-xl border border-white/[0.08] bg-[#081f15] overflow-hidden shadow-sm">
+    <div className="flex flex-col rounded-xl border border-zinc-800/90 bg-[#131720] overflow-hidden shadow-sm">
       {/* Table Container with Horizontal Scroll for Mobile */}
       <div className="overflow-x-auto min-w-full">
         <table className="w-full text-left text-sm text-zinc-200">
           {/* Sticky Header */}
-          <thead className="sticky top-0 z-10 border-b border-white/[0.08] bg-[#061911] text-[11px] uppercase tracking-wider text-zinc-400 font-semibold">
+          <thead className="sticky top-0 z-10 border-b border-zinc-800 bg-[#181D27] text-[11px] uppercase tracking-wider text-zinc-400 font-semibold">
             <tr>
               {columns.map((col, idx) => {
                 const isSortable = Boolean(col.sortKey && onSort);
@@ -93,7 +93,7 @@ export function DataTable<T extends { id?: string | number }>({
             </tr>
           </thead>
 
-          <tbody className="divide-y divide-white/[0.06]">
+          <tbody className="divide-y divide-zinc-800/70">
             {isLoading ? (
               // Loading Skeleton Rows
               Array.from({ length: 5 }).map((_, rIdx) => (
@@ -101,8 +101,8 @@ export function DataTable<T extends { id?: string | number }>({
                   {columns.map((_, cIdx) => (
                     <td key={cIdx} className="px-4 py-3">
                       <div className="space-y-1.5">
-                        <div className="h-3.5 bg-white/[0.06] rounded w-3/4" />
-                        {cIdx === 1 && <div className="h-2.5 bg-white/[0.04] rounded w-1/2" />}
+                        <div className="h-3.5 bg-zinc-800 rounded w-3/4" />
+                        {cIdx === 1 && <div className="h-2.5 bg-zinc-800/60 rounded w-1/2" />}
                       </div>
                     </td>
                   ))}
@@ -115,10 +115,10 @@ export function DataTable<T extends { id?: string | number }>({
                   colSpan={columns.length}
                   className="px-4 py-14 text-center text-zinc-400"
                 >
-                  <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full border border-white/10 bg-white/[0.03] text-zinc-400">
+                  <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full border border-zinc-800 bg-zinc-900 text-zinc-400">
                     <Inbox className="h-5 w-5" />
                   </div>
-                  <p className="text-sm font-semibold text-zinc-200">{emptyMessage}</p>
+                  <p className="text-sm font-semibold text-zinc-100">{emptyMessage}</p>
                   <p className="mt-1 text-xs text-zinc-500 max-w-sm mx-auto">{emptyDescription}</p>
                   {emptyAction && <div className="mt-4">{emptyAction}</div>}
                 </td>
@@ -129,7 +129,7 @@ export function DataTable<T extends { id?: string | number }>({
                 <tr
                   key={row.id || rIdx}
                   onClick={() => onRowClick && onRowClick(row)}
-                  className={`h-13 transition-colors hover:bg-white/[0.035] ${
+                  className={`h-13 transition-colors hover:bg-zinc-800/40 ${
                     onRowClick ? 'cursor-pointer' : ''
                   }`}
                 >
@@ -156,7 +156,7 @@ export function DataTable<T extends { id?: string | number }>({
 
       {/* Pagination Footer */}
       {total !== undefined && onPageChange && (
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-3 border-t border-white/[0.08] bg-[#061911] px-4 py-3 text-xs text-zinc-400">
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-3 border-t border-zinc-800 bg-[#181D27] px-4 py-3 text-xs text-zinc-400">
           <div className="flex items-center gap-4">
             <div>
               {total > 0 ? (
@@ -177,16 +177,16 @@ export function DataTable<T extends { id?: string | number }>({
             </div>
 
             {onPageSizeChange && (
-              <div className="flex items-center gap-1.5 border-l border-white/10 pl-4">
+              <div className="flex items-center gap-1.5 border-l border-zinc-800 pl-4">
                 <span className="text-zinc-500">Rows:</span>
                 <select
                   value={pageSize}
                   onChange={(e) => onPageSizeChange(Number(e.target.value))}
                   aria-label="Rows per page"
-                  className="rounded-md border border-white/10 bg-[#081f15] px-2 py-1 text-xs text-zinc-200 focus:border-emerald-500 focus:outline-none cursor-pointer"
+                  className="rounded-md border border-zinc-700 bg-[#131720] px-2 py-1 text-xs text-zinc-200 focus:border-emerald-500 focus:outline-none cursor-pointer"
                 >
                   {pageSizeOptions.map((opt) => (
-                    <option key={opt} value={opt} className="bg-[#081f15]">
+                    <option key={opt} value={opt} className="bg-[#131720]">
                       {opt}
                     </option>
                   ))}
@@ -200,7 +200,7 @@ export function DataTable<T extends { id?: string | number }>({
               type="button"
               onClick={() => onPageChange(page - 1)}
               disabled={page <= 1 || isLoading}
-              className="inline-flex items-center gap-1 rounded-md border border-white/10 bg-white/[0.03] px-2.5 py-1 text-xs font-medium text-zinc-300 hover:bg-white/[0.08] hover:text-white transition-colors disabled:opacity-40"
+              className="inline-flex items-center gap-1 rounded-md border border-zinc-700 bg-zinc-800/60 px-2.5 py-1 text-xs font-medium text-zinc-300 hover:bg-zinc-700 hover:text-white transition-colors disabled:opacity-40 cursor-pointer"
             >
               <ChevronLeft className="h-3.5 w-3.5" />
               <span>Prev</span>
@@ -214,7 +214,7 @@ export function DataTable<T extends { id?: string | number }>({
               type="button"
               onClick={() => onPageChange(page + 1)}
               disabled={page >= totalPages || isLoading}
-              className="inline-flex items-center gap-1 rounded-md border border-white/10 bg-white/[0.03] px-2.5 py-1 text-xs font-medium text-zinc-300 hover:bg-white/[0.08] hover:text-white transition-colors disabled:opacity-40"
+              className="inline-flex items-center gap-1 rounded-md border border-zinc-700 bg-zinc-800/60 px-2.5 py-1 text-xs font-medium text-zinc-300 hover:bg-zinc-700 hover:text-white transition-colors disabled:opacity-40 cursor-pointer"
             >
               <span>Next</span>
               <ChevronRight className="h-3.5 w-3.5" />

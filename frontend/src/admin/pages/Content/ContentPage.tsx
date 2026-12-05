@@ -192,7 +192,7 @@ export default function ContentPage() {
       </div>
 
       {/* Tabs */}
-      <div className="flex border-b border-[rgba(110,231,183,0.12)] gap-4 text-xs font-semibold">
+      <div className="flex border-b border-zinc-800 gap-4 text-xs font-semibold">
         {(['programs', 'events', 'gallery', 'stories'] as const).map((type) => (
           <button
             key={type}
@@ -219,14 +219,14 @@ export default function ContentPage() {
       {/* Create Modal */}
       {isAddModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
-          <div className="relative w-full max-w-lg rounded-2xl border border-[rgba(110,231,183,0.2)] bg-[#071f14] shadow-2xl p-6 text-zinc-200 text-xs space-y-4">
+          <div className="relative w-full max-w-lg rounded-2xl border border-zinc-700/80 bg-[#131720] shadow-2xl p-6 text-zinc-200 text-xs space-y-4">
             <div className="flex items-center justify-between border-b border-zinc-800 pb-3">
               <h3 className="text-base font-bold text-white font-heading capitalize">
                 Add New {activeType.slice(0, -1)}
               </h3>
               <button
                 onClick={() => setIsAddModalOpen(false)}
-                className="text-zinc-400 hover:text-white"
+                className="text-zinc-400 hover:text-white cursor-pointer"
               >
                 ✕
               </button>
@@ -243,7 +243,7 @@ export default function ContentPage() {
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
                   placeholder="Enter title..."
-                  className="w-full rounded-lg border border-[rgba(110,231,183,0.18)] bg-[#04140c] p-2.5 text-zinc-200 focus:border-emerald-400 focus:outline-none"
+                  className="w-full rounded-lg border border-zinc-700 bg-[#0E1117] p-2.5 text-zinc-200 focus:border-emerald-500 focus:outline-none"
                 />
               </div>
 
@@ -256,7 +256,7 @@ export default function ContentPage() {
                   value={slug}
                   onChange={(e) => setSlug(e.target.value)}
                   placeholder="auto-generated-from-title"
-                  className="w-full rounded-lg border border-[rgba(110,231,183,0.18)] bg-[#04140c] p-2.5 text-zinc-200 focus:border-emerald-400 focus:outline-none"
+                  className="w-full rounded-lg border border-zinc-700 bg-[#0E1117] p-2.5 text-zinc-200 focus:border-emerald-500 focus:outline-none"
                 />
               </div>
 
@@ -269,7 +269,7 @@ export default function ContentPage() {
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
                   placeholder="Detailed description..."
-                  className="w-full rounded-lg border border-[rgba(110,231,183,0.18)] bg-[#04140c] p-2.5 text-zinc-200 focus:border-emerald-400 focus:outline-none"
+                  className="w-full rounded-lg border border-zinc-700 bg-[#0E1117] p-2.5 text-zinc-200 focus:border-emerald-500 focus:outline-none"
                 />
               </div>
 
@@ -280,7 +280,7 @@ export default function ContentPage() {
                 <select
                   value={status}
                   onChange={(e) => setStatus(e.target.value as any)}
-                  className="w-full rounded-lg border border-[rgba(110,231,183,0.18)] bg-[#04140c] p-2.5 text-zinc-200 focus:border-emerald-400 focus:outline-none"
+                  className="w-full rounded-lg border border-zinc-700 bg-[#0E1117] p-2.5 text-zinc-200 focus:border-emerald-500 focus:outline-none"
                 >
                   <option value="published">Published (Visible on site)</option>
                   <option value="draft">Draft (Hidden)</option>

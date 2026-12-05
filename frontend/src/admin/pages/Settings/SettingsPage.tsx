@@ -56,7 +56,7 @@ export default function SettingsPage() {
       {/* Header */}
       <div>
         <div className="flex items-center gap-2">
-          <Settings className="h-5 w-5 text-emerald-400" />
+          <Settings className="h-5 w-5 text-zinc-300" />
           <h2 className="text-xl font-bold text-white font-heading">
             System & Organization Settings
           </h2>
@@ -67,11 +67,11 @@ export default function SettingsPage() {
       </div>
 
       {/* Staff Management Section */}
-      <div className="rounded-xl border border-[rgba(110,231,183,0.14)] bg-[rgba(10,42,26,0.6)] backdrop-blur-md p-6 space-y-4">
+      <div className="rounded-xl border border-zinc-800/90 bg-[#131720] p-6 space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <h3 className="text-sm font-bold text-white font-heading flex items-center gap-2">
-              <Users className="h-4 w-4 text-emerald-400" />
+              <Users className="h-4 w-4 text-zinc-400" />
               Administrative Staff Accounts ({staff.length})
             </h3>
             <p className="text-xs text-zinc-400 mt-0.5">
@@ -84,16 +84,16 @@ export default function SettingsPage() {
               setIsInviteOpen(true);
               setInviteMsg(null);
             }}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-500 px-3.5 py-1.5 text-xs font-bold text-slate-950 hover:bg-emerald-400 transition-colors self-start sm:self-auto"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-500 px-3.5 py-1.5 text-xs font-bold text-slate-950 hover:bg-emerald-400 transition-colors self-start sm:self-auto cursor-pointer"
           >
             <Plus className="h-4 w-4" /> Assign Staff Privileges
           </button>
         </div>
 
         {/* Staff Table */}
-        <div className="rounded-lg border border-zinc-800 bg-[#04140c] overflow-hidden">
+        <div className="rounded-lg border border-zinc-800 bg-[#0E1117] overflow-hidden">
           <table className="w-full text-left text-xs text-zinc-300">
-            <thead className="bg-[#071f14] text-emerald-400/80 uppercase font-semibold border-b border-zinc-800">
+            <thead className="bg-[#181D27] text-zinc-400 uppercase font-semibold border-b border-zinc-800 text-[11px] tracking-wider">
               <tr>
                 <th className="px-4 py-2.5">User</th>
                 <th className="px-4 py-2.5">Email</th>
@@ -101,9 +101,9 @@ export default function SettingsPage() {
                 <th className="px-4 py-2.5">Status</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-zinc-800/60">
+            <tbody className="divide-y divide-zinc-800/70">
               {staff.map((member) => (
-                <tr key={member.id} className="hover:bg-emerald-950/20">
+                <tr key={member.id} className="hover:bg-zinc-800/40">
                   <td className="px-4 py-3 font-semibold text-white">
                     {member.name || `${member.firstName || ''} ${member.lastName || ''}`.trim() || 'Admin User'}
                   </td>
@@ -123,7 +123,7 @@ export default function SettingsPage() {
 
       {/* Organization Defaults */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div className="rounded-xl border border-[rgba(110,231,183,0.14)] bg-[rgba(10,42,26,0.6)] backdrop-blur-md p-6 space-y-3 text-xs">
+        <div className="rounded-xl border border-zinc-800/90 bg-[#131720] p-6 space-y-3 text-xs">
           <h3 className="text-sm font-bold text-white font-heading">
             Organization Identity
           </h3>
@@ -141,9 +141,9 @@ export default function SettingsPage() {
           </div>
         </div>
 
-        <div className="rounded-xl border border-[rgba(110,231,183,0.14)] bg-[rgba(10,42,26,0.6)] backdrop-blur-md p-6 space-y-3 text-xs">
+        <div className="rounded-xl border border-zinc-800/90 bg-[#131720] p-6 space-y-3 text-xs">
           <h3 className="text-sm font-bold text-white font-heading flex items-center gap-2">
-            <Mail className="h-4 w-4 text-emerald-400" />
+            <Mail className="h-4 w-4 text-zinc-400" />
             Automated Notification Templates
           </h3>
           <p className="text-zinc-400">
@@ -173,14 +173,14 @@ export default function SettingsPage() {
       {/* Promote Staff Modal */}
       {isInviteOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
-          <div className="relative w-full max-w-md rounded-2xl border border-[rgba(110,231,183,0.2)] bg-[#071f14] shadow-2xl p-6 text-zinc-200 text-xs space-y-4">
+          <div className="relative w-full max-w-md rounded-2xl border border-zinc-700/80 bg-[#131720] shadow-2xl p-6 text-zinc-200 text-xs space-y-4">
             <div className="flex items-center justify-between border-b border-zinc-800 pb-3">
               <h3 className="text-sm font-bold text-white font-heading">
                 Assign Administrative Role
               </h3>
               <button
                 onClick={() => setIsInviteOpen(false)}
-                className="text-zinc-400 hover:text-white"
+                className="text-zinc-400 hover:text-white cursor-pointer"
               >
                 ✕
               </button>
@@ -190,8 +190,8 @@ export default function SettingsPage() {
               <div
                 className={`p-3 rounded-lg border text-xs ${
                   inviteMsg.startsWith('Success')
-                    ? 'border-emerald-700/50 bg-emerald-950/40 text-emerald-300'
-                    : 'border-amber-700/50 bg-amber-950/40 text-amber-300'
+                    ? 'border-emerald-500/30 bg-emerald-500/15 text-emerald-300'
+                    : 'border-amber-500/30 bg-amber-500/15 text-amber-300'
                 }`}
               >
                 {inviteMsg}
@@ -208,8 +208,8 @@ export default function SettingsPage() {
                   required
                   value={inviteEmail}
                   onChange={(e) => setInviteEmail(e.target.value)}
-                  placeholder="e.g. aditya@example.com"
-                  className="w-full rounded-lg border border-[rgba(110,231,183,0.18)] bg-[#04140c] p-2.5 text-zinc-200 focus:border-emerald-400 focus:outline-none"
+                  placeholder="e.g. aditya@organization.org"
+                  className="w-full rounded-lg border border-zinc-700 bg-[#0E1117] p-2.5 text-zinc-200 focus:border-emerald-500 focus:outline-none"
                 />
               </div>
 
@@ -220,7 +220,7 @@ export default function SettingsPage() {
                 <select
                   value={inviteRole}
                   onChange={(e) => setInviteRole(e.target.value as any)}
-                  className="w-full rounded-lg border border-[rgba(110,231,183,0.18)] bg-[#04140c] p-2.5 text-zinc-200 focus:border-emerald-400 focus:outline-none"
+                  className="w-full rounded-lg border border-zinc-700 bg-[#0E1117] p-2.5 text-zinc-200 focus:border-emerald-500 focus:outline-none"
                 >
                   <option value="staff">Staff (Manage users, donations, content)</option>
                   <option value="superadmin">Superadmin (Full platform control & audit logs)</option>

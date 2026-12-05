@@ -86,21 +86,21 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({
 
       {/* Sidebar Container */}
       <aside
-        className={`fixed top-0 bottom-0 left-0 z-40 flex flex-col border-r border-white/[0.08] bg-[#04140c] transition-all duration-300 ${
+        className={`fixed top-0 bottom-0 left-0 z-40 flex flex-col border-r border-zinc-800/80 bg-[#0E1117] transition-all duration-300 ${
           isCollapsed ? 'w-20' : 'w-64'
         } ${
           isMobileOpen ? 'translate-x-0' : '-translate-x-full md:translate-x-0'
         }`}
       >
         {/* Logo / Header */}
-        <div className="flex h-16 items-center justify-between px-4 border-b border-white/[0.08]">
+        <div className="flex h-16 items-center justify-between px-4 border-b border-zinc-800/80">
           <div className="flex items-center gap-3 overflow-hidden">
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-emerald-500 text-slate-950 font-bold shadow-md shadow-emerald-500/20">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-emerald-500 text-zinc-950 font-bold shadow-sm">
               <HeartHandshake className="h-5 w-5" />
             </div>
             {!isCollapsed && (
               <div className="flex flex-col truncate">
-                <span className="font-heading font-bold text-sm tracking-wide text-white">
+                <span className="font-heading font-bold text-sm tracking-wide text-zinc-50">
                   SCNSWF Admin
                 </span>
                 <span className="text-[10px] text-zinc-400 font-medium uppercase tracking-wider">
@@ -114,7 +114,7 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({
           <button
             onClick={onToggleCollapse}
             aria-label="Toggle sidebar collapse"
-            className="hidden md:flex h-7 w-7 items-center justify-center rounded-md border border-white/10 bg-[#081f15] text-zinc-400 hover:text-white hover:bg-white/[0.06] transition-colors cursor-pointer"
+            className="hidden md:flex h-7 w-7 items-center justify-center rounded-md border border-zinc-800 bg-[#131720] text-zinc-400 hover:text-zinc-100 hover:bg-zinc-800 transition-colors cursor-pointer"
           >
             {isCollapsed ? (
               <ChevronRight className="h-4 w-4" />
@@ -142,8 +142,8 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({
                   className={({ isActive }) =>
                     `group relative flex items-center justify-between gap-3 px-3 py-2.5 rounded-lg text-xs sm:text-sm font-medium transition-all ${
                       isActive
-                        ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-semibold shadow-sm'
-                        : 'text-zinc-400 hover:text-zinc-100 hover:bg-white/[0.04] border border-transparent'
+                        ? 'bg-emerald-500/12 text-emerald-400 border border-emerald-500/25 font-semibold'
+                        : 'text-zinc-400 hover:text-zinc-100 hover:bg-zinc-800/60 border border-transparent'
                     } ${isCollapsed ? 'justify-center px-0' : ''}`
                   }
                   title={isCollapsed ? item.label : undefined}
@@ -177,13 +177,13 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({
         </div>
 
         {/* Bottom utility links */}
-        <div className="p-3 border-t border-white/[0.08] space-y-2">
+        <div className="p-3 border-t border-zinc-800/80 space-y-2">
           {/* Public site link */}
           <a
             href="/"
             target="_blank"
             rel="noopener noreferrer"
-            className={`flex items-center gap-3 px-3 py-2 rounded-lg text-xs text-zinc-400 hover:text-white hover:bg-white/[0.04] transition-colors ${
+            className={`flex items-center gap-3 px-3 py-2 rounded-lg text-xs text-zinc-400 hover:text-zinc-100 hover:bg-zinc-800/60 transition-colors ${
               isCollapsed ? 'justify-center px-0' : ''
             }`}
             title={isCollapsed ? 'View Public Site' : undefined}
@@ -194,11 +194,11 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({
 
           {/* User info & Logout (single Superadmin location) */}
           <div
-            className={`flex items-center gap-3 p-2 rounded-lg bg-[#081f15] border border-white/[0.08] ${
+            className={`flex items-center gap-3 p-2 rounded-lg bg-[#131720] border border-zinc-800/80 ${
               isCollapsed ? 'justify-center' : ''
             }`}
           >
-            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-emerald-500/20 text-emerald-300 font-semibold text-xs border border-emerald-500/30">
+            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-zinc-800 text-zinc-200 font-semibold text-xs border border-zinc-700">
               {user?.name ? user.name[0].toUpperCase() : 'A'}
             </div>
             {!isCollapsed && (

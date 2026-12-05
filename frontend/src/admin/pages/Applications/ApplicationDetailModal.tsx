@@ -172,10 +172,10 @@ export const ApplicationDetailModal: React.FC<ApplicationDetailModalProps> = ({
               animate={{ x: 0 }}
               exit={{ x: '100%' }}
               transition={{ type: 'spring', damping: 28, stiffness: 260 }}
-              className="w-screen max-w-lg bg-[#081f15] border-l border-white/[0.1] shadow-2xl flex flex-col text-zinc-100"
+              className="w-screen max-w-lg bg-[#131720] border-l border-zinc-800 shadow-2xl flex flex-col text-zinc-100"
             >
               {/* Drawer Header */}
-              <div className="flex items-start justify-between px-6 py-4 border-b border-white/[0.08] bg-[#061911]">
+              <div className="flex items-start justify-between px-6 py-4 border-b border-zinc-800 bg-[#0E1117]">
                 <div className="space-y-1.5 pr-4">
                   <div className="flex flex-wrap items-center gap-2">
                     <h3 className="text-base font-bold text-white font-heading">
@@ -212,7 +212,7 @@ export const ApplicationDetailModal: React.FC<ApplicationDetailModalProps> = ({
               {/* Drawer Body */}
               <div className="flex-1 overflow-y-auto p-6 space-y-6 text-xs">
                 {/* Contact & Reviewer Card */}
-                <div className="rounded-xl border border-white/[0.08] bg-[#061911] p-4 space-y-3">
+                <div className="rounded-xl border border-zinc-800 bg-[#0E1117] p-4 space-y-3">
                   <div className="flex items-center justify-between gap-2">
                     <div className="flex items-center gap-2.5 min-w-0">
                       <Mail className="h-4 w-4 text-zinc-400 shrink-0" />
@@ -225,7 +225,7 @@ export const ApplicationDetailModal: React.FC<ApplicationDetailModalProps> = ({
                   </div>
 
                   {/* Assign Reviewer Selector */}
-                  <div className="pt-2 border-t border-white/[0.06] flex items-center justify-between gap-3">
+                  <div className="pt-2 border-t border-zinc-800 flex items-center justify-between gap-3">
                     <div className="flex items-center gap-2 text-zinc-400">
                       <UserCheck className="h-4 w-4 shrink-0" />
                       <span className="font-medium">Reviewer</span>
@@ -235,20 +235,20 @@ export const ApplicationDetailModal: React.FC<ApplicationDetailModalProps> = ({
                       disabled={isAssigning}
                       onChange={(e) => handleAssignReviewer(e.target.value)}
                       aria-label="Assign reviewer"
-                      className="rounded-lg border border-white/10 bg-[#081f15] px-2.5 py-1.5 text-xs text-zinc-100 focus:border-emerald-500 focus:outline-none cursor-pointer disabled:opacity-50"
+                      className="rounded-lg border border-zinc-700 bg-[#131720] px-2.5 py-1.5 text-xs text-zinc-100 focus:border-emerald-500 focus:outline-none cursor-pointer disabled:opacity-50"
                     >
                       <option value="">Unassigned</option>
                       {staffList.map((s) => {
                         const name = `${s.firstName || ''} ${s.lastName || ''}`.trim() || s.name || s.email;
                         return (
-                          <option key={s.id} value={s.email} className="bg-[#081f15]">
+                          <option key={s.id} value={s.email} className="bg-[#131720]">
                             {name} ({s.email})
                           </option>
                         );
                       })}
                       {liveApp.reviewerId &&
                         !staffList.some((s) => s.email === liveApp.reviewerId) && (
-                          <option value={liveApp.reviewerId} className="bg-[#081f15]">
+                          <option value={liveApp.reviewerId} className="bg-[#131720]">
                             {liveApp.reviewerName || liveApp.reviewerId}
                           </option>
                         )}
@@ -261,9 +261,9 @@ export const ApplicationDetailModal: React.FC<ApplicationDetailModalProps> = ({
                   <h4 className="text-[11px] font-semibold text-zinc-400 uppercase tracking-wider">
                     Applicant Answers
                   </h4>
-                  <div className="rounded-xl border border-white/[0.08] bg-[#061911] p-4 space-y-3">
+                  <div className="rounded-xl border border-zinc-800 bg-[#0E1117] p-4 space-y-3">
                     {Object.entries(liveApp.details || {}).map(([key, val]) => (
-                      <div key={key} className="border-b border-white/[0.06] pb-2.5 last:border-0 last:pb-0">
+                      <div key={key} className="border-b border-zinc-800/80 pb-2.5 last:border-0 last:pb-0">
                         <div className="text-[10px] text-zinc-500 uppercase font-semibold tracking-wider">
                           {key.replace(/_/g, ' ')}
                         </div>
@@ -291,12 +291,12 @@ export const ApplicationDetailModal: React.FC<ApplicationDetailModalProps> = ({
                   <h4 className="text-[11px] font-semibold text-zinc-400 uppercase tracking-wider flex items-center gap-1.5">
                     <Clock className="h-3.5 w-3.5" /> Status Timeline
                   </h4>
-                  <div className="rounded-xl border border-white/[0.08] bg-[#061911] p-4">
-                    <ol className="relative border-l border-white/10 ml-2 space-y-4">
+                  <div className="rounded-xl border border-zinc-800 bg-[#0E1117] p-4">
+                    <ol className="relative border-l border-zinc-700 ml-2 space-y-4">
                       {timeline.map((h, i) => (
                         <li key={i} className="ml-4">
                           <span
-                            className={`absolute -left-1.5 mt-1 h-3 w-3 rounded-full border border-[#061911] ${
+                            className={`absolute -left-1.5 mt-1 h-3 w-3 rounded-full border border-[#0E1117] ${
                               h.status === 'approved'
                                 ? 'bg-emerald-400'
                                 : h.status === 'rejected'
@@ -340,7 +340,7 @@ export const ApplicationDetailModal: React.FC<ApplicationDetailModalProps> = ({
                       liveApp.notes.map((n) => (
                         <div
                           key={n.id}
-                          className="rounded-lg border border-white/[0.08] bg-[#061911] p-3"
+                          className="rounded-lg border border-zinc-800 bg-[#0E1117] p-3"
                         >
                           <div className="flex justify-between text-[10px] text-zinc-400 mb-1">
                             <span className="font-semibold text-zinc-200">
@@ -363,7 +363,7 @@ export const ApplicationDetailModal: React.FC<ApplicationDetailModalProps> = ({
                       value={newNote}
                       onChange={(e) => setNewNote(e.target.value)}
                       placeholder="Write a reviewer note..."
-                      className="flex-1 rounded-lg border border-white/10 bg-[#061911] px-3 py-2 text-xs text-zinc-100 placeholder-zinc-500 focus:border-emerald-500 focus:outline-none"
+                      className="flex-1 rounded-lg border border-zinc-700 bg-[#0E1117] px-3 py-2 text-xs text-zinc-100 placeholder-zinc-500 focus:border-emerald-500 focus:outline-none"
                     />
                     <button
                       type="submit"
@@ -387,7 +387,7 @@ export const ApplicationDetailModal: React.FC<ApplicationDetailModalProps> = ({
                       value={rejectReason}
                       onChange={(e) => setRejectReason(e.target.value)}
                       placeholder="e.g. Positions for this session have been filled..."
-                      className="w-full rounded-lg border border-rose-500/30 bg-[#061911] p-2.5 text-xs text-zinc-100 focus:border-rose-400 focus:outline-none"
+                      className="w-full rounded-lg border border-rose-500/30 bg-[#0E1117] p-2.5 text-xs text-zinc-100 focus:border-rose-400 focus:outline-none"
                     />
                     <div className="flex justify-end gap-2">
                       <button
@@ -411,7 +411,7 @@ export const ApplicationDetailModal: React.FC<ApplicationDetailModalProps> = ({
 
               {/* Sticky Footer Action Buttons */}
               {!showRejectInput && (
-                <div className="p-4 border-t border-white/[0.08] bg-[#061911] flex items-center justify-between gap-2">
+                <div className="p-4 border-t border-zinc-800 bg-[#0E1117] flex items-center justify-between gap-2">
                   <button
                     type="button"
                     onClick={() => handleStatusChange('under_review')}

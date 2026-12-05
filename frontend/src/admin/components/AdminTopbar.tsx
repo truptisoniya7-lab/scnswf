@@ -114,19 +114,19 @@ export const AdminTopbar: React.FC<AdminTopbarProps> = ({
 
   return (
     <>
-      <header className="sticky top-0 z-30 flex h-16 w-full items-center justify-between gap-4 border-b border-white/[0.08] bg-[#04140c]/95 px-4 md:px-8 backdrop-blur-md">
+      <header className="sticky top-0 z-30 flex h-16 w-full items-center justify-between gap-4 border-b border-zinc-800/80 bg-[#0E1117]/95 px-4 md:px-8 backdrop-blur-md">
         {/* Left title & mobile toggle */}
         <div className="flex items-center gap-3 min-w-0">
           <button
             onClick={onOpenMobile}
             aria-label="Open navigation menu"
-            className="flex md:hidden h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-[#081f15] text-zinc-300 hover:text-white cursor-pointer"
+            className="flex md:hidden h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-zinc-800 bg-[#131720] text-zinc-300 hover:text-white cursor-pointer"
           >
             <Menu className="h-5 w-5" />
           </button>
 
           <div className="truncate">
-            <h1 className="text-base sm:text-lg font-bold text-white font-heading tracking-wide truncate">
+            <h1 className="text-base sm:text-lg font-bold text-zinc-50 font-heading tracking-wide truncate">
               {title}
             </h1>
             <p className="hidden sm:block text-[11px] text-zinc-400 truncate">
@@ -140,13 +140,13 @@ export const AdminTopbar: React.FC<AdminTopbarProps> = ({
           <button
             type="button"
             onClick={() => setIsSearchOpen(true)}
-            className="flex items-center gap-2.5 rounded-lg border border-white/10 bg-[#081f15] px-3 py-1.5 text-xs text-zinc-400 hover:border-white/20 hover:text-zinc-200 transition-colors cursor-pointer sm:w-56 md:w-64 justify-between"
+            className="flex items-center gap-2.5 rounded-lg border border-zinc-800 bg-[#131720] px-3 py-1.5 text-xs text-zinc-400 hover:border-zinc-700 hover:text-zinc-200 transition-colors cursor-pointer sm:w-56 md:w-64 justify-between"
           >
             <span className="flex items-center gap-2 truncate">
               <Search className="h-3.5 w-3.5 shrink-0 text-zinc-400" />
               <span className="hidden sm:inline truncate">Search console...</span>
             </span>
-            <kbd className="hidden sm:inline-flex items-center gap-0.5 rounded border border-white/10 bg-white/[0.04] px-1.5 py-0.5 font-mono text-[10px] text-zinc-400">
+            <kbd className="hidden sm:inline-flex items-center gap-0.5 rounded border border-zinc-700 bg-zinc-800/70 px-1.5 py-0.5 font-mono text-[10px] text-zinc-400">
               Ctrl+K
             </kbd>
           </button>
@@ -157,19 +157,19 @@ export const AdminTopbar: React.FC<AdminTopbarProps> = ({
             onClick={() => navigate('/admin/applications')}
             aria-label={pendingCount > 0 ? `${pendingCount} pending applications` : 'Notifications'}
             title={pendingCount > 0 ? `${pendingCount} pending applications` : 'No pending applications'}
-            className="relative flex h-8 w-8 items-center justify-center rounded-lg border border-white/10 bg-[#081f15] text-zinc-300 hover:text-white hover:bg-white/[0.06] transition-colors cursor-pointer"
+            className="relative flex h-8 w-8 items-center justify-center rounded-lg border border-zinc-800 bg-[#131720] text-zinc-300 hover:text-white hover:bg-zinc-800 transition-colors cursor-pointer"
           >
             <Bell className="h-4 w-4" />
             {pendingCount > 0 && (
-              <span className="absolute -top-1 -right-1 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-amber-500 px-1 text-[9px] font-bold text-slate-950">
+              <span className="absolute -top-1 -right-1 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-amber-500 px-1 text-[9px] font-bold text-zinc-950">
                 {pendingCount}
               </span>
             )}
           </button>
 
           {/* User initials chip (without duplicate Superadmin pill) */}
-          <div className="flex items-center gap-2 pl-2 border-l border-white/10">
-            <div className="flex h-8 w-8 items-center justify-center rounded-full bg-emerald-500 text-slate-950 font-bold text-xs">
+          <div className="flex items-center gap-2 pl-2 border-l border-zinc-800">
+            <div className="flex h-8 w-8 items-center justify-center rounded-full bg-emerald-500 text-zinc-950 font-bold text-xs">
               {user?.name ? user.name.slice(0, 2).toUpperCase() : 'AD'}
             </div>
             <span className="hidden md:inline-block text-xs font-medium text-zinc-200">
@@ -186,11 +186,11 @@ export const AdminTopbar: React.FC<AdminTopbarProps> = ({
           onClick={() => setIsSearchOpen(false)}
         >
           <div
-            className="w-full max-w-xl rounded-2xl border border-white/15 bg-[#081f15] shadow-2xl overflow-hidden text-zinc-200"
+            className="w-full max-w-xl rounded-2xl border border-zinc-700/80 bg-[#131720] shadow-2xl overflow-hidden text-zinc-200"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Input Bar */}
-            <div className="flex items-center gap-3 border-b border-white/10 px-4 py-3 bg-[#061911]">
+            <div className="flex items-center gap-3 border-b border-zinc-800 px-4 py-3 bg-[#0E1117]">
               <Search className="h-4 w-4 text-zinc-400 shrink-0" />
               <input
                 ref={inputRef}
@@ -334,7 +334,7 @@ export const AdminTopbar: React.FC<AdminTopbarProps> = ({
               )}
             </div>
 
-            <div className="flex items-center justify-between border-t border-white/10 bg-[#061911] px-4 py-2 text-[10px] text-zinc-500">
+            <div className="flex items-center justify-between border-t border-zinc-800 bg-[#0E1117] px-4 py-2 text-[10px] text-zinc-500">
               <span>Press Esc to close</span>
               <span>Global Console Search</span>
             </div>

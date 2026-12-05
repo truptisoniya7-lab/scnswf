@@ -52,7 +52,7 @@ export default function UsersPage() {
       header: 'Name',
       cell: (row) => (
         <div className="flex items-center gap-2">
-          <div className="flex h-7 w-7 items-center justify-center rounded-full bg-emerald-900/50 text-emerald-300 font-bold text-xs border border-emerald-500/20">
+          <div className="flex h-7 w-7 items-center justify-center rounded-full bg-zinc-800 text-zinc-200 font-bold text-xs border border-zinc-700">
             {(row.name || row.firstName || row.email)[0].toUpperCase()}
           </div>
           <div>

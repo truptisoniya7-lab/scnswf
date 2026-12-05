@@ -32,7 +32,7 @@ export const StatCard: React.FC<StatCardProps> = ({
       ? 'bg-rose-500/10 border-rose-500/20 text-rose-300'
       : accentColor === 'emerald'
       ? 'bg-emerald-500/10 border-emerald-500/25 text-emerald-400'
-      : 'bg-white/[0.04] border-white/10 text-zinc-300';
+      : 'bg-zinc-800/80 border-zinc-700/70 text-zinc-300';
 
   const Tag = onClick ? 'button' : 'div';
 
@@ -40,11 +40,11 @@ export const StatCard: React.FC<StatCardProps> = ({
     <Tag
       type={onClick ? 'button' : undefined}
       onClick={onClick}
-      className={`relative w-full text-left overflow-hidden rounded-xl bg-[#081f15] p-5 transition-all duration-150 border ${
+      className={`relative w-full text-left overflow-hidden rounded-xl bg-[#131720] p-5 transition-all duration-150 border ${
         isActive
-          ? 'border-emerald-500/70 ring-1 ring-emerald-500/30 bg-[#0b281b]'
-          : 'border-white/[0.08] hover:border-white/20'
-      } ${onClick ? 'cursor-pointer hover:bg-[#0b271a]' : ''}`}
+          ? 'border-emerald-500/70 ring-1 ring-emerald-500/30 bg-[#181D27]'
+          : 'border-zinc-800/90 hover:border-zinc-700'
+      } ${onClick ? 'cursor-pointer hover:bg-[#181D27]' : ''}`}
     >
       <div className="flex items-center justify-between">
         <span className="text-[11px] font-semibold uppercase tracking-wider text-zinc-400">

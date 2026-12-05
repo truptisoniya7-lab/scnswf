@@ -4,8 +4,8 @@ export default function ForbiddenPage() {
   const user = passwordlessAuthApi.getCurrentUser();
 
   return (
-    <div className="min-h-screen bg-[#04140c] flex items-center justify-center p-4">
-      <div className="max-w-md w-full rounded-2xl border border-[rgba(110,231,183,0.18)] bg-[rgba(10,42,26,0.7)] backdrop-blur-md p-8 text-center shadow-2xl">
+    <div className="min-h-screen bg-[#090B0F] flex items-center justify-center p-4">
+      <div className="max-w-md w-full rounded-2xl border border-zinc-800 bg-[#131720] p-8 text-center shadow-2xl">
         <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-rose-950/60 border border-rose-700/50 text-rose-400 mb-6">
           <span className="text-2xl font-bold font-heading">403</span>
         </div>

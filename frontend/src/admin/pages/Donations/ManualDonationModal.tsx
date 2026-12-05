@@ -74,12 +74,12 @@ export const ManualDonationModal: React.FC<ManualDonationModalProps> = ({
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
           exit={{ opacity: 0, scale: 0.95 }}
-          className="relative w-full max-w-lg overflow-hidden rounded-2xl border border-[rgba(110,231,183,0.2)] bg-[#071f14] shadow-2xl z-10 text-zinc-200"
+          className="relative w-full max-w-lg overflow-hidden rounded-2xl border border-zinc-700/80 bg-[#131720] shadow-2xl z-10 text-zinc-200"
         >
           {/* Header */}
-          <div className="flex items-center justify-between px-6 py-4 border-b border-[rgba(110,231,183,0.14)] bg-[#04140c]">
+          <div className="flex items-center justify-between px-6 py-4 border-b border-zinc-800 bg-[#0E1117]">
             <div className="flex items-center gap-2.5">
-              <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-emerald-900/40 border border-emerald-500/30 text-emerald-400">
+              <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-emerald-400">
                 <IndianRupee className="h-5 w-5" />
               </div>
               <div>
@@ -93,7 +93,7 @@ export const ManualDonationModal: React.FC<ManualDonationModalProps> = ({
             </div>
             <button
               onClick={onClose}
-              className="rounded-lg p-1.5 text-zinc-400 hover:text-white hover:bg-emerald-950/40 transition-colors"
+              className="rounded-lg p-1.5 text-zinc-400 hover:text-white hover:bg-zinc-800 transition-colors cursor-pointer"
             >
               <X className="h-5 w-5" />
             </button>
@@ -102,7 +102,7 @@ export const ManualDonationModal: React.FC<ManualDonationModalProps> = ({
           {/* Form */}
           <form onSubmit={handleSubmit} className="p-6 space-y-4 text-xs">
             {error && (
-              <div className="p-3 rounded-lg border border-rose-800/50 bg-rose-950/40 text-rose-300 text-xs">
+              <div className="p-3 rounded-lg border border-rose-500/30 bg-rose-500/15 text-rose-300 text-xs">
                 {error}
               </div>
             )}
@@ -113,14 +113,14 @@ export const ManualDonationModal: React.FC<ManualDonationModalProps> = ({
                 Donor Name *
               </label>
               <div className="relative">
-                <User className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-emerald-400/60" />
+                <User className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-zinc-400" />
                 <input
                   type="text"
                   required
                   value={donorName}
                   onChange={(e) => setDonorName(e.target.value)}
                   placeholder="e.g. Ramesh Kumar"
-                  className="w-full rounded-lg border border-[rgba(110,231,183,0.18)] bg-[#04140c] py-2 pl-9 pr-3 text-zinc-200 placeholder-zinc-500 focus:border-emerald-400 focus:outline-none"
+                  className="w-full rounded-lg border border-zinc-700 bg-[#0E1117] py-2 pl-9 pr-3 text-zinc-200 placeholder-zinc-500 focus:border-emerald-500 focus:outline-none"
                 />
               </div>
             </div>
@@ -132,14 +132,14 @@ export const ManualDonationModal: React.FC<ManualDonationModalProps> = ({
                   Email Address *
                 </label>
                 <div className="relative">
-                  <Mail className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-emerald-400/60" />
+                  <Mail className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-zinc-400" />
                   <input
                     type="email"
                     required
                     value={donorEmail}
                     onChange={(e) => setDonorEmail(e.target.value)}
-                    placeholder="donor@example.com"
-                    className="w-full rounded-lg border border-[rgba(110,231,183,0.18)] bg-[#04140c] py-2 pl-9 pr-3 text-zinc-200 placeholder-zinc-500 focus:border-emerald-400 focus:outline-none"
+                    placeholder="donor@organization.org"
+                    className="w-full rounded-lg border border-zinc-700 bg-[#0E1117] py-2 pl-9 pr-3 text-zinc-200 placeholder-zinc-500 focus:border-emerald-500 focus:outline-none"
                   />
                 </div>
               </div>
@@ -149,13 +149,13 @@ export const ManualDonationModal: React.FC<ManualDonationModalProps> = ({
                   Phone (Optional)
                 </label>
                 <div className="relative">
-                  <Phone className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-emerald-400/60" />
+                  <Phone className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-zinc-400" />
                   <input
                     type="tel"
                     value={donorPhone}
                     onChange={(e) => setDonorPhone(e.target.value)}
                     placeholder="+91 9876543210"
-                    className="w-full rounded-lg border border-[rgba(110,231,183,0.18)] bg-[#04140c] py-2 pl-9 pr-3 text-zinc-200 placeholder-zinc-500 focus:border-emerald-400 focus:outline-none"
+                    className="w-full rounded-lg border border-zinc-700 bg-[#0E1117] py-2 pl-9 pr-3 text-zinc-200 placeholder-zinc-500 focus:border-emerald-500 focus:outline-none"
                   />
                 </div>
               </div>
@@ -168,7 +168,7 @@ export const ManualDonationModal: React.FC<ManualDonationModalProps> = ({
                   Amount (INR) *
                 </label>
                 <div className="relative">
-                  <span className="absolute left-3 top-1/2 -translate-y-1/2 font-bold text-emerald-400">
+                  <span className="absolute left-3 top-1/2 -translate-y-1/2 font-bold text-zinc-400">
                     ₹
                   </span>
                   <input
@@ -179,7 +179,7 @@ export const ManualDonationModal: React.FC<ManualDonationModalProps> = ({
                     value={amount}
                     onChange={(e) => setAmount(e.target.value)}
                     placeholder="5000"
-                    className="w-full rounded-lg border border-[rgba(110,231,183,0.18)] bg-[#04140c] py-2 pl-8 pr-3 text-zinc-200 placeholder-zinc-500 focus:border-emerald-400 focus:outline-none"
+                    className="w-full rounded-lg border border-zinc-700 bg-[#0E1117] py-2 pl-8 pr-3 text-zinc-200 placeholder-zinc-500 focus:border-emerald-500 focus:outline-none"
                   />
                 </div>
               </div>
@@ -191,7 +191,7 @@ export const ManualDonationModal: React.FC<ManualDonationModalProps> = ({
                 <select
                   value={method}
                   onChange={(e) => setMethod(e.target.value as any)}
-                  className="w-full rounded-lg border border-[rgba(110,231,183,0.18)] bg-[#04140c] px-3 py-2 text-zinc-200 focus:border-emerald-400 focus:outline-none"
+                  className="w-full rounded-lg border border-zinc-700 bg-[#0E1117] px-3 py-2 text-zinc-200 focus:border-emerald-500 focus:outline-none"
                 >
                   <option value="cash">Cash in Hand</option>
                   <option value="bank_transfer">Direct Bank Transfer / NEFT</option>
@@ -210,12 +210,12 @@ export const ManualDonationModal: React.FC<ManualDonationModalProps> = ({
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
                 placeholder="e.g. Cheque #49281, SBI Bhubaneswar branch"
-                className="w-full rounded-lg border border-[rgba(110,231,183,0.18)] bg-[#04140c] p-2.5 text-zinc-200 placeholder-zinc-500 focus:border-emerald-400 focus:outline-none"
+                className="w-full rounded-lg border border-zinc-700 bg-[#0E1117] p-2.5 text-zinc-200 placeholder-zinc-500 focus:border-emerald-500 focus:outline-none"
               />
             </div>
 
             {/* Buttons */}
-            <div className="pt-3 flex justify-end gap-3 border-t border-[rgba(110,231,183,0.1)]">
+            <div className="pt-3 flex justify-end gap-3 border-t border-zinc-800">
               <button
                 type="button"
                 onClick={onClose}

@@ -142,10 +142,10 @@ export const UserDrawer: React.FC<UserDrawerProps> = ({
               animate={{ x: 0 }}
               exit={{ x: '100%' }}
               transition={{ type: 'spring', damping: 25, stiffness: 200 }}
-              className="w-screen max-w-md bg-[#071f14] border-l border-[rgba(110,231,183,0.18)] shadow-2xl flex flex-col text-zinc-200"
+              className="w-screen max-w-md bg-[#131720] border-l border-zinc-800 shadow-2xl flex flex-col text-zinc-200"
             >
               {/* Header */}
-              <div className="flex items-center justify-between px-6 py-4 border-b border-[rgba(110,231,183,0.14)]">
+              <div className="flex items-center justify-between px-6 py-4 border-b border-zinc-800 bg-[#0E1117]">
                 <div>
                   <h3 className="text-base font-bold text-white font-heading">
                     User Details
@@ -154,14 +154,14 @@ export const UserDrawer: React.FC<UserDrawerProps> = ({
                 </div>
                 <button
                   onClick={onClose}
-                  className="rounded-lg p-1.5 text-zinc-400 hover:text-white hover:bg-emerald-950/40 transition-colors"
+                  className="rounded-lg p-1.5 text-zinc-400 hover:text-white hover:bg-zinc-800 transition-colors cursor-pointer"
                 >
                   <X className="h-5 w-5" />
                 </button>
               </div>
 
               {/* Tabs */}
-              <div className="flex border-b border-[rgba(110,231,183,0.1)] px-6 text-xs">
+              <div className="flex border-b border-zinc-800 px-6 text-xs bg-[#0E1117]">
                 <button
                   onClick={() => setActiveTab('profile')}
                   className={`py-3 font-semibold border-b-2 mr-6 transition-colors ${
@@ -190,7 +190,7 @@ export const UserDrawer: React.FC<UserDrawerProps> = ({
                   <>
                     {/* User Avatar & Name */}
                     <div className="flex items-center gap-4">
-                      <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-emerald-900/60 border border-emerald-500/30 text-emerald-300 font-bold text-xl font-heading">
+                      <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-zinc-800 border border-zinc-700 text-zinc-100 font-bold text-xl font-heading">
                         {fullName[0].toUpperCase()}
                       </div>
                       <div>
@@ -205,17 +205,17 @@ export const UserDrawer: React.FC<UserDrawerProps> = ({
                     </div>
 
                     {/* Contact & Identity Cards */}
-                    <div className="rounded-xl border border-[rgba(110,231,183,0.12)] bg-[#04140c]/80 p-4 space-y-3">
+                    <div className="rounded-xl border border-zinc-800 bg-[#0E1117] p-4 space-y-3">
                       <div className="flex items-center gap-3">
-                        <Mail className="h-4 w-4 text-emerald-400 shrink-0" />
+                        <Mail className="h-4 w-4 text-zinc-400 shrink-0" />
                         <span className="text-zinc-200 truncate">{user.email}</span>
                       </div>
                       <div className="flex items-center gap-3">
-                        <Phone className="h-4 w-4 text-emerald-400 shrink-0" />
+                        <Phone className="h-4 w-4 text-zinc-400 shrink-0" />
                         <span className="text-zinc-200">{user.phone || 'Not provided'}</span>
                       </div>
                       <div className="flex items-center gap-3">
-                        <Calendar className="h-4 w-4 text-emerald-400 shrink-0" />
+                        <Calendar className="h-4 w-4 text-zinc-400 shrink-0" />
                         <span className="text-zinc-400">
                           Joined {new Date(user.createdAt).toLocaleDateString()}
                         </span>
@@ -224,11 +224,11 @@ export const UserDrawer: React.FC<UserDrawerProps> = ({
 
                     {/* Role Specifications */}
                     <div className="space-y-3">
-                      <h5 className="text-xs font-semibold text-emerald-400 uppercase tracking-wider">
+                      <h5 className="text-[11px] font-semibold text-zinc-400 uppercase tracking-wider">
                         Role Assignments
                       </h5>
                       <div className="grid grid-cols-2 gap-3">
-                        <div className="rounded-lg border border-zinc-800 bg-[#04140c] p-3">
+                        <div className="rounded-lg border border-zinc-800 bg-[#0E1117] p-3">
                           <div className="text-[10px] text-zinc-500 uppercase">
                             Registration Role
                           </div>
@@ -236,7 +236,7 @@ export const UserDrawer: React.FC<UserDrawerProps> = ({
                             {user.registrationRole || user.role}
                           </div>
                         </div>
-                        <div className="rounded-lg border border-zinc-800 bg-[#04140c] p-3">
+                        <div className="rounded-lg border border-zinc-800 bg-[#0E1117] p-3">
                           <div className="text-[10px] text-zinc-500 uppercase">
                             System Access
                           </div>
@@ -249,7 +249,7 @@ export const UserDrawer: React.FC<UserDrawerProps> = ({
 
                     {/* System Role Switcher (Superadmin Only) */}
                     {isSuperadmin && (
-                      <div className="space-y-2 pt-2 border-t border-[rgba(110,231,183,0.1)]">
+                      <div className="space-y-2 pt-2 border-t border-zinc-800">
                         <h5 className="text-xs font-semibold text-zinc-300">
                           Change System Role (Superadmin)
                         </h5>
@@ -258,10 +258,10 @@ export const UserDrawer: React.FC<UserDrawerProps> = ({
                             <button
                               key={r}
                               onClick={() => handleChangeRole(r)}
-                              className={`flex-1 rounded-md py-1.5 text-xs font-medium capitalize border transition-colors ${
+                              className={`flex-1 rounded-md py-1.5 text-xs font-medium capitalize border transition-colors cursor-pointer ${
                                 user.systemRole === r
-                                  ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40 font-semibold'
-                                  : 'bg-[#04140c] text-zinc-400 border-zinc-800 hover:text-white'
+                                  ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/40 font-semibold'
+                                  : 'bg-[#0E1117] text-zinc-400 border-zinc-800 hover:text-white'
                               }`}
                             >
                               {r}
@@ -282,7 +282,7 @@ export const UserDrawer: React.FC<UserDrawerProps> = ({
                       <>
                         {/* Applications */}
                         <div>
-                          <h5 className="text-xs font-semibold text-emerald-400 uppercase tracking-wider flex items-center gap-1.5 mb-2">
+                          <h5 className="text-[11px] font-semibold text-zinc-400 uppercase tracking-wider flex items-center gap-1.5 mb-2">
                             <FileText className="h-3.5 w-3.5" /> Applications
                           </h5>
                           {details?.linkedApplications &&
@@ -292,7 +292,7 @@ export const UserDrawer: React.FC<UserDrawerProps> = ({
                               {details.linkedApplications.volunteer.map((v: any) => (
                                 <div
                                   key={v.id}
-                                  className="rounded-lg border border-zinc-800 bg-[#04140c] p-3 flex justify-between items-center"
+                                  className="rounded-lg border border-zinc-800 bg-[#0E1117] p-3 flex justify-between items-center"
                                 >
                                   <div>
                                     <div className="font-semibold text-white">Volunteer</div>
@@ -306,7 +306,7 @@ export const UserDrawer: React.FC<UserDrawerProps> = ({
                               {details.linkedApplications.internship.map((i: any) => (
                                 <div
                                   key={i.id}
-                                  className="rounded-lg border border-zinc-800 bg-[#04140c] p-3 flex justify-between items-center"
+                                  className="rounded-lg border border-zinc-800 bg-[#0E1117] p-3 flex justify-between items-center"
                                 >
                                   <div>
                                     <div className="font-semibold text-white">
@@ -326,8 +326,8 @@ export const UserDrawer: React.FC<UserDrawerProps> = ({
                         </div>
 
                         {/* Donations */}
-                        <div className="pt-3 border-t border-[rgba(110,231,183,0.1)]">
-                          <h5 className="text-xs font-semibold text-emerald-400 uppercase tracking-wider flex items-center gap-1.5 mb-2">
+                        <div className="pt-3 border-t border-zinc-800">
+                          <h5 className="text-[11px] font-semibold text-zinc-400 uppercase tracking-wider flex items-center gap-1.5 mb-2">
                             <IndianRupee className="h-3.5 w-3.5" /> Donations
                           </h5>
                           {details?.linkedDonations && details.linkedDonations.length > 0 ? (
@@ -335,7 +335,7 @@ export const UserDrawer: React.FC<UserDrawerProps> = ({
                               {details.linkedDonations.map((d: any) => (
                                 <div
                                   key={d.id}
-                                  className="rounded-lg border border-zinc-800 bg-[#04140c] p-3 flex justify-between items-center"
+                                  className="rounded-lg border border-zinc-800 bg-[#0E1117] p-3 flex justify-between items-center"
                                 >
                                   <div>
                                     <div className="font-semibold text-white">
@@ -361,13 +361,13 @@ export const UserDrawer: React.FC<UserDrawerProps> = ({
               </div>
 
               {/* Footer Actions */}
-              <div className="p-4 border-t border-[rgba(110,231,183,0.14)] bg-[#04140c] flex items-center justify-between gap-3">
+              <div className="p-4 border-t border-zinc-800 bg-[#0E1117] flex items-center justify-between gap-3">
                 <button
                   onClick={handleToggleSuspend}
-                  className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-2 text-xs font-semibold transition-colors ${
+                  className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-2 text-xs font-semibold transition-colors cursor-pointer ${
                     isSuspended
-                      ? 'border-emerald-700/50 bg-emerald-950/40 text-emerald-400 hover:bg-emerald-900/60'
-                      : 'border-amber-700/50 bg-amber-950/40 text-amber-400 hover:bg-amber-900/60'
+                      ? 'border-emerald-500/30 bg-emerald-500/15 text-emerald-400 hover:bg-emerald-500/25'
+                      : 'border-amber-500/30 bg-amber-500/15 text-amber-300 hover:bg-amber-500/25'
                   }`}
                 >
                   {isSuspended ? (

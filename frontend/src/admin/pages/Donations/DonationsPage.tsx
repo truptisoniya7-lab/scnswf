@@ -126,7 +126,7 @@ export default function DonationsPage() {
       </div>
 
       {/* Summary Strip */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 rounded-xl border border-white/[0.08] bg-[#081f15] p-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 rounded-xl border border-zinc-800/90 bg-[#131720] p-4">
         <div className="flex items-center gap-3">
           <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-emerald-400">
             <IndianRupee className="h-5 w-5" />
@@ -142,7 +142,7 @@ export default function DonationsPage() {
         </div>
 
         <div className="flex items-center gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-white/[0.05] border border-white/10 text-zinc-300">
+          <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-zinc-800/80 border border-zinc-700/70 text-zinc-300">
             <TrendingUp className="h-5 w-5" />
           </div>
           <div>
@@ -165,7 +165,7 @@ export default function DonationsPage() {
         }}
         searchPlaceholder="Search donor name, email, receipt #..."
         extraFilters={
-          <div className="inline-flex items-center rounded-lg border border-white/10 bg-[#081f15] p-1 gap-1">
+          <div className="inline-flex items-center rounded-lg border border-zinc-800 bg-[#131720] p-1 gap-1">
             {[
               { label: 'All', value: '' },
               { label: 'Succeeded', value: 'succeeded' },
@@ -182,7 +182,7 @@ export default function DonationsPage() {
                 }}
                 className={`rounded-md px-2.5 py-1 text-xs font-medium transition-colors cursor-pointer ${
                   statusFilter === chip.value
-                    ? 'bg-emerald-500 text-slate-950 font-semibold'
+                    ? 'bg-emerald-500 text-zinc-950 font-semibold'
                     : 'text-zinc-400 hover:text-white'
                 }`}
               >

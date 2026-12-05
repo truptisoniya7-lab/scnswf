@@ -46,7 +46,7 @@ export const ExportButton: React.FC<ExportButtonProps> = ({
     <button
       onClick={handleExport}
       disabled={isExporting}
-      className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-[#081f15] px-3 py-2 text-xs font-semibold text-zinc-200 hover:bg-white/[0.06] hover:border-white/20 hover:text-white transition-colors disabled:opacity-50 cursor-pointer"
+      className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-800 bg-[#131720] px-3 py-2 text-xs font-semibold text-zinc-200 hover:bg-zinc-800 hover:border-zinc-700 hover:text-white transition-colors disabled:opacity-50 cursor-pointer"
     >
       <Download className={`h-3.5 w-3.5 text-emerald-400 ${isExporting ? 'animate-bounce' : ''}`} />
       <span>{isExporting ? 'Exporting...' : label}</span>

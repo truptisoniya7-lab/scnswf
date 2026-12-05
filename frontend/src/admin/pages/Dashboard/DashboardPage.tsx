@@ -78,7 +78,7 @@ export default function DashboardPage() {
         </div>
 
         {/* Date Filter Buttons */}
-        <div className="inline-flex rounded-lg border border-white/10 bg-[#081f15] p-1 text-xs">
+        <div className="inline-flex rounded-lg border border-zinc-800 bg-[#131720] p-1 text-xs">
           {[7, 30, 90].map((d) => (
             <button
               key={d}
@@ -128,13 +128,13 @@ export default function DashboardPage() {
       {/* Charts Section: 2 Columns */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Registrations over time (Line chart) */}
-        <div className="lg:col-span-2 rounded-xl border border-white/[0.08] bg-[#081f15] p-5">
+        <div className="lg:col-span-2 rounded-xl border border-zinc-800/90 bg-[#131720] p-5">
           <div className="flex items-center justify-between mb-4">
-            <h3 className="text-sm font-semibold text-white font-heading">
+            <h3 className="text-sm font-semibold text-zinc-50 font-heading">
               User Registrations Trend ({daysFilter} Days)
             </h3>
-            <span className="text-[11px] text-emerald-400 flex items-center gap-1">
-              <TrendingUp className="h-3 w-3" /> Daily Growth
+            <span className="text-[11px] text-zinc-400 flex items-center gap-1">
+              <TrendingUp className="h-3 w-3 text-emerald-400" /> Daily Growth
             </span>
           </div>
 
@@ -144,15 +144,15 @@ export default function DashboardPage() {
                 <LineChart data={regData.timeline}>
                   <XAxis
                     dataKey="date"
-                    stroke="#52525b"
+                    stroke="#71717a"
                     fontSize={11}
                     tickFormatter={(val) => val.slice(5)}
                   />
-                  <YAxis stroke="#52525b" fontSize={11} allowDecimals={false} />
+                  <YAxis stroke="#71717a" fontSize={11} allowDecimals={false} />
                   <Tooltip
                     contentStyle={{
-                      backgroundColor: '#071f14',
-                      borderColor: 'rgba(110,231,183,0.3)',
+                      backgroundColor: '#181D27',
+                      borderColor: '#3f3f46',
                       borderRadius: '8px',
                       color: '#fff',
                       fontSize: '12px',
@@ -178,7 +178,7 @@ export default function DashboardPage() {
         </div>
 
         {/* Users by Role (Donut chart) */}
-        <div className="rounded-xl border border-white/[0.08] bg-[#081f15] p-5 flex flex-col">
+        <div className="rounded-xl border border-zinc-800/90 bg-[#131720] p-5 flex flex-col">
           <h3 className="text-sm font-semibold text-white font-heading mb-4">
             User Composition
           </h3>
@@ -206,8 +206,8 @@ export default function DashboardPage() {
                   </Pie>
                   <Tooltip
                     contentStyle={{
-                      backgroundColor: '#071f14',
-                      borderColor: 'rgba(110,231,183,0.3)',
+                      backgroundColor: '#181D27',
+                      borderColor: '#3f3f46',
                       borderRadius: '8px',
                       color: '#fff',
                       fontSize: '12px',
@@ -223,7 +223,7 @@ export default function DashboardPage() {
           </div>
 
           {/* Donut Legend */}
-          <div className="grid grid-cols-3 gap-2 pt-3 border-t border-[rgba(110,231,183,0.1)] text-[11px]">
+          <div className="grid grid-cols-3 gap-2 pt-3 border-t border-zinc-800 text-[11px]">
             {regData?.roles.map((r, idx) => (
               <div key={r.name} className="flex flex-col items-center">
                 <span className="flex items-center gap-1 text-zinc-400">
@@ -241,8 +241,8 @@ export default function DashboardPage() {
       </div>
 
       {/* Donations per Month Bar Chart */}
-      <div className="rounded-xl border border-white/[0.08] bg-[#081f15] p-5">
-        <h3 className="text-sm font-semibold text-white font-heading mb-4">
+      <div className="rounded-xl border border-zinc-800/90 bg-[#131720] p-5">
+        <h3 className="text-sm font-semibold text-zinc-50 font-heading mb-4">
           Monthly Donations Received (INR)
         </h3>
 
@@ -250,16 +250,16 @@ export default function DashboardPage() {
           {donationsData.length > 0 ? (
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={donationsData}>
-                <XAxis dataKey="month" stroke="#52525b" fontSize={11} />
+                <XAxis dataKey="month" stroke="#71717a" fontSize={11} />
                 <YAxis
-                  stroke="#52525b"
+                  stroke="#71717a"
                   fontSize={11}
                   tickFormatter={(val) => `₹${val}`}
                 />
                 <Tooltip
                   contentStyle={{
-                    backgroundColor: '#071f14',
-                    borderColor: 'rgba(110,231,183,0.3)',
+                    backgroundColor: '#181D27',
+                    borderColor: '#3f3f46',
                     borderRadius: '8px',
                     color: '#fff',
                     fontSize: '12px',
@@ -280,9 +280,9 @@ export default function DashboardPage() {
       {/* Recent Activity: Pending Applications & Audit Trail */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Newest Pending Applications */}
-        <div className="rounded-xl border border-white/[0.08] bg-[#081f15] p-5 flex flex-col">
+        <div className="rounded-xl border border-zinc-800/90 bg-[#131720] p-5 flex flex-col">
           <div className="flex items-center justify-between mb-4">
-            <h3 className="text-sm font-semibold text-white font-heading">
+            <h3 className="text-sm font-semibold text-zinc-50 font-heading">
               New Pending Applications
             </h3>
             <Link
@@ -293,7 +293,7 @@ export default function DashboardPage() {
             </Link>
           </div>
 
-          <div className="flex-1 divide-y divide-[rgba(110,231,183,0.08)]">
+          <div className="flex-1 divide-y divide-zinc-800/70">
             {stats?.recentApplications && stats.recentApplications.length > 0 ? (
               stats.recentApplications.map((app: any) => (
                 <div key={app.id} className="py-2.5 flex items-center justify-between">
@@ -325,9 +325,9 @@ export default function DashboardPage() {
         </div>
 
         {/* Recent Audit Events */}
-        <div className="rounded-xl border border-white/[0.08] bg-[#081f15] p-5 flex flex-col">
+        <div className="rounded-xl border border-zinc-800/90 bg-[#131720] p-5 flex flex-col">
           <div className="flex items-center justify-between mb-4">
-            <h3 className="text-sm font-semibold text-white font-heading">
+            <h3 className="text-sm font-semibold text-zinc-50 font-heading">
               Recent System Activity
             </h3>
             <span className="text-xs text-zinc-400 flex items-center gap-1">
@@ -335,12 +335,12 @@ export default function DashboardPage() {
             </span>
           </div>
 
-          <div className="flex-1 divide-y divide-[rgba(110,231,183,0.08)]">
+          <div className="flex-1 divide-y divide-zinc-800/70">
             {stats?.recentAudit && stats.recentAudit.length > 0 ? (
               stats.recentAudit.slice(0, 5).map((log: any) => (
                 <div key={log.id} className="py-2.5">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-medium text-emerald-300">
+                    <span className="text-xs font-mono font-medium text-zinc-200">
                       {log.action}
                     </span>
                     <span className="text-[10px] text-zinc-500">

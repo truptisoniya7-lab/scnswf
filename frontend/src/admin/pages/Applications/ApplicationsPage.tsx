@@ -362,7 +362,7 @@ export default function ApplicationsPage() {
 
         return (
           <div className="flex items-center gap-2">
-            <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/[0.08] text-[10px] font-semibold text-zinc-200">
+            <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-zinc-700 bg-zinc-800 text-[10px] font-semibold text-zinc-200">
               {initials || 'R'}
             </span>
             <span className="text-xs text-zinc-200 truncate max-w-[140px]" title={row.reviewerId || display}>
@@ -410,7 +410,7 @@ export default function ApplicationsPage() {
           </button>
 
           {openMenuId === row.id && (
-            <div className="absolute right-0 top-9 z-30 w-44 rounded-xl border border-white/15 bg-[#081f15] py-1.5 shadow-2xl text-left text-xs">
+            <div className="absolute right-0 top-9 z-30 w-44 rounded-xl border border-zinc-700 bg-[#131720] py-1.5 shadow-2xl text-left text-xs">
               <button
                 type="button"
                 onClick={() => {
@@ -418,7 +418,7 @@ export default function ApplicationsPage() {
                   setSelectedApp(row);
                   setIsDrawerOpen(true);
                 }}
-                className="w-full flex items-center gap-2 px-3 py-2 text-zinc-200 hover:bg-white/[0.06] cursor-pointer"
+                className="w-full flex items-center gap-2 px-3 py-2 text-zinc-200 hover:bg-zinc-800 cursor-pointer"
               >
                 <Eye className="h-3.5 w-3.5 text-zinc-400" />
                 <span>View application</span>
@@ -429,12 +429,12 @@ export default function ApplicationsPage() {
                   setOpenMenuId(null);
                   setAssigningApp(row);
                 }}
-                className="w-full flex items-center gap-2 px-3 py-2 text-zinc-200 hover:bg-white/[0.06] cursor-pointer"
+                className="w-full flex items-center gap-2 px-3 py-2 text-zinc-200 hover:bg-zinc-800 cursor-pointer"
               >
                 <UserPlus className="h-3.5 w-3.5 text-zinc-400" />
                 <span>Assign reviewer</span>
               </button>
-              <div className="my-1 border-t border-white/[0.08]" />
+              <div className="my-1 border-t border-zinc-800" />
               <button
                 type="button"
                 onClick={() => handleDeleteApp(row)}
@@ -524,7 +524,7 @@ export default function ApplicationsPage() {
       </div>
 
       {/* Tabs Strip with Counts */}
-      <div className="flex border-b border-white/[0.08] gap-6 text-xs font-semibold">
+      <div className="flex border-b border-zinc-800 gap-6 text-xs font-semibold">
         {(
           [
             { key: 'all', label: `All (${summary.all})` },
@@ -561,7 +561,7 @@ export default function ApplicationsPage() {
         extraFilters={
           <div className="flex flex-wrap items-center gap-2">
             {/* Status Filter Chips */}
-            <div className="inline-flex items-center rounded-lg border border-white/10 bg-[#081f15] p-1 gap-1">
+            <div className="inline-flex items-center rounded-lg border border-zinc-800 bg-[#131720] p-1 gap-1">
               {statusChips.map((chip) => {
                 const isActive = statusFilter === chip.value;
                 return (
@@ -574,7 +574,7 @@ export default function ApplicationsPage() {
                     }}
                     className={`rounded-md px-2.5 py-1 text-xs font-medium transition-colors cursor-pointer ${
                       isActive
-                        ? 'bg-emerald-500 text-slate-950 font-semibold'
+                        ? 'bg-emerald-500 text-zinc-950 font-semibold'
                         : 'text-zinc-400 hover:text-white'
                     }`}
                   >
@@ -585,7 +585,7 @@ export default function ApplicationsPage() {
             </div>
 
             {/* Date-range Filter */}
-            <div className="inline-flex items-center rounded-lg border border-white/10 bg-[#081f15] p-1 gap-1">
+            <div className="inline-flex items-center rounded-lg border border-zinc-800 bg-[#131720] p-1 gap-1">
               {(
                 [
                   { id: 'all', label: 'Any Date' },
@@ -602,7 +602,7 @@ export default function ApplicationsPage() {
                   }}
                   className={`rounded-md px-2.5 py-1 text-xs font-medium transition-colors cursor-pointer ${
                     datePreset === d.id
-                      ? 'bg-white/10 text-white font-semibold'
+                      ? 'bg-zinc-800 text-white font-semibold'
                       : 'text-zinc-400 hover:text-white'
                   }`}
                 >
@@ -621,7 +621,7 @@ export default function ApplicationsPage() {
                     setPage(1);
                   }}
                   aria-label="Start date"
-                  className="rounded-lg border border-white/10 bg-[#081f15] px-2.5 py-1.5 text-xs text-zinc-200 focus:border-emerald-500 focus:outline-none"
+                  className="rounded-lg border border-zinc-800 bg-[#131720] px-2.5 py-1.5 text-xs text-zinc-200 focus:border-emerald-500 focus:outline-none"
                 />
                 <span className="text-zinc-500">to</span>
                 <input
@@ -632,7 +632,7 @@ export default function ApplicationsPage() {
                     setPage(1);
                   }}
                   aria-label="End date"
-                  className="rounded-lg border border-white/10 bg-[#081f15] px-2.5 py-1.5 text-xs text-zinc-200 focus:border-emerald-500 focus:outline-none"
+                  className="rounded-lg border border-zinc-800 bg-[#131720] px-2.5 py-1.5 text-xs text-zinc-200 focus:border-emerald-500 focus:outline-none"
                 />
               </div>
             )}
@@ -697,7 +697,7 @@ export default function ApplicationsPage() {
 
       {/* Floating Bulk Action Bar */}
       {selectedIds.length > 0 && (
-        <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-40 flex items-center gap-3 rounded-2xl border border-white/15 bg-[#0a291b] px-4 py-2.5 shadow-2xl text-xs">
+        <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-40 flex items-center gap-3 rounded-2xl border border-zinc-700 bg-[#181D27] px-4 py-2.5 shadow-2xl text-xs">
           <span className="font-semibold text-white">
             {selectedIds.length} selected
           </span>
@@ -753,10 +753,10 @@ export default function ApplicationsPage() {
           onClick={() => setAssigningApp(null)}
         >
           <div
-            className="w-full max-w-sm rounded-2xl border border-white/15 bg-[#081f15] p-5 shadow-2xl space-y-4 text-xs"
+            className="w-full max-w-sm rounded-2xl border border-zinc-700 bg-[#131720] p-5 shadow-2xl space-y-4 text-xs"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between border-b border-white/[0.08] pb-3">
+            <div className="flex items-center justify-between border-b border-zinc-800 pb-3">
               <div>
                 <h3 className="text-sm font-bold text-white font-heading">
                   Assign Reviewer
@@ -797,7 +797,7 @@ export default function ApplicationsPage() {
                     className={`w-full flex items-center justify-between rounded-lg border px-3 py-2 text-left transition-colors cursor-pointer ${
                       isCurrent
                         ? 'border-emerald-500/40 bg-emerald-500/15 text-emerald-200'
-                        : 'border-white/[0.08] bg-[#061911] text-zinc-200 hover:bg-white/[0.05]'
+                        : 'border-zinc-800 bg-[#0E1117] text-zinc-200 hover:bg-zinc-800/60'
                     }`}
                   >
                     <div>

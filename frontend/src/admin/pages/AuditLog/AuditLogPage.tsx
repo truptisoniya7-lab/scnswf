@@ -61,7 +61,7 @@ export default function AuditLogPage() {
     {
       header: 'Action',
       cell: (row) => (
-        <span className="font-mono font-semibold text-emerald-400 bg-emerald-950/40 border border-emerald-800/40 px-2 py-0.5 rounded text-xs">
+        <span className="font-mono font-medium text-zinc-200 bg-zinc-800/80 border border-zinc-700/80 px-2.5 py-0.5 rounded-md text-xs">
           {row.action}
         </span>
       ),
@@ -94,7 +94,7 @@ export default function AuditLogPage() {
       {/* Header */}
       <div>
         <div className="flex items-center gap-2">
-          <Shield className="h-5 w-5 text-emerald-400" />
+          <Shield className="h-5 w-5 text-zinc-300" />
           <h2 className="text-xl font-bold text-white font-heading">
             Security & Compliance Audit Trail
           </h2>
@@ -147,7 +147,7 @@ export default function AuditLogPage() {
       {/* Inspector Modal */}
       {selectedLog && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
-          <div className="relative w-full max-w-xl rounded-2xl border border-[rgba(110,231,183,0.2)] bg-[#071f14] shadow-2xl p-6 text-zinc-200 text-xs space-y-4">
+          <div className="relative w-full max-w-xl rounded-2xl border border-zinc-700/80 bg-[#131720] shadow-2xl p-6 text-zinc-200 text-xs space-y-4">
             <div className="flex items-center justify-between border-b border-zinc-800 pb-3">
               <div>
                 <h3 className="text-sm font-bold text-white font-heading">
@@ -157,21 +157,21 @@ export default function AuditLogPage() {
               </div>
               <button
                 onClick={() => setSelectedLog(null)}
-                className="text-zinc-400 hover:text-white"
+                className="text-zinc-400 hover:text-white cursor-pointer"
               >
                 <X className="h-5 w-5" />
               </button>
             </div>
 
             <div className="space-y-3">
-              <div className="grid grid-cols-2 gap-2 rounded-lg border border-zinc-800 bg-[#04140c] p-3 text-xs">
+              <div className="grid grid-cols-2 gap-2 rounded-lg border border-zinc-800 bg-[#0E1117] p-3 text-xs">
                 <div>
                   <span className="text-zinc-500 block text-[10px] uppercase">Actor</span>
                   <span className="font-semibold text-white">{selectedLog.actor_email}</span>
                 </div>
                 <div>
                   <span className="text-zinc-500 block text-[10px] uppercase">Action</span>
-                  <span className="font-semibold text-emerald-400">{selectedLog.action}</span>
+                  <span className="font-mono font-semibold text-zinc-200">{selectedLog.action}</span>
                 </div>
               </div>
 
@@ -179,7 +179,7 @@ export default function AuditLogPage() {
                 <span className="text-zinc-400 font-semibold block mb-1">
                   Metadata & Event Details (JSON)
                 </span>
-                <pre className="rounded-lg border border-zinc-800 bg-[#04140c] p-3 font-mono text-[11px] text-zinc-300 max-h-60 overflow-y-auto">
+                <pre className="rounded-lg border border-zinc-800 bg-[#0E1117] p-3 font-mono text-[11px] text-zinc-300 max-h-60 overflow-y-auto">
                   {JSON.stringify(selectedLog.details || {}, null, 2)}
                 </pre>
               </div>

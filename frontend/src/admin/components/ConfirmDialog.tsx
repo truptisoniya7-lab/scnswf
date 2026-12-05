@@ -46,11 +46,11 @@ export const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
           animate={{ opacity: 1, scale: 1 }}
           exit={{ opacity: 0, scale: 0.95 }}
           transition={{ duration: 0.15 }}
-          className="relative w-full max-w-md overflow-hidden rounded-xl border border-[rgba(110,231,183,0.2)] bg-[#071f14] p-6 shadow-2xl z-10"
+          className="relative w-full max-w-md overflow-hidden rounded-xl border border-zinc-700/80 bg-[#131720] p-6 shadow-2xl z-10"
         >
           <button
             onClick={onCancel}
-            className="absolute top-4 right-4 rounded-lg p-1 text-zinc-400 hover:text-white transition-colors"
+            className="absolute top-4 right-4 rounded-lg p-1 text-zinc-400 hover:text-white transition-colors cursor-pointer"
           >
             <X className="h-5 w-5" />
           </button>
@@ -59,8 +59,8 @@ export const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
             <div
               className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full ${
                 isDestructive
-                  ? 'bg-rose-900/40 text-rose-400 border border-rose-700/40'
-                  : 'bg-emerald-900/40 text-emerald-400 border border-emerald-700/40'
+                  ? 'bg-rose-500/15 text-rose-400 border border-rose-500/30'
+                  : 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30'
               }`}
             >
               <AlertTriangle className="h-5 w-5" />
