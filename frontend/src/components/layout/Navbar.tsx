@@ -124,16 +124,16 @@ export default function Navbar() {
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <nav
-          className="flex items-center justify-between h-[72px] md:h-20"
+          className="flex items-center justify-between h-16 sm:h-[72px] lg:h-20 gap-2"
           aria-label="Main navigation"
         >
           {/* SCNSWF Logo */}
           <Link
             to="/"
-            className="flex items-center gap-2.5 sm:gap-3 group select-none shrink-0"
+            className="flex items-center gap-2 sm:gap-3 group select-none shrink-0"
             aria-label="SCNSWF Home"
           >
-            <div className="w-10 h-10 rounded-xl bg-white p-1.5 shadow-xs border border-[#cbd8cf] group-hover:border-[#105e49] transition-colors flex items-center justify-center">
+            <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-white p-1.5 shadow-xs border border-[#cbd8cf] group-hover:border-[#105e49] transition-colors flex items-center justify-center shrink-0">
               <img
                 src="/images/scnswf-lotus-flower.png"
                 alt="SCNSWF Logo"
@@ -141,24 +141,24 @@ export default function Navbar() {
               />
             </div>
             <div className="flex flex-col">
-              <span className="font-heading font-extrabold text-xl sm:text-2xl text-[#082e23] tracking-tight leading-none group-hover:text-[#105e49] transition-colors">
+              <span className="font-heading font-extrabold text-lg min-[360px]:text-xl sm:text-2xl text-[#082e23] tracking-tight leading-none group-hover:text-[#105e49] transition-colors">
                 SCNSWF
               </span>
-              <span className="text-[10px] sm:text-[11px] font-semibold tracking-wide text-slate-500 uppercase leading-tight mt-0.5">
+              <span className="text-[9px] min-[360px]:text-[10px] sm:text-[11px] font-semibold tracking-wide text-slate-500 uppercase leading-tight mt-0.5">
                 Healthcare for All
               </span>
             </div>
           </Link>
 
           {/* Desktop Nav Items */}
-          <ul className="hidden md:flex items-center gap-1 lg:gap-1.5" role="list">
+          <ul className="hidden lg:flex items-center gap-0.5 xl:gap-1.5" role="list">
             {NAV_LINKS.map((link) => {
               const active = isLinkActive(link.to)
               return (
                 <li key={link.to}>
                   <Link
                     to={link.to}
-                    className={`px-3 py-2 rounded-xl text-sm font-semibold transition-all duration-200 block ${
+                    className={`px-2.5 xl:px-3 py-2 rounded-xl text-[13px] xl:text-sm font-semibold whitespace-nowrap transition-all duration-200 block ${
                       active
                         ? 'text-[#105e49] bg-[#f0fbf7] border border-[#d1f4eb]/70 shadow-2xs'
                         : 'text-slate-600 hover:text-[#105e49] hover:bg-[#f8faf7] border border-transparent'
@@ -173,7 +173,7 @@ export default function Navbar() {
           </ul>
 
           {/* Desktop Actions — User Status or Login + Donate */}
-          <div className="hidden md:flex items-center gap-2.5">
+          <div className="hidden lg:flex items-center gap-2 xl:gap-2.5 shrink-0">
             {authUser ? (
               <div className="flex items-center gap-2">
                 {(authUser.systemRole === 'staff' ||
@@ -225,19 +225,19 @@ export default function Navbar() {
             </Button>
           </div>
 
-          {/* Mobile Right: Donate + Hamburger Toggle */}
-          <div className="flex items-center gap-2 md:hidden">
+          {/* Mobile & Tablet Right: Donate + Hamburger Toggle */}
+          <div className="flex items-center gap-1.5 min-[360px]:gap-2 lg:hidden shrink-0">
             <Link
               to="/donate"
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-emerald-600 bg-emerald-600 text-white text-xs font-semibold shadow-xs"
+              className="flex items-center gap-1 min-[360px]:gap-1.5 px-2.5 min-[360px]:px-3 py-1.5 rounded-full border border-emerald-600 bg-emerald-600 text-white text-[11px] min-[360px]:text-xs font-semibold shadow-xs whitespace-nowrap"
             >
-              <Heart className="w-3.5 h-3.5 fill-white" />
+              <Heart className="w-3.5 h-3.5 fill-white shrink-0" />
               <span>Donate</span>
             </Link>
 
             <button
               type="button"
-              className="p-2.5 rounded-xl text-slate-700 hover:text-[#105e49] hover:bg-[#f0fbf7] transition-colors cursor-pointer min-w-[44px] min-h-[44px] flex items-center justify-center"
+              className="p-2 rounded-xl text-slate-700 hover:text-[#105e49] hover:bg-[#f0fbf7] transition-colors cursor-pointer min-w-[40px] min-h-[40px] sm:min-w-[44px] sm:min-h-[44px] flex items-center justify-center"
               onClick={() => setOpen((prev) => !prev)}
               aria-label={open ? 'Close menu' : 'Open menu'}
               aria-expanded={open}
@@ -248,7 +248,7 @@ export default function Navbar() {
         </nav>
       </div>
 
-      {/* Mobile Drawer */}
+      {/* Mobile & Tablet Drawer */}
       <AnimatePresence>
         {open && (
           <>
@@ -258,7 +258,7 @@ export default function Navbar() {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.2 }}
-              className="fixed inset-0 top-[72px] bg-[#051b14]/50 backdrop-blur-xs md:hidden z-40"
+              className="fixed inset-0 top-16 sm:top-[72px] bg-[#051b14]/50 backdrop-blur-xs lg:hidden z-40"
               onClick={() => setOpen(false)}
               aria-hidden="true"
             />
@@ -269,7 +269,7 @@ export default function Navbar() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -10 }}
               transition={{ duration: 0.2, ease: 'easeOut' }}
-              className="relative z-50 md:hidden bg-white border-b border-[#e3eae4] shadow-2xl overflow-y-auto max-h-[calc(100vh-72px)]"
+              className="relative z-50 lg:hidden bg-white border-b border-[#e3eae4] shadow-2xl overflow-y-auto max-h-[calc(100dvh-64px)] sm:max-h-[calc(100dvh-72px)]"
             >
               <div className="max-w-7xl mx-auto px-5 py-5 flex flex-col gap-1.5">
                 {NAV_LINKS.map((link) => {
@@ -340,7 +340,7 @@ export default function Navbar() {
                       </div>
                     </div>
                   ) : (
-                    <div className="grid grid-cols-2 gap-2">
+                    <div className="grid grid-cols-1 min-[360px]:grid-cols-2 gap-2">
                       <Link
                         to="/login"
                         onClick={() => setOpen(false)}

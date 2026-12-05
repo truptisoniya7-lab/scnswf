@@ -68,12 +68,12 @@ export function OtpStep({
   return (
     <div className="space-y-5">
       <div className="text-center">
-        <h2 className="text-xl sm:text-2xl font-bold font-heading text-[var(--text,#e8fff3)] tracking-tight">
+        <h2 className="text-xl sm:text-2xl font-bold font-heading text-[#0f2419] tracking-tight">
           Verify your email
         </h2>
-        <p className="text-xs sm:text-sm text-[var(--text-muted,#9bc9b0)] mt-1.5 leading-relaxed">
+        <p className="text-xs sm:text-sm text-[#4b6a5b] mt-1.5 leading-relaxed">
           We sent a 6-digit code to{' '}
-          <strong className="text-[var(--text,#e8fff3)] font-semibold">{maskEmail(email)}</strong>
+          <strong className="text-[#0f2419] font-semibold">{maskEmail(email)}</strong>
         </p>
       </div>
 
@@ -82,14 +82,14 @@ export function OtpStep({
         <div
           role="alert"
           aria-live="polite"
-          className="p-3 rounded-xl bg-red-950/60 border border-[var(--danger,#f87171)]/50 text-[var(--text,#e8fff3)] text-xs flex items-start gap-2.5 animate-fadeIn"
+          className="p-3 rounded-xl bg-red-50 border border-red-200 text-red-800 text-xs flex items-start gap-2.5 animate-fadeIn"
         >
-          <AlertCircle className="w-4 h-4 shrink-0 text-[var(--danger,#f87171)] mt-0.5" />
+          <AlertCircle className="w-4 h-4 shrink-0 text-red-600 mt-0.5" />
           <span className="flex-1 leading-snug">{errorMsg}</span>
           <button
             type="button"
             onClick={onClearError}
-            className="text-[var(--text-muted,#9bc9b0)] hover:text-white text-xs px-1"
+            className="text-red-500 hover:text-red-700 text-xs px-1 cursor-pointer"
           >
             ✕
           </button>
@@ -113,14 +113,14 @@ export function OtpStep({
         type="button"
         disabled={otp.length !== 6 || isLoading}
         onClick={() => handleAutoSubmit(otp)}
-        className="w-full h-12 rounded-xl text-[var(--bg-deep,#04140c)] font-heading font-bold text-sm tracking-wide transition-all duration-200 flex items-center justify-center cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed shadow-[0_4px_16px_rgba(31,157,98,0.3)] hover:shadow-[0_6px_22px_rgba(52,211,153,0.45)] hover:-translate-y-0.5 active:translate-y-0"
+        className="w-full h-12 rounded-xl text-white font-heading font-bold text-sm tracking-wide transition-all duration-200 flex items-center justify-center cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed shadow-[0_4px_14px_rgba(26,92,60,0.35)] hover:shadow-[0_6px_20px_rgba(26,92,60,0.5)] hover:-translate-y-0.5 active:translate-y-0"
         style={{
-          background: 'linear-gradient(135deg, var(--green-500, #1f9d62), var(--green-400, #34d399))',
+          background: 'linear-gradient(135deg, #1a5c3c, #2d7a56)',
         }}
       >
         {isLoading ? (
           <div className="flex items-center gap-2">
-            <Loader2 className="w-4 h-4 animate-spin text-[var(--bg-deep,#04140c)]" />
+            <Loader2 className="w-4 h-4 animate-spin text-white" />
             <span>Verifying code...</span>
           </div>
         ) : (
@@ -129,12 +129,12 @@ export function OtpStep({
       </button>
 
       {/* Resend & Change Email Actions */}
-      <div className="flex items-center justify-between text-xs pt-1 text-[var(--text-muted,#9bc9b0)]">
+      <div className="flex items-center justify-between text-xs pt-1 text-[#4b6a5b]">
         <button
           type="button"
           onClick={onBackToDetails}
           disabled={isLoading}
-          className="inline-flex items-center gap-1 hover:text-[var(--text,#e8fff3)] transition-colors cursor-pointer py-1"
+          className="inline-flex items-center gap-1 hover:text-[#1a5c3c] transition-colors cursor-pointer py-1 font-medium"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
           <span>Change email</span>
@@ -142,17 +142,17 @@ export function OtpStep({
 
         <div>
           {resendCount >= 5 ? (
-            <span className="text-[var(--danger,#f87171)]">Max resends reached</span>
+            <span className="text-red-600 font-medium">Max resends reached</span>
           ) : isActive ? (
             <span>
-              Resend in <strong className="text-[var(--text,#e8fff3)]">{secondsLeft}s</strong>
+              Resend in <strong className="text-[#0f2419]">{secondsLeft}s</strong>
             </span>
           ) : (
             <button
               type="button"
               disabled={isResending || isLoading}
               onClick={handleResendClick}
-              className="font-bold underline text-[var(--green-300,#6ee7b7)] hover:text-[var(--green-400,#34d399)] transition-colors cursor-pointer disabled:opacity-50"
+              className="font-bold underline text-[#1a5c3c] hover:text-[#2d7a56] transition-colors cursor-pointer disabled:opacity-50"
             >
               {isResending ? 'Sending...' : 'Resend code'}
             </button>

@@ -35,17 +35,15 @@ const DEFAULT_PROGRAMS: ProgramDisplayItem[] = [
     icon: Activity,
     tag: "Primary Healthcare",
     title: "Healthcare & Medical Relief",
-    summary: "Bringing routine medical consultations, mobile clinics, basic point-of-care diagnostics, and free essential medicines directly to rural hamlets lacking health centers.",
-    description: "Our mobile health units operate on regular monthly schedules across designated village blocks. Staffed with visiting doctors, nurses, and community health volunteers, services include general outpatient consultations, blood pressure & diabetes screening, maternal health checkups, and tertiary hospital referral linkages.",
-    coverage: "High-need rural blocks in Khurda, Nayagarh & adjacent districts",
-    focus: "Doorstep Doctor Consultations & Diagnostic Screenings",
+    summary: "Mobile clinics, doctor checkups, diagnostics, and free medicines for rural villages.",
+    description: "",
+    coverage: "Khurda, Nayagarh & rural Odisha",
+    focus: "Doorstep Clinics & Diagnostics",
     services: [
-      "Outpatient Doctor Consultations",
-      "Blood Pressure & Blood Sugar Screenings",
-      "Essential Medicine Dispensation",
-      "Maternal & Child Health Check-ups",
-      "Specialist Hospital Referral Linkage",
-      "Preventive Health Education"
+      "Doctor Consultations",
+      "BP & Blood Sugar Screenings",
+      "Free Essential Medicines",
+      "Hospital Referral Linkage",
     ],
     color: "#1b6b68",
     bg: "#edfafa",
@@ -57,17 +55,15 @@ const DEFAULT_PROGRAMS: ProgramDisplayItem[] = [
     icon: Baby,
     tag: "Maternal Wellness",
     title: "Maternal & Child Health",
-    summary: "Supporting expectant mothers and newborns through regular prenatal check-ups, institutional delivery counseling, and childhood nutrition awareness.",
-    description: "Working collaboratively with grassroots ASHA and Anganwadi workers, our team conducts village antenatal awareness sessions, iron & folate tracking, safe delivery planning, and home visits for new mothers to promote exclusive breastfeeding and immunization adherence.",
-    coverage: "Tribal and underserved rural areas of Odisha",
-    focus: "Antenatal Support & Safe Institutional Delivery Counseling",
+    summary: "Prenatal checkups, safe delivery guidance, and newborn nutrition support.",
+    description: "",
+    coverage: "Tribal & rural areas of Odisha",
+    focus: "Prenatal Care & Maternal Nutrition",
     services: [
-      "Antenatal Screening Coordination",
-      "Nutrition & Anemia Education",
-      "Institutional Delivery Facilitation",
-      "Postnatal Newborn Care Guidance",
+      "Antenatal Checkups",
+      "Nutrition & Anemia Support",
+      "Safe Delivery Counseling",
       "Infant Immunization Tracking",
-      "Caregiver Health Counseling"
     ],
     color: "#c94a2e",
     bg: "#fde8e0",
@@ -79,17 +75,15 @@ const DEFAULT_PROGRAMS: ProgramDisplayItem[] = [
     icon: GraduationCap,
     tag: "Livelihood & Skills",
     title: "Education & Skill Development",
-    summary: "Empowering rural youth and women self-help groups with vocational training, tailoring, and market-linked digital skills to build sustainable incomes.",
-    description: "Vocational workshops and short-term certificate modules designed to cultivate self-employment and micro-entrepreneurship. Focus areas include sewing, craft production, computer literacy, and basic business record-keeping.",
-    coverage: "Rural clusters and peri-urban hubs in Odisha",
-    focus: "Vocational Training & Micro-Entrepreneurship Modules",
+    summary: "Vocational training, tailoring, and digital skills for rural youth and women.",
+    description: "",
+    coverage: "Rural & peri-urban Odisha",
+    focus: "Vocational & Digital Skills",
     services: [
-      "Tailoring & Garment Making Courses",
-      "Basic Computer & Digital Skills",
-      "Women Self-Help Group (SHG) Support",
-      "Financial Literacy & Banking Guidance",
-      "Market Linkage & Exhibition Assistance",
-      "Youth Career Counseling"
+      "Tailoring & Garment Training",
+      "Basic Computer Literacy",
+      "Women SHG Support",
+      "Market Linkage Assistance",
     ],
     color: "#d97706",
     bg: "#fffbeb",
@@ -101,17 +95,15 @@ const DEFAULT_PROGRAMS: ProgramDisplayItem[] = [
     icon: Megaphone,
     tag: "Preventive Awareness",
     title: "Health & Hygiene Awareness Campaigns",
-    summary: "Community-level behavior change campaigns on sanitation, menstrual hygiene, seasonal fever prevention, and healthy lifestyle choices.",
-    description: "Through village meetings, street awareness sessions, and peer-to-peer dialogues, we address knowledge gaps in personal hygiene, adolescent health, and vector-borne disease prevention like dengue and malaria.",
-    coverage: "Targeted rural communities and local schools",
-    focus: "Village-level Sanitation & Preventative Education",
+    summary: "Community drives on sanitation, menstrual hygiene, and disease prevention.",
+    description: "",
+    coverage: "Rural communities & local schools",
+    focus: "Sanitation & Preventive Health",
     services: [
-      "Menstrual Hygiene Awareness for Adolescents",
-      "Sanitation & Handwashing Demonstrations",
-      "Malaria & Dengue Prevention Drives",
-      "Tobacco & Substance Abuse Sensitization",
-      "School Health & Nutrition Camps",
-      "Community Health Volunteer Training"
+      "Menstrual Hygiene Sessions",
+      "Handwashing Demonstrations",
+      "Dengue & Malaria Prevention",
+      "School Health Camps",
     ],
     color: "#1b6b68",
     bg: "#edfafa",
@@ -123,17 +115,15 @@ const DEFAULT_PROGRAMS: ProgramDisplayItem[] = [
     icon: Droplets,
     tag: "WASH Initiatives",
     title: "Clean Water & Sanitation",
-    summary: "Promoting access to potable drinking water and clean sanitation practices in vulnerable rural hamlets.",
-    description: "Collaborating with local community leadership to evaluate water contamination risks, demonstrate household filtration methods, and assist in maintaining clean water points and school sanitation blocks.",
-    coverage: "Selected rural settlements and flood-prone blocks",
-    focus: "Safe Drinking Water Access & Sanitation Maintenance",
+    summary: "Safe drinking water access, filtration demos, and school sanitation support.",
+    description: "",
+    coverage: "Rural & flood-prone blocks",
+    focus: "Safe Drinking Water & WASH",
     services: [
-      "Potable Water Testing & Risk Identification",
-      "Household Filtration Guidance",
-      "Sanitation Facility Promotion",
-      "Flood Resilience Hygiene Education",
-      "School WASH Infrastructure Support",
-      "Village Water Committee Guidance"
+      "Water Quality Testing",
+      "Household Filtration Demos",
+      "School Sanitation Support",
+      "Flood Hygiene Education",
     ],
     color: "#279490",
     bg: "#edfafa",
@@ -145,17 +135,15 @@ const DEFAULT_PROGRAMS: ProgramDisplayItem[] = [
     icon: HandHeart,
     tag: "Community Inclusion",
     title: "Disaster Relief & Community Welfare",
-    summary: "Assisting vulnerable families during seasonal flooding, cyclones, and providing disability mobility linkages.",
-    description: "Identifying marginalized individuals in rural areas, coordinating disaster relief rations, assisting with medical rehabilitation, and connecting beneficiaries to government welfare programs.",
-    coverage: "Coastal and riverine rural blocks in Odisha",
-    focus: "Rapid Emergency Response & Assistive Aid Linkage",
+    summary: "Emergency rations during cyclones/floods and assistive aid for seniors and PwDs.",
+    description: "",
+    coverage: "Coastal & riverine Odisha",
+    focus: "Emergency Relief & Mobility Aid",
     services: [
-      "Emergency Food Rations & Water Relief",
-      "Assistive Device Facilitation (Crutches, Wheelchairs)",
-      "Disability Certificate Application Assistance",
-      "Government Welfare Pension Linkage",
-      "Shelter Rehabilitation Guidance",
-      "Caregiver Support & Sensitization"
+      "Emergency Food & Water Relief",
+      "Wheelchair & Crutch Support",
+      "Disability Certificate Help",
+      "Welfare Pension Linkage",
     ],
     color: "#134a48",
     bg: "#edfafa",
@@ -221,7 +209,7 @@ export default function Programs() {
     <>
       {/* ── Hero ── */}
       <section
-        className="relative pt-24 pb-14 md:pt-28 md:pb-18 overflow-hidden"
+        className="relative pt-16 pb-12 sm:pt-24 sm:pb-14 md:pt-28 md:pb-18 overflow-hidden"
         style={{
           background: "linear-gradient(155deg, #0a1f1e 0%, #134a48 50%, #1b6b68 90%)",
         }}
@@ -273,11 +261,11 @@ export default function Programs() {
               )}
             </div>
 
-            <h1 className="font-display text-4xl sm:text-5xl font-extrabold text-white leading-tight mb-4">
+            <h1 className="font-display text-3xl sm:text-5xl font-extrabold text-white leading-tight mb-4">
               Our <span className="text-gradient">Programs</span>
             </h1>
             <p className="text-base sm:text-lg leading-relaxed max-w-2xl mb-6 font-normal" style={{ color: "rgba(255,255,255,0.85)" }}>
-              Each program addresses documented gaps in primary healthcare, maternal health, and livelihood resilience — shaped by active dialogue with local communities.
+              Targeted programs for primary healthcare, maternal wellness, and rural livelihoods.
             </p>
 
             {/* Quick anchors */}
@@ -308,10 +296,10 @@ export default function Programs() {
       </section>
 
       {/* ── Category Filter Bar ── */}
-      <section className="bg-slate-50 border-b border-slate-200 py-4 sticky top-16 z-20 backdrop-blur-md bg-slate-50/90 shadow-xs">
+      <section className="bg-slate-50 border-b border-slate-200 py-3 sm:py-4 sticky top-16 sm:top-[72px] lg:top-20 z-20 backdrop-blur-md bg-slate-50/90 shadow-xs">
         <div className="container-custom">
-          <div className="flex items-center justify-between sm:justify-center gap-2 overflow-x-auto pb-1 sm:pb-0">
-            <div className="flex items-center gap-2 overflow-x-auto">
+          <div className="flex items-center justify-between lg:justify-center gap-2 min-w-0">
+            <div className="flex items-center gap-2 overflow-x-auto pb-1 sm:pb-0 min-w-0">
               {availableTags.map((tag) => (
                 <button
                   key={tag}
@@ -378,7 +366,7 @@ export default function Programs() {
           )}
 
           <AnimatePresence>
-            {!isLoading && filteredPrograms.map(({ slug, icon: Icon, tag, title, summary, description, coverage, focus, services, color, bg, image, placeholderLabel, isLive }) => (
+            {!isLoading && filteredPrograms.map(({ slug, icon: Icon, tag, title, summary, coverage, focus, services, color, bg, image, placeholderLabel, isLive }) => (
               <motion.div
                 key={slug}
                 id={slug}
@@ -386,12 +374,12 @@ export default function Programs() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.1 }}
                 transition={{ duration: 0.5 }}
-                className="scroll-mt-24 p-6 sm:p-8 rounded-3xl border border-slate-200/80 bg-white shadow-sm hover:shadow-md transition-shadow"
+                className="scroll-mt-32 p-4 min-[360px]:p-6 sm:p-8 rounded-3xl border border-slate-200/80 bg-white shadow-sm hover:shadow-md transition-shadow"
               >
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-center">
                   {/* Left: Text & Services */}
                   <div className="lg:col-span-7">
-                    <div className="flex items-center gap-3 mb-4">
+                    <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 mb-4">
                       <div className="w-10 h-10 rounded-xl flex items-center justify-center" style={{ background: bg }}>
                         <Icon size={20} style={{ color }} />
                       </div>
@@ -408,14 +396,11 @@ export default function Programs() {
                       )}
                     </div>
 
-                    <h2 className="font-display text-2xl sm:text-3xl font-bold mb-3 text-slate-900">
+                    <h2 className="font-display text-2xl sm:text-3xl font-bold mb-2.5 text-slate-900">
                       {title}
                     </h2>
-                    <p className="text-sm sm:text-base leading-relaxed mb-4 text-slate-700 font-medium">
+                    <p className="text-sm sm:text-base leading-relaxed mb-5 text-slate-600 line-clamp-2">
                       {summary}
-                    </p>
-                    <p className="text-xs sm:text-sm leading-relaxed mb-6 text-slate-500">
-                      {description}
                     </p>
 
                     {/* Coverage & Focus info */}
@@ -424,24 +409,24 @@ export default function Programs() {
                         <MapPin size={16} className="text-teal-600 shrink-0 mt-0.5" />
                         <div>
                           <span className="font-bold text-slate-800">Coverage:</span>
-                          <div className="text-slate-600">{coverage}</div>
+                          <div className="text-slate-600 line-clamp-1">{coverage}</div>
                         </div>
                       </div>
                       <div className="flex items-start gap-2">
                         <Stethoscope size={16} className="text-teal-600 shrink-0 mt-0.5" />
                         <div>
-                          <span className="font-bold text-slate-800">Operational Focus:</span>
-                          <div className="text-slate-600">{focus}</div>
+                          <span className="font-bold text-slate-800">Focus:</span>
+                          <div className="text-slate-600 line-clamp-1">{focus}</div>
                         </div>
                       </div>
                     </div>
 
-                    <div className="flex flex-wrap items-center gap-4">
+                    <div className="flex flex-col min-[420px]:flex-row flex-wrap items-stretch min-[420px]:items-center gap-3 sm:gap-4">
                       <Link to={`/programs/${slug}`} className="btn btn-secondary text-xs sm:text-sm">
-                        Detailed Program Scope <ArrowRight size={16} />
+                        View Details <ArrowRight size={16} />
                       </Link>
                       <Link to="/donate" className="btn btn-accent text-xs sm:text-sm">
-                        <Heart size={14} fill="currentColor" /> Support this Program
+                        <Heart size={14} fill="currentColor" /> Support Program
                       </Link>
                     </div>
                   </div>
@@ -458,12 +443,12 @@ export default function Programs() {
                       />
                     </div>
 
-                    <div className="p-5 rounded-2xl border" style={{ background: bg, borderColor: `${color}25` }}>
-                      <h3 className="font-display font-bold text-xs uppercase tracking-wider mb-3 text-slate-900">
-                        Core Field Services
+                    <div className="p-4 rounded-2xl border" style={{ background: bg, borderColor: `${color}25` }}>
+                      <h3 className="font-display font-bold text-xs uppercase tracking-wider mb-2.5 text-slate-900">
+                        Key Services
                       </h3>
-                      <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2">
-                        {services.map(s => (
+                      <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        {services.slice(0, 4).map(s => (
                           <li key={s} className="flex items-center gap-2 text-xs font-medium text-slate-700">
                             <CheckCircle2 size={14} style={{ color }} className="shrink-0" />
                             <span>{s}</span>
@@ -483,10 +468,10 @@ export default function Programs() {
       <section className="py-14 bg-slate-50 border-t border-slate-200">
         <div className="container-custom text-center max-w-2xl mx-auto">
           <h2 className="font-display text-3xl font-bold text-slate-900 mb-3">
-            Want to Collaborate on a Program?
+            Collaborate on a Program
           </h2>
           <p className="text-sm text-slate-600 mb-6 leading-relaxed">
-            We welcome collaboration with medical institutions, CSR partners, and local organizations to widen grassroots coverage.
+            Partner with us to expand rural healthcare and community outreach.
           </p>
           <div className="flex flex-wrap justify-center gap-4">
             <Link to="/get-involved/partner" className="btn btn-primary">

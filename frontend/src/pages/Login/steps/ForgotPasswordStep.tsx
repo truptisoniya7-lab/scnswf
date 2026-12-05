@@ -92,9 +92,9 @@ export function ForgotPasswordStep({
 
   // Helper: compute border class without inline ternary to avoid parser issues
   const getBorderClass = (field: string, hasError: boolean) => {
-    if (hasError) return 'border-red-400 shadow-[0_0_0_3px_rgba(248,113,113,0.12)]'
-    if (focusedField === field) return 'border-[#1a5c3c] shadow-[0_0_0_3px_rgba(26,92,60,0.1)]'
-    return 'border-[#c8e6d8] hover:border-[#2d7a56]/50'
+    if (hasError) return 'border-red-500 bg-red-50/30 shadow-[0_0_0_3px_rgba(239,68,68,0.12)]'
+    if (focusedField === field) return 'border-[#1a5c3c] bg-white shadow-[0_0_0_3px_rgba(26,92,60,0.14)]'
+    return 'border-[#a9d1bd] bg-[#f4f9f6] hover:border-[#2d7a56]'
   }
 
   const ErrorBanner = () =>
@@ -123,8 +123,8 @@ export function ForgotPasswordStep({
           <ErrorBanner />
 
           <div className="relative">
-            <div className={`relative rounded-xl border transition-all h-12 flex items-center px-3.5 bg-[#f8fbf9] ${getBorderClass('req-email', Boolean(requestErrors.email))}`}>
-              <Mail className="w-4 h-4 text-[#2d7a56] shrink-0 mr-2.5" />
+            <div className={`relative rounded-xl border transition-all h-12 flex items-center px-3.5 ${getBorderClass('req-email', Boolean(requestErrors.email))}`}>
+              <Mail className="w-4 h-4 text-[#1a5c3c] shrink-0 mr-2.5" />
               <input
                 id="forgot-email"
                 type="email"
@@ -134,11 +134,11 @@ export function ForgotPasswordStep({
                 onFocus={() => { setFocusedField('req-email'); setServerError(null) }}
                 onBlur={() => setFocusedField(null)}
                 placeholder="Email Address"
-                className="w-full bg-transparent text-[#1a2e1e] text-sm outline-none placeholder-[#8aab98] disabled:opacity-50"
+                className="w-full bg-transparent text-[#0f2419] text-sm font-medium outline-none placeholder-[#5a7868] disabled:opacity-50"
               />
             </div>
             {requestErrors.email && (
-              <p className="text-[11px] text-red-500 mt-1 ml-1 font-medium">{requestErrors.email.message}</p>
+              <p className="text-[11px] text-red-600 mt-1 ml-1 font-medium">{requestErrors.email.message}</p>
             )}
           </div>
 
@@ -173,8 +173,8 @@ export function ForgotPasswordStep({
 
           {/* OTP Code */}
           <div className="relative">
-            <div className={`relative rounded-xl border transition-all h-12 flex items-center px-3.5 bg-[#f8fbf9] ${getBorderClass('reset-otp', Boolean(resetErrors.otp))}`}>
-              <Lock className="w-4 h-4 text-[#2d7a56] shrink-0 mr-2.5" />
+            <div className={`relative rounded-xl border transition-all h-12 flex items-center px-3.5 ${getBorderClass('reset-otp', Boolean(resetErrors.otp))}`}>
+              <Lock className="w-4 h-4 text-[#1a5c3c] shrink-0 mr-2.5" />
               <input
                 id="reset-otp"
                 type="text"
@@ -185,18 +185,18 @@ export function ForgotPasswordStep({
                 onFocus={() => { setFocusedField('reset-otp'); setServerError(null) }}
                 onBlur={() => setFocusedField(null)}
                 placeholder="6-Digit Recovery Code"
-                className="w-full bg-transparent text-[#1a2e1e] text-sm tracking-widest font-mono outline-none placeholder-[#8aab98] disabled:opacity-50"
+                className="w-full bg-transparent text-[#0f2419] text-sm tracking-widest font-mono font-semibold outline-none placeholder-[#5a7868] disabled:opacity-50"
               />
             </div>
             {resetErrors.otp && (
-              <p className="text-[11px] text-red-500 mt-1 ml-1 font-medium">{resetErrors.otp.message}</p>
+              <p className="text-[11px] text-red-600 mt-1 ml-1 font-medium">{resetErrors.otp.message}</p>
             )}
           </div>
 
           {/* New Password */}
           <div className="relative">
-            <div className={`relative rounded-xl border transition-all h-12 flex items-center px-3.5 bg-[#f8fbf9] ${getBorderClass('newPassword', Boolean(resetErrors.newPassword))}`}>
-              <Lock className="w-4 h-4 text-[#2d7a56] shrink-0 mr-2.5" />
+            <div className={`relative rounded-xl border transition-all h-12 flex items-center px-3.5 ${getBorderClass('newPassword', Boolean(resetErrors.newPassword))}`}>
+              <Lock className="w-4 h-4 text-[#1a5c3c] shrink-0 mr-2.5" />
               <input
                 id="reset-new-password"
                 type={showNewPassword ? 'text' : 'password'}
@@ -206,21 +206,21 @@ export function ForgotPasswordStep({
                 onFocus={() => { setFocusedField('newPassword'); setServerError(null) }}
                 onBlur={() => setFocusedField(null)}
                 placeholder="New Password (min 6 chars)"
-                className="w-full bg-transparent text-[#1a2e1e] text-sm outline-none placeholder-[#8aab98] pr-8 disabled:opacity-50"
+                className="w-full bg-transparent text-[#0f2419] text-sm font-medium outline-none placeholder-[#5a7868] pr-8 disabled:opacity-50"
               />
-              <button type="button" onClick={() => setShowNewPassword(!showNewPassword)} tabIndex={-1} className="absolute right-3 text-[#8aab98] hover:text-[#1a5c3c] transition-colors cursor-pointer">
+              <button type="button" onClick={() => setShowNewPassword(!showNewPassword)} tabIndex={-1} className="absolute right-3 text-[#4b6a5b] hover:text-[#1a5c3c] transition-colors cursor-pointer">
                 {showNewPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
               </button>
             </div>
             {resetErrors.newPassword && (
-              <p className="text-[11px] text-red-500 mt-1 ml-1 font-medium">{resetErrors.newPassword.message}</p>
+              <p className="text-[11px] text-red-600 mt-1 ml-1 font-medium">{resetErrors.newPassword.message}</p>
             )}
           </div>
 
           {/* Confirm Password */}
           <div className="relative">
-            <div className={`relative rounded-xl border transition-all h-12 flex items-center px-3.5 bg-[#f8fbf9] ${getBorderClass('confirmNewPassword', Boolean(resetErrors.confirmNewPassword))}`}>
-              <Lock className="w-4 h-4 text-[#2d7a56] shrink-0 mr-2.5" />
+            <div className={`relative rounded-xl border transition-all h-12 flex items-center px-3.5 ${getBorderClass('confirmNewPassword', Boolean(resetErrors.confirmNewPassword))}`}>
+              <Lock className="w-4 h-4 text-[#1a5c3c] shrink-0 mr-2.5" />
               <input
                 id="reset-confirm-password"
                 type={showConfirmPassword ? 'text' : 'password'}
@@ -230,14 +230,14 @@ export function ForgotPasswordStep({
                 onFocus={() => { setFocusedField('confirmNewPassword'); setServerError(null) }}
                 onBlur={() => setFocusedField(null)}
                 placeholder="Confirm New Password"
-                className="w-full bg-transparent text-[#1a2e1e] text-sm outline-none placeholder-[#8aab98] pr-8 disabled:opacity-50"
+                className="w-full bg-transparent text-[#0f2419] text-sm font-medium outline-none placeholder-[#5a7868] pr-8 disabled:opacity-50"
               />
-              <button type="button" onClick={() => setShowConfirmPassword(!showConfirmPassword)} tabIndex={-1} className="absolute right-3 text-[#8aab98] hover:text-[#1a5c3c] transition-colors cursor-pointer">
+              <button type="button" onClick={() => setShowConfirmPassword(!showConfirmPassword)} tabIndex={-1} className="absolute right-3 text-[#4b6a5b] hover:text-[#1a5c3c] transition-colors cursor-pointer">
                 {showConfirmPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
               </button>
             </div>
             {resetErrors.confirmNewPassword && (
-              <p className="text-[11px] text-red-500 mt-1 ml-1 font-medium">{resetErrors.confirmNewPassword.message}</p>
+              <p className="text-[11px] text-red-600 mt-1 ml-1 font-medium">{resetErrors.confirmNewPassword.message}</p>
             )}
           </div>
 

@@ -139,14 +139,31 @@ export default function RegisterPage() {
       shouldReduceMotion ? { opacity: 0 } : { opacity: 0, x: dir > 0 ? -30 : 30 },
   }
 
+  const handleShellBack = () => {
+    setErrorMsg(null)
+    if (step === 3) {
+      setDirection(-1)
+      setStep(2)
+    } else if (step === 2) {
+      setDirection(-1)
+      setStep(1)
+    } else if (window.history.length > 1) {
+      navigate(-1)
+    } else {
+      navigate('/')
+    }
+  }
+
   return (
     <AuthShell
+      showBack={!isSuccess}
+      onBack={handleShellBack}
       footerLink={
         <p>
           Already have an account?{' '}
           <Link
             to="/login"
-            className="font-bold text-[var(--green-300,#6ee7b7)] hover:text-[var(--green-400,#34d399)] transition-colors hover:underline"
+            className="font-bold text-[#1a5c3c] hover:text-[#2d7a56] transition-colors hover:underline"
           >
             Log in
           </Link>
@@ -159,13 +176,13 @@ export default function RegisterPage() {
       {/* Success Overlay */}
       {isSuccess ? (
         <div className="py-12 flex flex-col items-center justify-center text-center space-y-4 animate-fadeIn">
-          <div className="w-16 h-16 rounded-full bg-[var(--green-400,#34d399)] text-[var(--bg-deep,#04140c)] flex items-center justify-center shadow-[0_0_24px_rgba(52,211,153,0.6)] animate-bounce">
+          <div className="w-16 h-16 rounded-full bg-[#1a5c3c] text-white flex items-center justify-center shadow-[0_0_24px_rgba(26,92,60,0.4)] animate-bounce">
             <Check className="w-10 h-10 stroke-[3]" />
           </div>
-          <h2 className="text-xl font-bold font-heading text-[var(--text,#e8fff3)]">
+          <h2 className="text-xl font-bold font-heading text-[#0f2419]">
             Account created!
           </h2>
-          <p className="text-xs text-[var(--text-muted,#9bc9b0)]">
+          <p className="text-xs text-[#4a6b5a]">
             Redirecting to your profile...
           </p>
         </div>

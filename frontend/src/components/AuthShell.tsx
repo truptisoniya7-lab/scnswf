@@ -15,7 +15,7 @@ interface AuthShellProps {
 
     return (
       <div
-        className="relative min-h-[100dvh] w-full flex flex-col items-center justify-start overflow-hidden select-none font-sans"
+        className="relative min-h-[100dvh] w-full flex flex-col items-center justify-start overflow-x-hidden font-sans"
         style={{ backgroundColor: '#e8f5f0' }}
       >
           {/* ── Light nature-themed SVG background ── */}
@@ -104,18 +104,18 @@ interface AuthShellProps {
           </div>
 
             {/* ── Top bar: Back link (left) + Globe (right) ── */}
-            <div className="relative z-10 w-full flex items-center justify-between px-4 pt-4 sm:px-6 sm:pt-5">
+            <div className="relative z-10 w-full flex items-center justify-between px-3 pt-3 sm:px-6 sm:pt-5">
               <div className="min-w-[80px]">
                 {showBack && onBack && (
                   <button
                     type="button"
                     onClick={onBack}
-                    className="inline-flex items-center gap-1.5 text-sm font-medium text-[#1a5c3c] hover:text-[#2d7a56] transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-1.5 min-h-[40px] px-2.5 py-1.5 rounded-xl text-sm font-semibold text-[#1a5c3c] hover:text-[#0f3d26] hover:bg-white/60 active:bg-white/80 transition-colors cursor-pointer"
                   >
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                       <polyline points="15 18 9 12 15 6" />
                     </svg>
-                    Back
+                    <span>Back</span>
                   </button>
                 )}
               </div>
@@ -153,8 +153,8 @@ interface AuthShellProps {
 
                   {/* Together tagline */}
                   <div className="mt-4 flex items-center justify-center gap-2">
-                    <div className="h-px w-16 bg-[#2d7a56]/30" />
-                    <span className="text-xs text-[#2d7a56] font-medium flex items-center gap-1.5">
+                    <div className="h-px w-8 min-[360px]:w-12 sm:w-16 bg-[#2d7a56]/30" />
+                    <span className="text-[11px] min-[360px]:text-xs text-[#2d7a56] font-medium flex items-center gap-1.5 whitespace-nowrap">
                       Together for a
                       <span className="inline-flex items-center gap-1 font-bold text-[#1a5c3c]">
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="#e05070" xmlns="http://www.w3.org/2000/svg">
@@ -163,7 +163,7 @@ interface AuthShellProps {
                         Better Tomorrow
                       </span>
                     </span>
-                    <div className="h-px w-16 bg-[#2d7a56]/30" />
+                    <div className="h-px w-8 min-[360px]:w-12 sm:w-16 bg-[#2d7a56]/30" />
                   </div>
                 </header>
 
@@ -172,14 +172,14 @@ interface AuthShellProps {
                   initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.4, ease: 'easeOut' }}
-                  className="relative z-10 w-full max-w-[400px] mx-4 rounded-2xl shadow-[0_8px_32px_rgba(0,0,0,0.12)] p-6 sm:p-8 flex flex-col mb-28"
+                  className="auth-card-light relative z-10 w-[calc(100%-1.5rem)] min-[360px]:w-[calc(100%-2rem)] max-w-[440px] mx-auto rounded-2xl border border-[#d6eadf] shadow-[0_10px_36px_rgba(12,50,32,0.12)] p-4 min-[360px]:p-6 sm:p-8 flex flex-col mb-16 sm:mb-24"
                   style={{ background: '#ffffff' }}
                 >
                   {children}
 
                   {/* Footer Link inside the card */}
                   {footerLink && (
-                      <div className="mt-5 text-center text-sm text-[#555]">
+                      <div className="mt-5 text-center text-sm text-[#3f5d4e]">
                         {footerLink}
                       </div>
         )}

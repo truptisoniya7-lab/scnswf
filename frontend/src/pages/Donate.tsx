@@ -409,13 +409,13 @@ export default function Donate() {
             /* INTERACTIVE DONATION FORM */
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
               {/* Left Column: Form Controls */}
-              <div className="lg:col-span-7 bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-sm space-y-8">
+              <div className="lg:col-span-7 bg-white p-4 min-[360px]:p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-sm space-y-6 sm:space-y-8">
                 {/* 1. Frequency Toggle */}
                 <div>
                   <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">
                     Contribution Frequency
                   </label>
-                  <div className="grid grid-cols-2 gap-3 p-1.5 bg-slate-100 rounded-2xl">
+                  <div className="grid grid-cols-1 min-[380px]:grid-cols-2 gap-2 sm:gap-3 p-1.5 bg-slate-100 rounded-2xl">
                     <button
                       type="button"
                       onClick={() => setFrequency("one_time")}
@@ -444,14 +444,14 @@ export default function Donate() {
 
                 {/* 2. Amount Presets */}
                 <div>
-                  <div className="flex items-center justify-between mb-3">
+                  <div className="flex flex-wrap items-center justify-between gap-1.5 mb-3">
                     <label className="text-xs font-bold uppercase tracking-wider text-slate-500">
                       Choose Donation Amount (INR)
                     </label>
                     <span className="text-xs text-teal-700 font-semibold">50% Tax Exemption (80G)</span>
                   </div>
 
-                  <div className="grid grid-cols-3 gap-3 mb-3">
+                  <div className="grid grid-cols-2 min-[400px]:grid-cols-3 gap-2.5 sm:gap-3 mb-3">
                     {PRESET_AMOUNTS.map((p) => {
                       const isSelected = !isCustom && selectedAmount === p.amount
                       return (
@@ -762,9 +762,9 @@ export default function Donate() {
                 </div>
 
                 {/* 3. Accepted Payment Methods */}
-                <div className="p-5 rounded-2xl bg-white border border-slate-200 text-xs text-slate-600 space-y-3">
+                <div className="p-4 sm:p-5 rounded-2xl bg-white border border-slate-200 text-xs text-slate-600 space-y-3">
                   <span className="font-bold text-slate-800 block">Accepted Payment Modes:</span>
-                  <div className="grid grid-cols-3 gap-2 text-center text-[11px] font-semibold text-slate-700">
+                  <div className="grid grid-cols-1 min-[380px]:grid-cols-3 gap-2 text-center text-[11px] font-semibold text-slate-700">
                     <div className="p-2 rounded-xl bg-slate-50 border border-slate-100 flex flex-col items-center gap-1">
                       <Smartphone size={16} className="text-teal-700" /> UPI / QR Codes
                     </div>

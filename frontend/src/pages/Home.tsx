@@ -36,28 +36,28 @@ const PROBLEMS = [
     num: "01",
     icon: Stethoscope,
     title: "Limited Healthcare Access",
-    desc: "Over 70% of rural families must travel over 25 km to the nearest primary health center, causing treatable illnesses to escalate into life-threatening emergencies.",
+    desc: "Rural families often travel 25+ km for basic primary care.",
     link: "/about",
   },
   {
     num: "02",
     icon: MapPin,
     title: "Rural & Tribal Communities",
-    desc: "Remote settlements in Kalahandi, Mayurbhanj, and Koraput face seasonal monsoon cut-offs and severe shortages of resident medical practitioners.",
+    desc: "Remote blocks in Kalahandi and Koraput lack resident doctors.",
     link: "/about",
   },
   {
     num: "03",
     icon: Users,
     title: "Urban Underserved Settlements",
-    desc: "Informal settlements in urban centers suffer from poor sanitation, high infectious disease burdens, and prohibitive private healthcare costs.",
+    desc: "Informal settlements face sanitation gaps and high clinic costs.",
     link: "/about",
   },
   {
     num: "04",
     icon: Baby,
     title: "Maternal & Child Vulnerability",
-    desc: "Maternal anemia, infant undernutrition, and limited menstrual hygiene awareness create compounding health crises across generations.",
+    desc: "Maternal anemia and infant nutrition gaps remain widespread.",
     link: "/about",
   },
 ]
@@ -65,28 +65,28 @@ const PROBLEMS = [
 const CORE_PROGRAMS = [
   {
     title: "MOBILE HEALTHCARE",
-    desc: "Bringing physician consultations, essential medicines, and basic diagnostics directly to remote villages lacking permanent facilities.",
+    desc: "Doctor consultations and free medicines delivered to remote villages.",
     image: "/images/about/project-care-health-hygiene-team.jpg",
     alt: "SCNSWF Mobile healthcare unit team in Odisha",
     to: "/programs/mobile-health-units",
   },
   {
     title: "HEALTH CAMPS",
-    desc: "Periodic multi-specialty screening camps offering free physician consultations, skin and chronic care checks, and medicine distribution.",
+    desc: "Free multi-specialty screenings and chronic care clinics.",
     image: "/images/events/free-skin-health-camp-balashram.jpg",
     alt: "Free specialist health camp in Balashram Odisha",
     to: "/programs",
   },
   {
     title: "MATERNAL & CHILD HEALTHCARE",
-    desc: "Prenatal monitoring, safe institutional delivery counseling, and hygienic wellness support for mothers and newborns.",
+    desc: "Prenatal checkups, delivery counseling, and hygiene kits.",
     image: "/images/hero/together-rising-womens-health.jpg",
     alt: "Maternal health and hygiene initiative in Odisha",
     to: "/programs/maternal-child-health",
   },
   {
     title: "URBAN SLUM CLINICS",
-    desc: "Doorstep community health checkups, chronic disease screenings, and palliative home care for seniors in informal settlements.",
+    desc: "Doorstep checkups and senior care in underserved settlements.",
     image: "/images/about/geriatric-care-parents.jpg",
     alt: "Healthcare support in urban informal settlements",
     to: "/programs",
@@ -120,7 +120,7 @@ const UPCOMING_CAMPS = [
 const BENEFICIARY_STORIES = [
   {
     quote:
-      "The mobile medical team arrived during the monsoon when our village was cut off. The doctor diagnosed my child’s severe respiratory infection and provided medicines that saved her life.",
+      "The mobile medical team reached our cut-off village during monsoon and saved my child.",
     author: "Mamata Nayak",
     role: "Mother & Beneficiary",
     location: "Nayagarh District",
@@ -128,7 +128,7 @@ const BENEFICIARY_STORIES = [
   },
   {
     quote:
-      "At age 68, traveling 30 kilometers for regular blood pressure checks was impossible. SCNSWF’s village camp now checks my health every month at no cost.",
+      "SCNSWF’s monthly village camp checks my blood pressure for free right near home.",
     author: "Ramesh Majhi",
     role: "Senior Resident",
     location: "Koraput Block",
@@ -136,7 +136,7 @@ const BENEFICIARY_STORIES = [
   },
   {
     quote:
-      "SCNSWF’s hygiene awareness sessions and sustainable pad distribution in our college opened doors for young women to learn about reproductive health without stigma.",
+      "Their campus hygiene sessions helped young women talk openly about menstrual health.",
     author: "Sunita Sahoo",
     role: "Student & Volunteer",
     location: "Bhubaneswar",
@@ -147,19 +147,19 @@ const BENEFICIARY_STORIES = [
 const FAQS = [
   {
     q: "Are donations to SCNSWF tax-exempt in India?",
-    a: "Yes. Suresh Chandra Nayak Social Welfare Foundation is registered under Section 80G and 12A of the Income Tax Act. Donors receive an official tax exemption certificate for a 50% deduction on qualifying contributions.",
+    a: "Yes. SCNSWF is registered under Sections 80G and 12A for a 50% tax deduction.",
   },
   {
     q: "How are donor contributions allocated to ground operations?",
-    a: "Over 88% of all funds directly support field operations—including mobile medical vans, physician consultations, essential medicines, and maternal care kits. Financial records are audited annually and published in our annual transparency reports.",
+    a: "Over 88% of funds directly support mobile clinics, doctors, and free medicines.",
   },
   {
     q: "Can non-medical professionals volunteer with SCNSWF?",
-    a: "Absolutely! We actively welcome volunteers from all backgrounds for logistics coordination, patient registration, health awareness camps, photography, digital storytelling, and student campus outreach.",
+    a: "Yes—we welcome volunteers for camp logistics, outreach, and storytelling.",
   },
   {
     q: "Which districts in Odisha does SCNSWF currently prioritize?",
-    a: "Our core programs operate across Khurda, Cuttack, Nayagarh, Rayagada, Koraput, Kandhamal, and Ganjam, with special emphasis on remote tribal hamlets and underserved urban informal clusters.",
+    a: "Khurda, Cuttack, Nayagarh, Rayagada, Koraput, Kandhamal, and Ganjam.",
   },
 ]
 
@@ -203,7 +203,7 @@ export default function Home() {
     <>
       {/* ── Hero Section ── */}
       <section
-        className="relative pt-12 pb-20 md:pt-16 md:pb-28 overflow-hidden bg-[#051b14] text-white"
+        className="relative pt-8 pb-16 sm:pt-12 sm:pb-20 md:pt-16 md:pb-28 overflow-hidden bg-[#051b14] text-white"
         aria-label="SCNSWF Healthcare & Social Welfare Hero"
       >
         {/* Layered authentic background visual with high-contrast gradient overlay */}
@@ -245,8 +245,8 @@ export default function Home() {
                 custom={0}
                 className="mb-4"
               >
-                <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 text-emerald-300 border border-emerald-400/25 backdrop-blur-md text-xs sm:text-sm font-semibold tracking-wide">
-                  <ShieldCheck className="w-4 h-4 text-emerald-400" />
+                <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 text-emerald-300 border border-emerald-400/25 backdrop-blur-md text-[11px] sm:text-sm font-semibold tracking-wide max-w-full">
+                  <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
                   <span>SCNSWF · Suresh Chandra Nayak Social Welfare Foundation</span>
                 </span>
               </motion.div>
@@ -257,7 +257,7 @@ export default function Home() {
                 initial="hidden"
                 animate="visible"
                 custom={1}
-                className="font-heading text-3xl sm:text-5xl lg:text-[56px] font-extrabold text-white leading-[1.12] mb-5 tracking-tight max-w-2xl"
+                className="font-heading text-2xl min-[360px]:text-3xl sm:text-5xl lg:text-[54px] font-extrabold text-white leading-[1.12] mb-5 tracking-tight max-w-2xl"
               >
                 Healthcare That Reaches <span className="text-emerald-400">Everyone</span>
               </motion.h1>
@@ -270,7 +270,7 @@ export default function Home() {
                 custom={2}
                 className="text-base sm:text-lg md:text-xl text-slate-200 leading-relaxed mb-8 max-w-xl font-sans"
               >
-                Bringing accessible medical consultations, essential medicines, diagnostic health camps, and maternal care directly to underserved communities across Odisha.
+                Free doctor consultations, diagnostic camps, and maternal care across rural Odisha.
               </motion.p>
 
               {/* Action Buttons */}
@@ -308,7 +308,7 @@ export default function Home() {
                 className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs sm:text-sm text-slate-300 pt-3 border-t border-white/15 w-full"
               >
                 <span className="text-slate-400">Want to get involved?</span>
-                <div className="flex items-center gap-2.5">
+                <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
                   <Link
                     to="/get-involved/volunteer"
                     className="text-emerald-300 hover:text-white font-semibold underline underline-offset-4 transition-colors"
@@ -381,7 +381,7 @@ export default function Home() {
                       On-Ground Medical &amp; Hygiene Outreach
                     </p>
                     <p className="text-[11px] sm:text-xs text-slate-300 mt-0.5">
-                      Doctors and health workers conducting clinics and distributing essential medicines in rural Odisha.
+                      Doctors and health workers serving rural Odisha.
                     </p>
                   </div>
                 </div>
@@ -416,53 +416,53 @@ export default function Home() {
       {/* ── Under Hero: Compact Impact Strip with Data Verification Path ── */}
       <section className="relative z-20 -mt-8 sm:-mt-10 mb-10 sm:mb-14" aria-label="SCNSWF Impact Metrics">
         <Container size="xl">
-          <div className="bg-white rounded-2xl sm:rounded-3xl border border-[#e3eae4] shadow-[0_8px_30px_rgba(5,27,20,0.08)] p-6 sm:p-8">
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 pb-6 border-b border-slate-100">
+          <div className="bg-white rounded-2xl sm:rounded-3xl border border-[#e3eae4] shadow-[0_8px_30px_rgba(5,27,20,0.08)] p-4 min-[360px]:p-6 sm:p-8">
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 lg:gap-8 pb-6 border-b border-slate-100">
               <div className="flex flex-col">
-                <span className="font-heading font-extrabold text-3xl sm:text-4xl lg:text-5xl text-[#105e49] tracking-tight">
+                <span className="font-heading font-extrabold text-2xl min-[360px]:text-3xl sm:text-4xl lg:text-5xl text-[#105e49] tracking-tight">
                   10K+
                 </span>
-                <span className="font-heading font-bold text-slate-900 text-sm sm:text-base mt-1">
+                <span className="font-heading font-bold text-slate-900 text-xs min-[360px]:text-sm sm:text-base mt-1">
                   Lives Reached
                 </span>
-                <span className="text-xs text-slate-500 mt-0.5 leading-relaxed">
-                  Doctor consultations &amp; preventive health screenings
+                <span className="text-[11px] sm:text-xs text-slate-500 mt-0.5 leading-relaxed">
+                  Consultations &amp; health screenings
                 </span>
               </div>
 
               <div className="flex flex-col">
-                <span className="font-heading font-extrabold text-3xl sm:text-4xl lg:text-5xl text-[#105e49] tracking-tight">
+                <span className="font-heading font-extrabold text-2xl min-[360px]:text-3xl sm:text-4xl lg:text-5xl text-[#105e49] tracking-tight">
                   100+
                 </span>
-                <span className="font-heading font-bold text-slate-900 text-sm sm:text-base mt-1">
+                <span className="font-heading font-bold text-slate-900 text-xs min-[360px]:text-sm sm:text-base mt-1">
                   Villages
                 </span>
-                <span className="text-xs text-slate-500 mt-0.5 leading-relaxed">
-                  Rural &amp; tribal habitations served across Odisha
+                <span className="text-[11px] sm:text-xs text-slate-500 mt-0.5 leading-relaxed">
+                  Rural &amp; tribal areas served
                 </span>
               </div>
 
               <div className="flex flex-col">
-                <span className="font-heading font-extrabold text-3xl sm:text-4xl lg:text-5xl text-[#105e49] tracking-tight">
+                <span className="font-heading font-extrabold text-2xl min-[360px]:text-3xl sm:text-4xl lg:text-5xl text-[#105e49] tracking-tight">
                   50+
                 </span>
-                <span className="font-heading font-bold text-slate-900 text-sm sm:text-base mt-1">
+                <span className="font-heading font-bold text-slate-900 text-xs min-[360px]:text-sm sm:text-base mt-1">
                   Health Camps
                 </span>
-                <span className="text-xs text-slate-500 mt-0.5 leading-relaxed">
-                  Mobile diagnostic camps &amp; medicine dispensations
+                <span className="text-[11px] sm:text-xs text-slate-500 mt-0.5 leading-relaxed">
+                  Mobile clinics &amp; free medicines
                 </span>
               </div>
 
               <div className="flex flex-col">
-                <span className="font-heading font-extrabold text-3xl sm:text-4xl lg:text-5xl text-[#105e49] tracking-tight">
+                <span className="font-heading font-extrabold text-2xl min-[360px]:text-3xl sm:text-4xl lg:text-5xl text-[#105e49] tracking-tight">
                   500+
                 </span>
-                <span className="font-heading font-bold text-slate-900 text-sm sm:text-base mt-1">
+                <span className="font-heading font-bold text-slate-900 text-xs min-[360px]:text-sm sm:text-base mt-1">
                   Mothers Supported
                 </span>
-                <span className="text-xs text-slate-500 mt-0.5 leading-relaxed">
-                  Maternal care, wellness kits &amp; nutrition advice
+                <span className="text-[11px] sm:text-xs text-slate-500 mt-0.5 leading-relaxed">
+                  Prenatal care &amp; wellness kits
                 </span>
               </div>
             </div>
@@ -471,7 +471,7 @@ export default function Home() {
               <div className="flex items-center gap-2 text-slate-600">
                 <ShieldCheck className="w-4 h-4 text-[#105e49] shrink-0" />
                 <span>
-                  <strong>Ground-Audited Impact:</strong> Figures recorded through field register logs and clinic camps.
+                  <strong>Ground-Audited Impact:</strong> Verified via field &amp; clinic logs.
                 </span>
               </div>
 
@@ -495,7 +495,7 @@ export default function Home() {
             badge="Why SCNSWF Exists"
             badgeVariant="medical"
             title="The Problem We Solve"
-            description="Systemic geographic isolation, economic distress, and strained public infrastructure leave vulnerable populations without timely medical care. Here is where we step in."
+            description="Geographic and financial barriers keep rural families from timely care."
           />
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -507,7 +507,7 @@ export default function Home() {
                   className="group rounded-2xl border border-[#e3eae4] bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:border-[#cbd8cf] flex flex-col justify-between"
                 >
                   <div>
-                    <div className="flex items-center justify-between mb-4">
+                    <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
                       <span className="font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-[#f0fbf7] text-[#105e49] border border-[#d1f4eb]">
                         {item.num}
                       </span>
@@ -547,7 +547,7 @@ export default function Home() {
             badge="Our Work"
             badgeVariant="medical"
             title="Core Healthcare Programs"
-            description="Direct medical interventions delivering doctors, diagnostics, and maternal wellness to communities that need it most."
+            description="Direct medical care, diagnostics, and maternal support on the ground."
             action={
               <Link
                 to="/programs"
@@ -609,7 +609,7 @@ export default function Home() {
                 "Real change begins where the paved road ends."
               </h2>
               <blockquote className="text-base sm:text-lg text-emerald-100/90 leading-relaxed mb-6 font-sans italic border-l-2 border-emerald-400 pl-4">
-                "Our foundation was built on one steadfast principle: healthcare is a fundamental human right, not a geographical privilege. When a mother or elder in rural Odisha cannot reach a hospital, our duty is to bring the hospital directly to them."
+                "Healthcare is a basic human right—if villagers cannot reach a hospital, we bring the hospital to them."
               </blockquote>
               <div className="flex items-center gap-4 pt-2">
                 <div>
@@ -645,7 +645,7 @@ export default function Home() {
             badge="Field Calendar"
             badgeVariant="medical"
             title="Upcoming Community Health Camps"
-            description="Our scheduled diagnostic clinics and village medical camps. Local communities and volunteers are invited to participate."
+            description="Join our upcoming village diagnostic clinics and medical camps."
           />
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
@@ -655,7 +655,7 @@ export default function Home() {
                 className="rounded-2xl border border-slate-200 bg-[#fbfdfc] p-6 hover:shadow-lg transition-all duration-300 flex flex-col justify-between"
               >
                 <div>
-                  <div className="flex items-center justify-between mb-4">
+                  <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
                     <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800">
                       {camp.badge}
                     </span>
@@ -714,7 +714,7 @@ export default function Home() {
             badge="Field Documentation"
             badgeVariant="medical"
             title="Ground-Level Care in Action"
-            description="Photographs and documentation from rural clinics, village health camps, and campus hygiene awareness drives in Odisha."
+            description="Snapshots from rural clinics, health camps, and hygiene drives in Odisha."
           />
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
@@ -732,7 +732,7 @@ export default function Home() {
                   <div className="text-xs font-semibold text-emerald-800 mb-1">Health Camp Outreach</div>
                   <div className="text-sm font-bold text-slate-900">Free Skin Healthcare Camp</div>
                   <p className="text-xs text-slate-500 mt-1">
-                    Free clinical consultations and medicine distribution at Ramakrusna Balashram with IADVL &amp; HOMSO.
+                    Free checkups and medicines with IADVL &amp; HOMSO.
                   </p>
                 </div>
               </div>
@@ -752,7 +752,7 @@ export default function Home() {
                   <div className="text-xs font-semibold text-rose-700 mb-1">Women's Health</div>
                   <div className="text-sm font-bold text-slate-900">Hygiene &amp; Sustainable Living</div>
                   <p className="text-xs text-slate-500 mt-1">
-                    Auditorium session on menstrual health, eco-friendly sanitary alternatives, and nutritional counseling.
+                    Seminar on menstrual health and eco-friendly hygiene.
                   </p>
                 </div>
               </div>
@@ -772,7 +772,7 @@ export default function Home() {
                   <div className="text-xs font-semibold text-amber-700 mb-1">Child Hygiene</div>
                   <div className="text-sm font-bold text-slate-900">Handwashing &amp; Health Habits</div>
                   <p className="text-xs text-slate-500 mt-1">
-                    School and village sessions promoting daily soap handwashing to prevent waterborne infections.
+                    School sessions promoting daily soap handwashing.
                   </p>
                 </div>
               </div>
@@ -792,7 +792,7 @@ export default function Home() {
                   <div className="text-xs font-semibold text-teal-800 mb-1">Eco-Friendly Health</div>
                   <div className="text-sm font-bold text-slate-900">Saukhyam Campus Outreach</div>
                   <p className="text-xs text-slate-500 mt-1">
-                    Reusable pad awareness across KIIT, AIIMS Bhubaneswar, Centurion, and Gita College.
+                    Reusable pad awareness across Odisha college campuses.
                   </p>
                 </div>
               </div>
@@ -819,7 +819,7 @@ export default function Home() {
             badge="Voices from the Ground"
             badgeVariant="medical"
             title="Real Stories of Impact"
-            description="Listen to the rural mothers, elders, and youth who receive healthcare and counseling through our programs."
+            description="Voices from rural mothers, elders, and youth we serve."
           />
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -829,7 +829,7 @@ export default function Home() {
                 className="p-6 sm:p-7 rounded-2xl border border-slate-200 bg-[#fcfefd] flex flex-col justify-between shadow-xs hover:shadow-md transition-shadow"
               >
                 <div>
-                  <div className="flex items-center justify-between mb-4">
+                  <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
                     <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">
                       {story.tag}
                     </span>
@@ -875,7 +875,7 @@ export default function Home() {
                 Ethical Reporting &amp; Verifiable Milestones
               </h2>
               <p className="text-slate-600 text-sm md:text-base leading-relaxed font-sans">
-                Donor trust is earned through verifiable ground impact rather than inflated numbers. Every mobile clinic route, health camp, and skill batch is tracked with structured field registers.
+                Every clinic route, health camp, and kit is tracked in audited field registers.
               </p>
 
               <div className="space-y-3 pt-2">
@@ -885,7 +885,7 @@ export default function Home() {
                   </div>
                   <div>
                     <div className="text-sm font-bold text-slate-900">100% Tax Deductible (80G &amp; 12A Certified)</div>
-                    <div className="text-xs text-slate-500">Donations receive instant 80G tax deduction receipts.</div>
+                    <div className="text-xs text-slate-500">Instant 80G tax deduction receipts.</div>
                   </div>
                 </div>
 
@@ -895,7 +895,7 @@ export default function Home() {
                   </div>
                   <div>
                     <div className="text-sm font-bold text-slate-900">Annual Audited Financial Statements</div>
-                    <div className="text-xs text-slate-500">Publicly available statements detailing resource allocations.</div>
+                    <div className="text-xs text-slate-500">Public statements detailing fund allocation.</div>
                   </div>
                 </div>
 
@@ -905,7 +905,7 @@ export default function Home() {
                   </div>
                   <div>
                     <div className="text-sm font-bold text-slate-900">Community Health Worker Verification</div>
-                    <div className="text-xs text-slate-500">Each village camp coordinates with local accredited health workers.</div>
+                    <div className="text-xs text-slate-500">Camps coordinated with local ASHA workers.</div>
                   </div>
                 </div>
               </div>
@@ -924,7 +924,7 @@ export default function Home() {
                   Odisha Priority Operational Districts
                 </h3>
                 <p className="text-xs text-slate-500 mb-6">
-                  Targeted rural and tribal districts where medical infrastructure access is most constrained:
+                  Priority rural and tribal districts in Odisha:
                 </p>
 
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
@@ -943,7 +943,7 @@ export default function Home() {
                   ))}
                 </div>
 
-                <div className="mt-6 p-4 rounded-xl bg-emerald-50/70 border border-emerald-200 text-xs text-emerald-950 flex items-center justify-between">
+                <div className="mt-6 p-4 rounded-xl bg-emerald-50/70 border border-emerald-200 text-xs text-emerald-950 flex flex-wrap items-center justify-between gap-2">
                   <div>
                     <span className="font-bold">Next Mobile Clinic Deployment:</span>
                     <p className="text-emerald-800 text-[11px] mt-0.5">District dispatch register active</p>
@@ -979,7 +979,7 @@ export default function Home() {
               <Link
                 key={partner.name}
                 to="/partnerships"
-                className="group px-6 sm:px-8 py-3.5 sm:py-4 rounded-2xl bg-[#f8fafc] hover:bg-white border border-slate-200/80 hover:border-emerald-400 shadow-[0_2px_8px_rgba(0,0,0,0.02)] hover:shadow-md hover:-translate-y-0.5 transition-all text-slate-800 font-semibold text-sm sm:text-base inline-flex items-center justify-center"
+                className="group px-4 min-[360px]:px-6 sm:px-8 py-2.5 sm:py-4 rounded-2xl bg-[#f8fafc] hover:bg-white border border-slate-200/80 hover:border-emerald-400 shadow-[0_2px_8px_rgba(0,0,0,0.02)] hover:shadow-md hover:-translate-y-0.5 transition-all text-slate-800 font-semibold text-xs sm:text-base inline-flex items-center justify-center"
               >
                 <span className="transition-colors group-hover:text-emerald-800">
                   {partner.name}
@@ -1008,7 +1008,7 @@ export default function Home() {
             badge="Common Questions"
             badgeVariant="medical"
             title="Frequently Asked Questions"
-            description="Transparent answers regarding our donations, operations, volunteering, and tax certifications."
+            description="Quick answers on donations, operations, and volunteering."
           />
 
           <div className="space-y-3.5">
@@ -1059,7 +1059,7 @@ export default function Home() {
               Subscribe to Field Updates
             </h2>
             <p className="text-slate-600 text-sm leading-relaxed mb-6 font-sans">
-              Receive monthly impact reports, village health camp calendars, and stories of lives transformed across Odisha.
+              Monthly impact reports and village camp schedules.
             </p>
 
             {newsletterSuccess ? (
@@ -1107,10 +1107,10 @@ export default function Home() {
             Join the Movement
           </span>
           <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-extrabold text-white mb-6 leading-tight">
-            Help Expand Grassroots Healthcare to Communities in Need
+            Expand Rural Healthcare Across Odisha
           </h2>
           <p className="text-base sm:text-lg text-emerald-100 max-w-2xl mx-auto mb-10 leading-relaxed font-normal">
-            Your support enables mobile medical teams, essential medicines, and maternal care outreach. Every contribution directly powers field delivery in Odisha.
+            Support mobile medical teams, free medicines, and maternal care.
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">

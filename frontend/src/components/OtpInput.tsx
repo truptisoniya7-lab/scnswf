@@ -92,7 +92,7 @@ export function OtpInput({
     <div
       role="group"
       aria-label="6-digit verification code"
-      className={`flex items-center justify-between gap-2 sm:gap-3 ${isError ? 'auth-shake' : ''}`}
+      className={`flex items-center justify-center gap-1.5 min-[360px]:gap-2 sm:gap-3 ${isError ? 'auth-shake' : ''}`}
     >
       {Array.from({ length: 6 }).map((_, i) => (
         <input
@@ -112,14 +112,14 @@ export function OtpInput({
           onKeyDown={(e) => handleKeyDown(i, e)}
           onPaste={handlePaste}
           aria-label={`Digit ${i + 1} of 6`}
-          className={`w-11 h-13 sm:w-12 sm:h-14 text-center text-xl sm:text-2xl font-bold rounded-xl transition-all outline-hidden
-            bg-[rgba(255,255,255,0.04)] text-[var(--text,#e8fff3)]
+          className={`flex-1 min-w-0 max-w-[44px] sm:max-w-[48px] h-11 min-[360px]:h-12 sm:h-14 text-center text-lg min-[360px]:text-xl sm:text-2xl font-bold rounded-xl transition-all outline-none
+            bg-[#f4f9f6] text-[#0f2419]
             border ${
               isError
-                ? 'border-[var(--danger,#f87171)] shadow-[0_0_0_3px_rgba(248,113,113,0.2)]'
-                : 'border-[var(--glass-border,rgba(110,231,183,0.18))] focus:border-[var(--green-400,#34d399)] focus:shadow-[0_0_0_4px_rgba(52,211,153,0.15)]'
+                ? 'border-red-500 bg-red-50/40 shadow-[0_0_0_3px_rgba(239,68,68,0.15)]'
+                : 'border-[#a9d1bd] focus:bg-white focus:border-[#1a5c3c] focus:shadow-[0_0_0_3px_rgba(26,92,60,0.14)]'
             }
-            ${digits[i] ? 'scale-[1.02] border-[var(--green-300,#6ee7b7)]/40' : ''}
+            ${digits[i] ? 'scale-[1.02] border-[#1a5c3c] bg-[#e9f5ef]' : ''}
             disabled:opacity-50 disabled:cursor-not-allowed`}
         />
       ))}

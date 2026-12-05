@@ -34,7 +34,7 @@ export const FilterBar: React.FC<FilterBarProps> = ({
       {/* Search & Filters */}
       <div className="flex flex-1 flex-wrap items-center gap-3">
         {onSearchChange && (
-          <div className="relative min-w-[220px] max-w-sm flex-1">
+          <div className="relative w-full sm:w-auto sm:min-w-[220px] sm:max-w-sm flex-1">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-emerald-400/60" />
             <input
               type="text"

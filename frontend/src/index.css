@@ -151,6 +151,7 @@ html {
     background-color: var(--color-warm-bg);
     color: var(--color-charcoal-800);
     line-height: 1.6;
+    overflow-x: clip;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -171,6 +172,7 @@ html {
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
+  max-width: 100%;
   font-family: var(--font-sans);
   font-weight: 600;
   border-radius: var(--radius-btn);
@@ -179,6 +181,16 @@ html {
   border: 1px solid transparent;
   text-decoration: none;
   white-space: nowrap;
+}
+@media (max-width: 400px) {
+  .btn {
+    white-space: normal;
+    text-align: center;
+  }
+  .btn-lg {
+    padding: 0.75rem 1.25rem;
+    font-size: 0.9375rem;
+  }
 }
 .btn:disabled {
   opacity: 0.5;
@@ -438,6 +450,34 @@ html {
 
 .auth-shake {
   animation: authShake 0.4s ease-in-out;
+}
+
+.auth-card-light input,
+.auth-card-light textarea,
+.auth-card-light select {
+  color: #0f2419;
+  caret-color: #1a5c3c;
+  outline: none !important;
+}
+
+.auth-card-light input:focus,
+.auth-card-light input:focus-visible,
+.auth-card-light textarea:focus,
+.auth-card-light textarea:focus-visible,
+.auth-card-light select:focus,
+.auth-card-light select:focus-visible {
+  outline: none !important;
+  outline-offset: 0 !important;
+}
+
+.auth-card-light input:-webkit-autofill,
+.auth-card-light input:-webkit-autofill:hover,
+.auth-card-light input:-webkit-autofill:focus,
+.auth-card-light textarea:-webkit-autofill,
+.auth-card-light select:-webkit-autofill {
+  -webkit-text-fill-color: #0f2419 !important;
+  box-shadow: 0 0 0 1000px #f4f9f6 inset !important;
+  transition: background-color 5000s ease-in-out 0s;
 }
 
 @media (prefers-reduced-motion: reduce) {

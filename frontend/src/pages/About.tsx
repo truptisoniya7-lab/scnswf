@@ -23,27 +23,27 @@ const TIMELINE = [
   {
     year: "2022",
     title: "Foundation Incorporation",
-    desc: "Suresh Chandra Nayak Social Welfare Foundation was formally incorporated under Section 8 of the Companies Act in Bhubaneswar, Odisha, dedicated to improving rural health access.",
+    desc: "Registered as a Section 8 non-profit in Bhubaneswar, Odisha.",
   },
   {
     year: "2023",
     title: "Grassroots Healthcare Delivery",
-    desc: "Structured community medical camps and preventative consultations to bridge the healthcare divide across high-need rural hamlets.",
+    desc: "Launched regular community medical camps in high-need rural hamlets.",
   },
   {
     year: "2024",
     title: "Maternal & Child Health Guidance",
-    desc: "Community health awareness sessions and nutrition counseling coordinated with grassroots village health workers.",
+    desc: "Started prenatal awareness and nutrition counseling with village workers.",
   },
   {
     year: "2025",
     title: "Public Health Awareness Drives",
-    desc: "Active public health mobilization including polio eradication vigilance, child handwashing habits, and community festival safety campaigns.",
+    desc: "Led polio vigilance, child handwashing, and festival safety campaigns.",
   },
   {
     year: "Present",
     title: "Clinical Advisory & Community Wellness",
-    desc: "Clinical guidance, elder care advisory, and partnership development to strengthen healthcare coverage across underserved blocks of Odisha.",
+    desc: "Expanding elder care and partnerships across underserved Odisha blocks.",
   },
 ]
 
@@ -51,53 +51,53 @@ const LEADERSHIP = [
   {
     name: "Suresh Chandra Nayak",
     role: "Founder & President",
-    bio: "Longstanding public welfare advocate dedicated to grassroots community mobilization, preventative health access, and social justice across Odisha.",
+    bio: "Public welfare advocate focused on rural health access and social justice.",
     initials: "SN",
     color: "#1b6b68",
   },
   {
     name: "Foundation Secretary",
     role: "Secretary & Operations Lead",
-    bio: "Oversees program coordination, field logistics, maternal health outreach, and village-level stakeholder management.",
+    bio: "Leads field logistics, maternal outreach, and village coordination.",
     initials: "FS",
     color: "#279490",
   },
   {
     name: "Program Director",
     role: "Healthcare Programs Lead",
-    bio: "Directs mobile clinic routes, diagnostic camp scheduling, referral coordination, and healthcare volunteer training.",
+    bio: "Directs mobile clinic routes, camp scheduling, and volunteer training.",
     initials: "PD",
     color: "#134a48",
   },
 ]
 
 const CERTIFICATIONS = [
-  { label: "Section 8 Non-Profit", desc: "Incorporated non-profit under the Companies Act, 2013 (Govt. of India)" },
-  { label: "ROC Cuttack Registered", desc: "Registered with Registrar of Companies, Ministry of Corporate Affairs (CIN: U85300OR2022NPL040087)" },
-  { label: "Charitable Welfare Mandate", desc: "Dedicated objects in primary healthcare, child hygiene, and social development" },
-  { label: "Statutory Reporting", desc: "Committed to regular independent chartered accountant audits and governance filings" },
+  { label: "Section 8 Non-Profit", desc: "Incorporated under Companies Act, 2013 (Govt. of India)." },
+  { label: "ROC Cuttack Registered", desc: "MCA registered (CIN: U85300OR2022NPL040087)." },
+  { label: "Charitable Welfare Mandate", desc: "Focused on primary healthcare, child hygiene, and welfare." },
+  { label: "Statutory Reporting", desc: "Regular independent CA audits and statutory filings." },
 ]
 
 const VALUES = [
   {
     icon: Heart,
     title: "Compassion",
-    desc: "Centering human dignity and empathy in every interaction with rural patients and families.",
+    desc: "Dignity and empathy in every patient interaction.",
   },
   {
     icon: Shield,
     title: "Integrity",
-    desc: "Transparent fund utilization, ethical healthcare delivery, and verifiable field records.",
+    desc: "Transparent funds and audited field records.",
   },
   {
     icon: Users,
     title: "Community Partnership",
-    desc: "Empowering village elders, ASHA workers, and youth as active participants in local welfare.",
+    desc: "Empowering village elders, ASHA workers, and youth.",
   },
   {
     icon: Star,
     title: "Continuous Quality",
-    desc: "Regularly refining mobile clinic practices, diagnostic accuracy, and patient follow-up.",
+    desc: "Refining mobile clinics, diagnostics, and follow-up care.",
   },
 ]
 
@@ -106,7 +106,7 @@ export default function About() {
     <>
       {/* ── Hero ── */}
       <section
-        className="relative pt-24 pb-14 md:pt-28 md:pb-18 overflow-hidden"
+        className="relative pt-16 pb-12 sm:pt-24 sm:pb-14 md:pt-28 md:pb-18 overflow-hidden"
         style={{
           background: "linear-gradient(155deg, #0a1f1e 0%, #134a48 50%, #1b6b68 90%)",
         }}
@@ -164,7 +164,7 @@ export default function About() {
                 className="text-base sm:text-lg leading-relaxed mb-6 font-normal"
                 style={{ color: "rgba(255,255,255,0.85)" }}
               >
-                Suresh Chandra Nayak Social Welfare Foundation is dedicated to delivering grassroots healthcare, maternal wellness, and livelihood development to underserved communities across Odisha.
+                Grassroots healthcare, maternal wellness, and livelihood support across Odisha.
               </motion.p>
 
               <motion.div
@@ -228,13 +228,10 @@ export default function About() {
                 Who We Are
               </span>
               <h2 className="font-display text-3xl md:text-4xl font-bold text-slate-900 mb-5">
-                Bridging the Healthcare Divide in Rural Odisha
+                Bridging Odisha's Rural Healthcare Divide
               </h2>
-              <p className="text-base text-slate-600 leading-relaxed mb-4">
-                SCNSWF was founded on the fundamental principle that basic medical care, health education, and social dignity should be accessible to every person regardless of geographic remoteness or economic condition.
-              </p>
               <p className="text-base text-slate-600 leading-relaxed">
-                By operating mobile clinic units and training local community volunteers, we bridge the gap between primary healthcare centres and distant rural hamlets.
+                We operate mobile clinics and train local volunteers to bring primary care and dignity to remote hamlets.
               </p>
             </motion.div>
 
@@ -245,7 +242,7 @@ export default function About() {
                 </div>
                 <h3 className="font-display font-bold text-lg text-slate-900 mb-2">Our Mission</h3>
                 <p className="text-sm text-slate-600 leading-relaxed">
-                  To deliver dignified, accessible healthcare and sustainable community support to vulnerable populations across Odisha through grassroots mobile services and partnerships.
+                  Accessible healthcare and community support across Odisha via mobile clinics.
                 </p>
               </div>
 
@@ -255,7 +252,7 @@ export default function About() {
                 </div>
                 <h3 className="font-display font-bold text-lg text-slate-900 mb-2">Our Vision</h3>
                 <p className="text-sm text-slate-600 leading-relaxed">
-                  A society where every rural family in Odisha has direct access to primary medical diagnosis, preventative healthcare, and avenues for economic self-reliance.
+                  Primary medical care and self-reliance for every rural family in Odisha.
                 </p>
               </div>
             </div>
@@ -302,13 +299,13 @@ export default function About() {
             </span>
             <h2 className="font-display text-3xl md:text-4xl font-bold text-slate-900">Our Field Journey</h2>
             <p className="text-sm text-slate-500 mt-2 max-w-xl mx-auto">
-              A decade and a half of grassroots presence, beginning from small community camps in Khurda to structured healthcare outreach.
+              Growth from local Khurda camps to statewide rural outreach.
             </p>
           </div>
 
           <div className="relative max-w-3xl mx-auto">
-            <div className="absolute left-6 top-2 bottom-2 w-0.5 bg-teal-200" />
-            <div className="space-y-8">
+            <div className="absolute left-3.5 min-[360px]:left-6 top-2 bottom-2 w-0.5 bg-teal-200" />
+            <div className="space-y-6 sm:space-y-8">
               {TIMELINE.map(({ year, title, desc }, i) => (
                 <motion.div
                   key={year}
@@ -316,10 +313,10 @@ export default function About() {
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: i * 0.06, duration: 0.4 }}
-                  className="flex gap-6 pl-14 relative items-start"
+                  className="flex gap-4 sm:gap-6 pl-9 min-[360px]:pl-14 relative items-start"
                 >
-                  <div className="absolute left-4 top-1.5 w-4 h-4 rounded-full border-2 border-white bg-teal-600 shadow-sm" />
-                  <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm w-full">
+                  <div className="absolute left-1.5 min-[360px]:left-4 top-1.5 w-4 h-4 rounded-full border-2 border-white bg-teal-600 shadow-sm" />
+                  <div className="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-sm w-full">
                     <span className="inline-block text-xs font-bold px-2.5 py-0.5 rounded-full bg-teal-50 text-teal-800 mb-2 border border-teal-200">
                       {year}
                     </span>
@@ -342,7 +339,7 @@ export default function About() {
             </span>
             <h2 className="font-display text-3xl font-bold text-slate-900">Leadership & Advisory</h2>
             <p className="text-sm text-slate-500 mt-2 max-w-xl mx-auto">
-              Committed to responsible stewardship, ethical community practices, and transparent NGO operations.
+              Committed to ethical practices and transparent NGO operations.
             </p>
           </div>
 
@@ -389,7 +386,7 @@ export default function About() {
                 Honoring Odisha's Heritage & Traditions
               </h3>
               <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-3">
-                Healthcare and social welfare flourish when grounded in local respect and cultural celebration. Alongside partners like HOMSO, SCNSWF honors traditions such as Raja Parba, celebrating womanhood, community harmony, and seasonal health awareness.
+                With partners like HOMSO, we celebrate traditions like Raja Parba to promote womanhood and community wellness.
               </p>
               <div className="text-xs font-semibold text-teal-800">
                 Community Harmony · Dignified Care · Odisha Traditions
@@ -422,7 +419,7 @@ export default function About() {
           <div className="p-5 rounded-2xl border border-teal-200 bg-teal-50/60 flex items-start gap-3">
             <FileText size={20} className="text-teal-700 shrink-0 mt-0.5" />
             <div className="text-xs text-teal-900">
-              <span className="font-bold">Official Document Disclosure:</span> Full certificate of incorporation, memorandum of association, and statutory filings are maintained in foundation archives and provided upon regulatory filing or formal stakeholder request.
+              <span className="font-bold">Official Document Disclosure:</span> Incorporation certificates and statutory filings are available upon formal request.
             </div>
           </div>
         </div>
@@ -466,7 +463,7 @@ export default function About() {
             Partner with SCNSWF
           </h2>
           <p className="text-sm md:text-base text-slate-600 mb-8 leading-relaxed">
-            Support rural primary care delivery, volunteer in our health camps, or establish an institutional CSR partnership.
+            Support rural clinics, volunteer at camps, or start a CSR partnership.
           </p>
           <div className="flex flex-wrap justify-center gap-4">
             <Link to="/donate" className="btn btn-accent">

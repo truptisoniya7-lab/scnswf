@@ -82,7 +82,7 @@ function LightOtpInput({ value, onChange, onComplete, isError = false, disabled 
     <div
       role="group"
       aria-label="6-digit verification code"
-      className={`flex items-center justify-between gap-2 sm:gap-3 ${isError ? 'auth-shake' : ''}`}
+      className={`flex items-center justify-center gap-1.5 min-[360px]:gap-2 sm:gap-3 ${isError ? 'auth-shake' : ''}`}
     >
       {Array.from({ length: 6 }).map((_, i) => (
         <input
@@ -100,11 +100,11 @@ function LightOtpInput({ value, onChange, onComplete, isError = false, disabled 
           onKeyDown={(e) => handleKeyDown(i, e)}
           onPaste={handlePaste}
           aria-label={`Digit ${i + 1} of 6`}
-          className={`w-11 h-13 sm:w-12 sm:h-14 text-center text-xl sm:text-2xl font-bold rounded-xl transition-all outline-none bg-[#f0f7f4] text-[#1a2e1e] border ${
+          className={`flex-1 min-w-0 max-w-[44px] sm:max-w-[48px] h-11 min-[360px]:h-12 sm:h-14 text-center text-lg min-[360px]:text-xl sm:text-2xl font-bold rounded-xl transition-all outline-none bg-[#f4f9f6] text-[#0f2419] border ${
             isError
-              ? 'border-red-400 shadow-[0_0_0_3px_rgba(248,113,113,0.15)]'
-              : 'border-[#c8e6d8] focus:border-[#1a5c3c] focus:shadow-[0_0_0_3px_rgba(26,92,60,0.12)]'
-          } ${digits[i] ? 'border-[#2d7a56] bg-[#e8f5ed]' : ''} disabled:opacity-50 disabled:cursor-not-allowed`}
+              ? 'border-red-500 bg-red-50/40 shadow-[0_0_0_3px_rgba(239,68,68,0.15)]'
+              : 'border-[#a9d1bd] focus:bg-white focus:border-[#1a5c3c] focus:shadow-[0_0_0_3px_rgba(26,92,60,0.14)]'
+          } ${digits[i] ? 'border-[#1a5c3c] bg-[#e9f5ef]' : ''} disabled:opacity-50 disabled:cursor-not-allowed`}
         />
       ))}
     </div>

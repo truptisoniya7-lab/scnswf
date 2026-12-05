@@ -67,9 +67,9 @@ export function SetPasswordStep({
   })
 
   const getBorderClass = (field: string, hasError: boolean) => {
-    if (hasError) return 'border-red-400 shadow-[0_0_0_3px_rgba(248,113,113,0.12)]'
-    if (focusedField === field) return 'border-[#1a5c3c] shadow-[0_0_0_3px_rgba(26,92,60,0.1)]'
-    return 'border-[#c8e6d8] hover:border-[#2d7a56]/50'
+    if (hasError) return 'border-red-500 bg-red-50/30 shadow-[0_0_0_3px_rgba(239,68,68,0.12)]'
+    if (focusedField === field) return 'border-[#1a5c3c] bg-white shadow-[0_0_0_3px_rgba(26,92,60,0.14)]'
+    return 'border-[#a9d1bd] bg-[#f4f9f6] hover:border-[#2d7a56]'
   }
 
   return (
@@ -109,9 +109,9 @@ export function SetPasswordStep({
       {/* Create Password */}
       <div className="relative">
         <div
-          className={`relative rounded-xl border transition-all h-11 flex items-center px-3 bg-[#f8fbf9] ${getBorderClass('password', Boolean(errors.password))}`}
+          className={`relative rounded-xl border transition-all h-11 flex items-center px-3 ${getBorderClass('password', Boolean(errors.password))}`}
         >
-          <Lock className="w-4 h-4 text-[#2d7a56] shrink-0 mr-2.5" />
+          <Lock className="w-4 h-4 text-[#1a5c3c] shrink-0 mr-2.5" />
           <input
             id="new-password"
             type={showPassword ? 'text' : 'password'}
@@ -121,28 +121,28 @@ export function SetPasswordStep({
             onFocus={() => { setFocusedField('password'); if (serverError) onClearServerError() }}
             onBlur={() => setFocusedField(null)}
             placeholder="Create Password"
-            className="w-full bg-transparent text-[#1a2e1e] text-xs sm:text-sm outline-none placeholder-[#8aab98] pr-7 disabled:opacity-50"
+            className="w-full bg-transparent text-[#0f2419] text-sm font-medium outline-none placeholder-[#5a7868] pr-7 disabled:opacity-50"
           />
           <button
             type="button"
             onClick={() => setShowPassword(!showPassword)}
             tabIndex={-1}
-            className="absolute right-3 text-[#8aab98] hover:text-[#1a5c3c] transition-colors cursor-pointer"
+            className="absolute right-3 text-[#4b6a5b] hover:text-[#1a5c3c] transition-colors cursor-pointer"
           >
             {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
           </button>
         </div>
         {errors.password && (
-          <p className="text-[11px] text-red-500 mt-0.5 ml-1 font-medium">{errors.password.message}</p>
+          <p className="text-[11px] text-red-600 mt-0.5 ml-1 font-medium">{errors.password.message}</p>
         )}
       </div>
 
       {/* Confirm Password */}
       <div className="relative">
         <div
-          className={`relative rounded-xl border transition-all h-11 flex items-center px-3 bg-[#f8fbf9] ${getBorderClass('confirmPassword', Boolean(errors.confirmPassword))}`}
+          className={`relative rounded-xl border transition-all h-11 flex items-center px-3 ${getBorderClass('confirmPassword', Boolean(errors.confirmPassword))}`}
         >
-          <Lock className="w-4 h-4 text-[#2d7a56] shrink-0 mr-2.5" />
+          <Lock className="w-4 h-4 text-[#1a5c3c] shrink-0 mr-2.5" />
           <input
             id="confirm-new-password"
             type={showConfirmPassword ? 'text' : 'password'}
@@ -152,39 +152,39 @@ export function SetPasswordStep({
             onFocus={() => { setFocusedField('confirmPassword'); if (serverError) onClearServerError() }}
             onBlur={() => setFocusedField(null)}
             placeholder="Confirm Password"
-            className="w-full bg-transparent text-[#1a2e1e] text-xs sm:text-sm outline-none placeholder-[#8aab98] pr-7 disabled:opacity-50"
+            className="w-full bg-transparent text-[#0f2419] text-sm font-medium outline-none placeholder-[#5a7868] pr-7 disabled:opacity-50"
           />
           <button
             type="button"
             onClick={() => setShowConfirmPassword(!showConfirmPassword)}
             tabIndex={-1}
-            className="absolute right-3 text-[#8aab98] hover:text-[#1a5c3c] transition-colors cursor-pointer"
+            className="absolute right-3 text-[#4b6a5b] hover:text-[#1a5c3c] transition-colors cursor-pointer"
           >
             {showConfirmPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
           </button>
         </div>
         {errors.confirmPassword && (
-          <p className="text-[11px] text-red-500 mt-0.5 ml-1 font-medium">{errors.confirmPassword.message}</p>
+          <p className="text-[11px] text-red-600 mt-0.5 ml-1 font-medium">{errors.confirmPassword.message}</p>
         )}
       </div>
 
       {/* Optional Divider */}
       <div className="relative my-2">
         <div className="absolute inset-0 flex items-center">
-          <div className="w-full border-t border-[#ddeee6]" />
+          <div className="w-full border-t border-[#d8ebe2]" />
         </div>
         <div className="relative flex justify-center text-[11px]">
-          <span className="bg-white px-2.5 text-[#5a7a6a] font-medium">
+          <span className="bg-white px-2.5 text-[#4b6a5b] font-medium">
             Optional: Tell us more about you
           </span>
         </div>
       </div>
 
-      {/* Name and Phone 2-column Grid */}
-      <div className="grid grid-cols-2 gap-2.5">
+      {/* Name and Phone Grid */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
         {/* Full Name */}
-        <div className={`relative rounded-xl border transition-all h-11 flex items-center px-3 bg-[#f8fbf9] ${getBorderClass('name', false)}`}>
-          <User className="w-4 h-4 text-[#2d7a56] shrink-0 mr-2" />
+        <div className={`relative rounded-xl border transition-all h-11 flex items-center px-3 ${getBorderClass('name', false)}`}>
+          <User className="w-4 h-4 text-[#1a5c3c] shrink-0 mr-2" />
           <input
             type="text"
             autoComplete="name"
@@ -193,13 +193,13 @@ export function SetPasswordStep({
             onFocus={() => setFocusedField('name')}
             onBlur={() => setFocusedField(null)}
             placeholder="Full Name"
-            className="w-full bg-transparent text-[#1a2e1e] text-xs sm:text-sm outline-none placeholder-[#8aab98] disabled:opacity-50"
+            className="w-full bg-transparent text-[#0f2419] text-sm font-medium outline-none placeholder-[#5a7868] disabled:opacity-50"
           />
         </div>
 
         {/* Phone */}
-        <div className={`relative rounded-xl border transition-all h-11 flex items-center px-3 bg-[#f8fbf9] ${getBorderClass('phone', false)}`}>
-          <Phone className="w-4 h-4 text-[#2d7a56] shrink-0 mr-2" />
+        <div className={`relative rounded-xl border transition-all h-11 flex items-center px-3 ${getBorderClass('phone', false)}`}>
+          <Phone className="w-4 h-4 text-[#1a5c3c] shrink-0 mr-2" />
           <input
             type="tel"
             autoComplete="tel"
@@ -208,32 +208,32 @@ export function SetPasswordStep({
             onFocus={() => setFocusedField('phone')}
             onBlur={() => setFocusedField(null)}
             placeholder="Phone Number"
-            className="w-full bg-transparent text-[#1a2e1e] text-xs sm:text-sm outline-none placeholder-[#8aab98] disabled:opacity-50"
+            className="w-full bg-transparent text-[#0f2419] text-sm font-medium outline-none placeholder-[#5a7868] disabled:opacity-50"
           />
         </div>
       </div>
 
       {/* Select Role */}
-      <div className={`relative rounded-xl border transition-all h-11 flex items-center px-3 bg-[#f8fbf9] ${getBorderClass('role', false)}`}>
-        <Briefcase className="w-4 h-4 text-[#2d7a56] shrink-0 mr-2.5" />
+      <div className={`relative rounded-xl border transition-all h-11 flex items-center px-3 ${getBorderClass('role', false)}`}>
+        <Briefcase className="w-4 h-4 text-[#1a5c3c] shrink-0 mr-2.5" />
         <select
           disabled={isLoading}
           {...register('role')}
           onFocus={() => setFocusedField('role')}
           onBlur={() => setFocusedField(null)}
-          className="w-full bg-transparent text-[#1a2e1e] text-xs sm:text-sm outline-none cursor-pointer appearance-none disabled:opacity-50"
+          className="w-full bg-transparent text-[#0f2419] text-sm font-medium outline-none cursor-pointer appearance-none disabled:opacity-50"
         >
-          <option value="volunteer">Volunteer</option>
-          <option value="donor">Donor</option>
-          <option value="internship">Internship</option>
+          <option value="volunteer" className="bg-white text-[#0f2419]">Volunteer</option>
+          <option value="donor" className="bg-white text-[#0f2419]">Donor</option>
+          <option value="internship" className="bg-white text-[#0f2419]">Internship</option>
         </select>
-        <ChevronDown className="w-4 h-4 text-[#8aab98] pointer-events-none absolute right-3" />
+        <ChevronDown className="w-4 h-4 text-[#4b6a5b] pointer-events-none absolute right-3" />
       </div>
 
       {/* About Yourself (Optional) */}
-      <div className={`relative rounded-xl border transition-all p-2.5 bg-[#f8fbf9] ${getBorderClass('bio', false)}`}>
+      <div className={`relative rounded-xl border transition-all p-2.5 ${getBorderClass('bio', false)}`}>
         <div className="flex items-start gap-2">
-          <FileText className="w-4 h-4 text-[#2d7a56] shrink-0 mt-0.5" />
+          <FileText className="w-4 h-4 text-[#1a5c3c] shrink-0 mt-0.5" />
           <textarea
             rows={2}
             disabled={isLoading}
@@ -241,7 +241,7 @@ export function SetPasswordStep({
             onFocus={() => setFocusedField('bio')}
             onBlur={() => setFocusedField(null)}
             placeholder="About Yourself (Optional)"
-            className="w-full bg-transparent text-[#1a2e1e] text-xs sm:text-sm outline-none placeholder-[#8aab98] resize-none disabled:opacity-50"
+            className="w-full bg-transparent text-[#0f2419] text-sm font-medium outline-none placeholder-[#5a7868] resize-none disabled:opacity-50"
           />
         </div>
       </div>

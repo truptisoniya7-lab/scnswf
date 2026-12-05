@@ -206,20 +206,22 @@ export default function LoginPage() {
       shouldReduceMotion ? { opacity: 0 } : { opacity: 0, x: dir > 0 ? -30 : 30 },
   }
 
-  // Show Back button in shell on step 2, step 3, or forgot flow
-  const showBack = mode === 'forgot' || (mode === 'otp' && step > 1)
+  // Show Back button in shell on all steps (step back inside flow, or back to site on step 1)
+  const showBack = !isSuccess
   const handleShellBack = () => {
+    setErrorMsg(null)
     if (mode === 'forgot') {
-      setErrorMsg(null)
       setMode('password')
     } else if (mode === 'otp' && step === 3) {
       setDirection(-1)
-      setErrorMsg(null)
       setStep(2)
     } else if (mode === 'otp' && step === 2) {
       setDirection(-1)
-      setErrorMsg(null)
       setStep(1)
+    } else if (window.history.length > 1) {
+      navigate(-1)
+    } else {
+      navigate('/')
     }
   }
 

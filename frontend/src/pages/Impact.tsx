@@ -185,16 +185,16 @@ export default function Impact() {
       {/* ── Live Impact Metrics Stat Banner ── */}
       <section className="py-8 bg-slate-900 border-b border-slate-800 text-white">
         <div className="container-custom">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-6 text-center">
             {displayMetrics.map((metric) => (
               <motion.div
                 key={metric.id}
                 initial={{ opacity: 0, y: 12 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                className="p-4 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-xs"
+                className="p-3 sm:p-4 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-xs"
               >
-                <div className="font-display text-3xl sm:text-4xl font-black text-amber-300 mb-1">
+                <div className="font-display text-2xl sm:text-4xl font-black text-amber-300 mb-1">
                   {loadingMetrics ? "..." : metric.value}
                 </div>
                 <div className="text-xs sm:text-sm font-bold text-slate-200">{metric.label}</div>
