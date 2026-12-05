@@ -164,12 +164,12 @@ const FAQS = [
 ]
 
 const PARTNERS = [
-  { name: "Manipal" },
-  { name: "AIIMS" },
-  { name: "KIIT" },
-  { name: "Saukhyam" },
-  { name: "IADVL" },
-  { name: "Centurion" },
+  { name: "Manipal", logo: "/images/partners/manipal.png" },
+  { name: "AIIMS", logo: "/images/partners/aiims.png" },
+  { name: "KIIT", logo: "/images/partners/kiit.png" },
+  { name: "Saukhyam", logo: "/images/partners/saukhyam.png" },
+  { name: "IADVL", logo: "/images/partners/iadvl.png" },
+  { name: "Centurion", logo: "/images/partners/centurion.png" },
 ]
 
 export default function Home() {
@@ -974,14 +974,22 @@ export default function Home() {
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4 md:gap-5 max-w-4xl mx-auto">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 sm:gap-5 max-w-6xl mx-auto">
             {PARTNERS.map((partner) => (
               <Link
                 key={partner.name}
                 to="/partnerships"
-                className="group px-4 min-[360px]:px-6 sm:px-8 py-2.5 sm:py-4 rounded-2xl bg-[#f8fafc] hover:bg-white border border-slate-200/80 hover:border-emerald-400 shadow-[0_2px_8px_rgba(0,0,0,0.02)] hover:shadow-md hover:-translate-y-0.5 transition-all text-slate-800 font-semibold text-xs sm:text-base inline-flex items-center justify-center"
+                className="group w-full h-32 sm:h-36 p-4 rounded-2xl bg-white hover:bg-[#f8fafc] border border-slate-200/90 hover:border-emerald-400 shadow-[0_2px_10px_rgba(0,0,0,0.03)] hover:shadow-md hover:-translate-y-0.5 transition-all flex flex-col items-center justify-between gap-2"
               >
-                <span className="transition-colors group-hover:text-emerald-800">
+                <div className="flex-1 w-full flex items-center justify-center overflow-hidden px-2">
+                  <img
+                    src={partner.logo}
+                    alt={`${partner.name} logo`}
+                    loading="lazy"
+                    className="max-h-14 sm:max-h-16 max-w-full w-auto object-contain transition-transform duration-200 group-hover:scale-105"
+                  />
+                </div>
+                <span className="text-xs sm:text-sm font-semibold text-slate-700 transition-colors group-hover:text-emerald-800 shrink-0">
                   {partner.name}
                 </span>
               </Link>
