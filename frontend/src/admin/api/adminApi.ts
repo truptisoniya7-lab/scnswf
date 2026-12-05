@@ -45,11 +45,32 @@ export interface AdminApplication {
   phone?: string;
   status: 'pending' | 'under_review' | 'approved' | 'rejected';
   submittedAt: string;
-  reviewerId?: string;
+  reviewerId?: string | null;
+  reviewerName?: string | null;
   rejectionReason?: string;
+  isDuplicate?: boolean;
+  duplicateCount?: number;
   notes: { id: string; authorId: string; authorName: string; text: string; createdAt: string }[];
   statusHistory: { status: string; changedBy: string; reason?: string; at: string }[];
   details: Record<string, any>;
+}
+
+export interface ApplicationsSummary {
+  all: number;
+  volunteer: number;
+  internship: number;
+  pending: number;
+  underReview: number;
+  approved: number;
+  rejected: number;
+  thisWeek: number;
+}
+
+export interface GlobalSearchResults {
+  users: { id: string; title: string; subtitle: string; path: string }[];
+  applications: { id: string; title: string; subtitle: string; path: string }[];
+  donations: { id: string; title: string; subtitle: string; path: string }[];
+  content: { id: string; title: string; subtitle: string; path: string }[];
 }
 
 export interface AdminDonation {
@@ -144,6 +165,21 @@ export const adminApi = {
   bulkApplications: async (ids: string[], action: 'approve' | 'reject', reason?: string) => {
     const res = await apiClient.post('/admin/applications/bulk', { ids, action, reason });
     return res.data;
+  },
+
+  assignApplicationReviewer: async (id: string, reviewerEmail: string, reviewerName?: string) => {
+    const res = await apiClient.patch(`/admin/applications/${id}/assign`, { reviewerEmail, reviewerName });
+    return res.data;
+  },
+
+  deleteApplication: async (id: string) => {
+    const res = await apiClient.delete(`/admin/applications/${id}`);
+    return res.data;
+  },
+
+  globalSearch: async (q: string): Promise<GlobalSearchResults> => {
+    const res = await apiClient.get<{ data: GlobalSearchResults }>('/admin/search', { params: { q } });
+    return res.data.data;
   },
 
   // Donations

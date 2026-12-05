@@ -8,6 +8,7 @@ import {
   applicationStatusSchema,
   applicationNoteSchema,
   bulkApplicationsSchema,
+  assignReviewerSchema,
   manualDonationSchema,
   donationStatusSchema,
 } from './admin.schema';
@@ -27,6 +28,7 @@ router.use(authenticate);
 router.get('/stats/overview', authorize(staffRoles), adminController.getOverview);
 router.get('/stats/registrations', authorize(staffRoles), adminController.getRegistrationsChart);
 router.get('/stats/donations', authorize(staffRoles), adminController.getDonationsChart);
+router.get('/search', authorize(staffRoles), adminController.globalSearch);
 
 // ==========================================
 // 2. USERS (staff+ read/update, superadmin delete/role)
@@ -67,6 +69,13 @@ router.post(
   validateRequest({ body: bulkApplicationsSchema }),
   adminController.bulkApplications
 );
+router.patch(
+  '/applications/:id/assign',
+  authorize(staffRoles),
+  validateRequest({ body: assignReviewerSchema }),
+  adminController.assignApplicationReviewer
+);
+router.delete('/applications/:id', authorize(staffRoles), adminController.deleteApplication);
 
 // ==========================================
 // 4. DONATIONS (staff+)
@@ -104,7 +113,7 @@ router.get('/audit/:id', authorize(superadminRoles), adminController.getAudit);
 // 7. SETTINGS & STAFF (superadmin only)
 // ==========================================
 router.get('/settings', authorize(superadminRoles), adminController.getSettings);
-router.get('/staff', authorize(superadminRoles), adminController.listStaff);
+router.get('/staff', authorize(staffRoles), adminController.listStaff);
 
 // ==========================================
 // 8. CSV EXPORT (staff+)

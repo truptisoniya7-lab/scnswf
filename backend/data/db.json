@@ -1,6 +1,21 @@
 {
   "users": [
     {
+      "id": "069c9418-b8fc-4f47-b6e5-5ebba89aa675",
+      "lastName": "Hope",
+      "role": "donor",
+      "salt": "775605c4dd4f709c730b5bb1f8e16e0c",
+      "isStaff": false,
+      "isActive": true,
+      "passwordHash": "d55eeb79fa90444ef00ccf459a26d8abcc7198a73a749d596e30bbe1d3dd0cf63a2106b0a0901de1ea47ae60d48f69ee9a6d5629be4ab8ddb23a5a57d16d6cf6",
+      "createdAt": "2026-12-03T14:45:47.307Z",
+      "emailVerified": true,
+      "firstName": "Last",
+      "phone": "7735591976",
+      "email": "ahota107@gmail.com",
+      "updatedAt": "2026-12-03T14:45:47.307Z"
+    },
+    {
       "id": "0dbfdf9b-e6e1-4daa-ad43-09ad61814170",
       "isStaff": false,
       "isActive": true,
@@ -18,30 +33,64 @@
       "status": "active"
     },
     {
-      "id": "70de7a6b-9eff-4397-95b8-a075c1a523b0",
-      "createdAt": "2026-11-27T07:25:54.368Z",
-      "firstName": "Priyanka",
-      "lastName": "Senapati",
-      "role": "volunteer",
-      "salt": "a2142cfeb6462c755eb494fb45de5df3",
+      "id": "2a50cc4e-d5e0-438f-8b28-5742366eec49",
+      "lastName": "king",
+      "role": "internship",
+      "salt": "d52db125eb32de118317e5920adc222c",
       "isStaff": false,
       "isActive": true,
-      "email": "volunteer_1795764354230@example.com",
-      "passwordHash": "999a597f56601f5411e959a9c87188c47b637bf07ffc5b94eefc1dd204016750800ea7b820bf5e58b623eaeddc17cf86f45af983048f22bbaf06211056a5a128",
-      "updatedAt": "2026-11-27T07:25:54.368Z"
+      "passwordHash": "40cac795549d5a112252785ed2e14665928d89518e2ea64269d49badeee96f2dd5992e020c3810f0e3c822db59428842e2788428ac718d33a45d3ea521eb2d1d",
+      "createdAt": "2026-12-03T14:57:08.799Z",
+      "emailVerified": true,
+      "firstName": "Dark",
+      "phone": "7735591976",
+      "email": "aditya735816@gmail.com",
+      "updatedAt": "2026-12-03T14:57:08.799Z"
     },
     {
-      "id": "9cd00fa8-d89f-43b7-93a7-080fe325c454",
-      "createdAt": "2026-11-27T07:08:02.511Z",
-      "firstName": "Priyanka",
-      "lastName": "Senapati",
-      "role": "volunteer",
-      "salt": "8a7ab4084a16151eb20c7b86393c7cfd",
+      "id": "5588c3af-b84c-47c2-a3c8-b27f4b009aa8",
+      "lastName": "malapareddy",
+      "role": "internship",
+      "salt": "fb80dbf13e0c172813e33b22729d89f6",
       "isStaff": false,
       "isActive": true,
-      "email": "volunteer_1795763282409@example.com",
-      "passwordHash": "bc186ae2999a6a3d812e5e1d6c6d665728bb3500644dcd490d0e8aaddfd3795ec4af2cc75284f275f1816726c8c73686885dfd171fbdca4bac035d483cb9402b",
-      "updatedAt": "2026-11-27T07:08:02.511Z"
+      "passwordHash": "68caa077a617f42c6920d826205dc3cb449389152c5b69e723ac43f30dbe59654cb8205b85d7940dac17736c6f55e2be3691ec73953bf1271cc49aebd256eaf9",
+      "createdAt": "2026-12-04T07:58:56.403Z",
+      "emailVerified": true,
+      "firstName": "sandhyarani",
+      "phone": "9742436218",
+      "email": "malapareddysandhya2003@gmail.com",
+      "updatedAt": "2026-12-04T07:58:56.403Z"
+    },
+    {
+      "id": "7f538163-69dd-4859-98e4-12eb9b097f9d",
+      "lastName": "hota",
+      "role": "internship",
+      "salt": "5fb820d48b2bf6be9609d258f83b3d6a",
+      "isStaff": false,
+      "isActive": true,
+      "passwordHash": "e4a3a029715f22cf93b3365ba42a00b9cc577994cfe4484761ec145251b71c3987fbe7004627e5f2f9b0a72ec8e1f8b8fd007c40c74a2c09fac26f01bb02f6c0",
+      "createdAt": "2026-12-03T16:04:04.084Z",
+      "emailVerified": true,
+      "firstName": "soubhagya",
+      "phone": "8249428654",
+      "email": "soubhagya45r@gmail.com",
+      "updatedAt": "2026-12-03T16:04:04.084Z"
+    },
+    {
+      "id": "8336a8d0-9744-4370-b657-b44a0700c1d0",
+      "lastName": "Sahoo",
+      "role": "donor",
+      "salt": "856d45fb8a409184eac3a90d89f7ed90",
+      "isStaff": false,
+      "isActive": true,
+      "passwordHash": "9b8a45534a075aec6dd6daecc53aad01a910974fc26f37c53cf9d429e8efe79c831f9f443d27db3d30c7506657a9e2450cf1698e0748a1aa9656dc4b70aaef1d",
+      "createdAt": "2026-12-04T07:57:03.354Z",
+      "emailVerified": true,
+      "firstName": "Bhagyalaxmi",
+      "phone": "8763010637",
+      "email": "sahoobhagyalaxmi317@gmail.com",
+      "updatedAt": "2026-12-04T07:57:03.354Z"
     },
     {
       "id": "c49e3f02-3924-40be-a595-5177457ed3f3",
@@ -68,8 +117,8 @@
       "systemRole": "superadmin",
       "email": "adityahota777@gmail.com",
       "status": "active",
-      "salt": "b42ab0bd0fbdc947dc9ca8320f1e9f71",
-      "passwordHash": "0bd307d5fc1835f68e988c966f93be259d10adc7c24bc78ba1679cefa82c6f21bb2baa53229a3e6ef4dda381d3e727f2429dcb2fd676d0b9a6965674e3cf87e0"
+      "salt": "4f631e2a13b32c1a9a2d388cd7cf2b5b",
+      "passwordHash": "4a71d413741d3946e14713c7c7c0a5cd9904bb64d9220df891bf39e29ad7103e38cd419bff8a943dc55fd0a4453fa9294f0152803b4f48fec43f6b96f1a32368"
     }
   ],
   "adminProfiles": [
@@ -368,128 +417,12 @@
       "status": "published"
     }
   ],
-  "volunteerApplications": [
-    {
-      "id": "96b9008d-87e1-4972-80aa-46b3b1d3084d",
-      "created_at": "2026-11-27T07:25:54.049Z",
-      "availability": "Weekends",
-      "experience": "2 years volunteering with Red Cross",
-      "message": "Eager to support mobile clinics.",
-      "skills": "First Aid, Community Organizing",
-      "is_deleted": false,
-      "updated_at": "2026-11-27T07:25:54.049Z",
-      "phone": "+919876501234",
-      "name": "Rahul Mishra",
-      "location": "Cuttack, Odisha",
-      "email": "rahul.mishra@example.com",
-      "status": "new"
-    },
-    {
-      "id": "e6078b39-744b-41c0-87df-5a466bd77173",
-      "created_at": "2026-11-27T07:08:02.207Z",
-      "availability": "Weekends",
-      "experience": "2 years volunteering with Red Cross",
-      "message": "Eager to support mobile clinics.",
-      "skills": "First Aid, Community Organizing",
-      "is_deleted": false,
-      "updated_at": "2026-11-27T07:08:02.207Z",
-      "phone": "+919876501234",
-      "name": "Rahul Mishra",
-      "location": "Cuttack, Odisha",
-      "email": "rahul.mishra@example.com",
-      "status": "new"
-    }
-  ],
+  "volunteerApplications": [],
   "internshipApplications": [],
   "partnershipRequests": [],
-  "contactMessages": [
-    {
-      "id": "c1dae9e3-cf9a-4e77-9b50-c9130eaece9f",
-      "is_deleted": false,
-      "updated_at": "2026-11-27T07:08:00.766Z",
-      "phone": "+919876543210",
-      "subject": "Inquiry regarding medical camp",
-      "created_at": "2026-11-27T07:08:00.766Z",
-      "last_name": "Sahoo",
-      "newsletter_subscription": true,
-      "message": "I would like to volunteer or coordinate for the upcoming health camp.",
-      "first_name": "Anita",
-      "email": "anita@example.com",
-      "status": "new"
-    },
-    {
-      "id": "c2f5ee4d-eb5a-4677-864e-2bfc14ec13c5",
-      "is_deleted": false,
-      "updated_at": "2026-11-27T07:25:52.506Z",
-      "phone": "+919876543210",
-      "subject": "Inquiry regarding medical camp",
-      "created_at": "2026-11-27T07:25:52.506Z",
-      "last_name": "Sahoo",
-      "newsletter_subscription": true,
-      "message": "I would like to volunteer or coordinate for the upcoming health camp.",
-      "first_name": "Anita",
-      "email": "anita@example.com",
-      "status": "new"
-    }
-  ],
-  "donations": [
-    {
-      "id": "0dcc1b1c-7366-4ed9-8253-3c82db0951a7",
-      "amount": 1500,
-      "donor_name": "Anita Sahoo",
-      "donor_phone": null,
-      "program_id": null,
-      "created_at": "2026-11-27T07:25:54.069Z",
-      "is_deleted": false,
-      "receipt_number": "SCNSWF-REC-354069",
-      "is_anonymous": false,
-      "currency": "INR",
-      "donor_email": "anita@example.com",
-      "updated_at": "2026-11-27T07:25:54.090Z",
-      "status": "succeeded"
-    },
-    {
-      "id": "87e18348-f5df-427b-b3eb-cf158a600f9b",
-      "amount": 1500,
-      "donor_name": "Anita Sahoo",
-      "donor_phone": null,
-      "program_id": null,
-      "created_at": "2026-11-27T07:08:02.228Z",
-      "is_deleted": false,
-      "receipt_number": "SCNSWF-REC-282228",
-      "is_anonymous": false,
-      "currency": "INR",
-      "donor_email": "anita@example.com",
-      "updated_at": "2026-11-27T07:08:02.228Z",
-      "status": "pending"
-    }
-  ],
-  "donationTransactions": [
-    {
-      "id": "01323cc8-afa6-42ba-b860-6b1120923a2e",
-      "raw_payload": {},
-      "updated_at": "2026-11-27T07:25:54.070Z",
-      "provider": "razorpay",
-      "provider_order_id": "order_d6c8ab7124584a73",
-      "provider_payment_id": null,
-      "provider_signature": null,
-      "created_at": "2026-11-27T07:25:54.070Z",
-      "donation_id": "0dcc1b1c-7366-4ed9-8253-3c82db0951a7",
-      "status": "created"
-    },
-    {
-      "id": "1bcc7fea-6db0-42b5-997f-54401092b01c",
-      "raw_payload": {},
-      "updated_at": "2026-11-27T07:08:02.228Z",
-      "provider": "razorpay",
-      "provider_order_id": "order_a47ad513ca28d841",
-      "provider_payment_id": null,
-      "provider_signature": null,
-      "created_at": "2026-11-27T07:08:02.228Z",
-      "donation_id": "87e18348-f5df-427b-b3eb-cf158a600f9b",
-      "status": "created"
-    }
-  ],
+  "contactMessages": [],
+  "donations": [],
+  "donationTransactions": [],
   "documents": [
     {
       "id": "doc11111-1111-1111-1111-111111111111",
@@ -521,37 +454,8 @@
       "status": "published"
     }
   ],
-  "newsletterSubscribers": [
-    {
-      "id": "6bf4c83b-9c31-410e-91a9-99e5903f3e23",
-      "is_active": true,
-      "subscribed_at": "2026-11-27T07:08:00.766Z",
-      "updated_at": "2026-11-27T07:08:00.766Z",
-      "created_at": "2026-11-27T07:08:00.766Z",
-      "email": "anita@example.com"
-    },
-    {
-      "id": "73064bc1-5a01-4e9b-a5ca-cc6754fcab3e",
-      "is_active": true,
-      "subscribed_at": "2026-11-27T07:08:02.218Z",
-      "created_at": "2026-11-27T07:08:02.218Z",
-      "email": "donor@example.com",
-      "updated_at": "2026-11-27T07:25:54.059Z"
-    }
-  ],
+  "newsletterSubscribers": [],
   "auditLogs": [
-    {
-      "id": "007507af-1911-452b-bda5-3390ff6c9469",
-      "actor_user_id": "9cd00fa8-d89f-43b7-93a7-080fe325c454",
-      "entity_type": "User",
-      "action": "user_register",
-      "actor_email": "volunteer_1795763282409@example.com",
-      "details": {
-        "ip": "127.0.0.1"
-      },
-      "entity_id": "9cd00fa8-d89f-43b7-93a7-080fe325c454",
-      "timestamp": "2026-11-27T07:08:02.515Z"
-    },
     {
       "id": "060dcff5-fd14-4175-b417-347feed7ff19",
       "actor_user_id": "0dbfdf9b-e6e1-4daa-ad43-09ad61814170",
@@ -575,6 +479,18 @@
       },
       "entity_id": "c49e3f02-3924-40be-a595-5177457ed3f3",
       "timestamp": "2026-11-16T08:33:53.849Z"
+    },
+    {
+      "id": "0abe8558-a70f-4b2b-9dfc-5db0e5febf5e",
+      "actor_user_id": "069c9418-b8fc-4f47-b6e5-5ebba89aa675",
+      "entity_type": "User",
+      "action": "passwordless_login_verified",
+      "actor_email": "ahota107@gmail.com",
+      "details": {
+        "ip": "::1"
+      },
+      "entity_id": "069c9418-b8fc-4f47-b6e5-5ebba89aa675",
+      "timestamp": "2026-12-03T15:02:29.085Z"
     },
     {
       "id": "0ae41286-97c9-46fe-9052-ed6da2996047",
@@ -613,6 +529,19 @@
       },
       "entity_id": "120b9377-0861-4ddf-bd52-8a5450beb759",
       "timestamp": "2026-11-27T06:53:48.873Z"
+    },
+    {
+      "id": "0f2e3561-195d-478f-8cff-2f0ceed40cce",
+      "actor_user_id": "5588c3af-b84c-47c2-a3c8-b27f4b009aa8",
+      "entity_type": "User",
+      "action": "user_register_completed",
+      "actor_email": "malapareddysandhya2003@gmail.com",
+      "details": {
+        "role": "internship",
+        "ip": "::1"
+      },
+      "entity_id": "5588c3af-b84c-47c2-a3c8-b27f4b009aa8",
+      "timestamp": "2026-12-04T07:58:56.405Z"
     },
     {
       "id": "0ff93c20-ecc8-4df3-bab3-f81fc7320732",
@@ -665,6 +594,19 @@
       "timestamp": "2026-11-26T10:03:56.608Z"
     },
     {
+      "id": "16fd877f-e241-4414-b706-b7dc5066dd76",
+      "actor_user_id": "anonymous",
+      "entity_type": "Registration",
+      "action": "register_start_otp_requested",
+      "actor_email": "aditya735816@gmail.com",
+      "details": {
+        "ip": "::1",
+        "registrationId": "37d57a81-7822-4682-be9c-f36a826b6003"
+      },
+      "entity_id": "37d57a81-7822-4682-be9c-f36a826b6003",
+      "timestamp": "2026-12-03T14:56:46.894Z"
+    },
+    {
       "id": "1c660f49-db8f-4a15-81e6-0800457f3169",
       "actor_user_id": "0dbfdf9b-e6e1-4daa-ad43-09ad61814170",
       "entity_type": "User",
@@ -702,6 +644,19 @@
       "timestamp": "2026-11-23T15:48:24.970Z"
     },
     {
+      "id": "2b354df2-b70b-4d6f-86cf-278e473ee23e",
+      "actor_user_id": "7f538163-69dd-4859-98e4-12eb9b097f9d",
+      "entity_type": "User",
+      "action": "user_register_completed",
+      "actor_email": "soubhagya45r@gmail.com",
+      "details": {
+        "role": "internship",
+        "ip": "::1"
+      },
+      "entity_id": "7f538163-69dd-4859-98e4-12eb9b097f9d",
+      "timestamp": "2026-12-03T16:04:04.086Z"
+    },
+    {
       "id": "2c12b621-0d36-4bcf-be8a-33337ebe3f67",
       "actor_user_id": "anonymous",
       "entity_type": "Auth",
@@ -728,6 +683,32 @@
       "timestamp": "2026-11-20T05:07:20.828Z"
     },
     {
+      "id": "2d89eb96-770a-46ca-b331-2e22d225cae0",
+      "actor_user_id": "anonymous",
+      "entity_type": "Registration",
+      "action": "register_start_otp_requested",
+      "actor_email": "ahota107@gmail.com",
+      "details": {
+        "ip": "::1",
+        "registrationId": "134064ad-bad8-449c-ae42-09f6fcacb862"
+      },
+      "entity_id": "134064ad-bad8-449c-ae42-09f6fcacb862",
+      "timestamp": "2026-12-03T08:54:54.484Z"
+    },
+    {
+      "id": "2ff6383f-605b-4bc6-80c1-9d25c35f8d21",
+      "actor_user_id": "anonymous",
+      "entity_type": "Registration",
+      "action": "register_start_otp_requested",
+      "actor_email": "ahota107@gmail.com",
+      "details": {
+        "ip": "::1",
+        "registrationId": "b2933d71-1dc4-40dd-9adf-6892a2348e22"
+      },
+      "entity_id": "b2933d71-1dc4-40dd-9adf-6892a2348e22",
+      "timestamp": "2026-12-03T14:45:19.918Z"
+    },
+    {
       "id": "30bfc00a-1fef-4e12-8f39-4c953ee02208",
       "actor_user_id": "0dbfdf9b-e6e1-4daa-ad43-09ad61814170",
       "entity_type": "User",
@@ -740,6 +721,19 @@
       "timestamp": "2026-11-27T06:45:03.167Z"
     },
     {
+      "id": "374ee014-311b-4165-b789-9908e9f909ca",
+      "actor_user_id": "anonymous",
+      "entity_type": "Auth",
+      "action": "login_start_otp_requested",
+      "actor_email": "ahota107@gmail.com",
+      "details": {
+        "loginId": "8b943752-2fb4-4b7e-8479-27730636d979",
+        "ip": "::1"
+      },
+      "entity_id": "8b943752-2fb4-4b7e-8479-27730636d979",
+      "timestamp": "2026-12-05T05:17:32.841Z"
+    },
+    {
       "id": "380ce465-868f-4233-805b-25f1dc1bda08",
       "actor_user_id": "d8f4c4c2-75d1-4682-843a-7ef08c2a11b1",
       "entity_type": "User",
@@ -750,6 +744,19 @@
       },
       "entity_id": "d8f4c4c2-75d1-4682-843a-7ef08c2a11b1",
       "timestamp": "2026-11-26T10:46:02.856Z"
+    },
+    {
+      "id": "3d2bb140-c061-4230-8c83-422d98b7d379",
+      "actor_user_id": "anonymous",
+      "entity_type": "Registration",
+      "action": "register_start_otp_requested",
+      "actor_email": "soubhagya1hota@gmail.com",
+      "details": {
+        "ip": "::1",
+        "registrationId": "31858ecf-e242-4c3e-a2d4-368ff01698ff"
+      },
+      "entity_id": "31858ecf-e242-4c3e-a2d4-368ff01698ff",
+      "timestamp": "2026-12-03T15:32:44.774Z"
     },
     {
       "id": "40721cc9-e839-4a06-aeed-36044d4f2846",
@@ -828,6 +835,58 @@
       "timestamp": "2026-11-23T13:52:56.761Z"
     },
     {
+      "id": "4e6d35e2-4b67-49c2-bbdd-fc4bcb16bdc9",
+      "actor_user_id": "anonymous",
+      "entity_type": "Registration",
+      "action": "register_start_otp_requested",
+      "actor_email": "malapareddysandhya2003@gmail.com",
+      "details": {
+        "ip": "::1",
+        "registrationId": "1129f036-8c8e-41c1-9668-0170cf025b11"
+      },
+      "entity_id": "1129f036-8c8e-41c1-9668-0170cf025b11",
+      "timestamp": "2026-12-03T15:47:32.852Z"
+    },
+    {
+      "id": "51b002f3-1a2c-4bb5-9b8e-2f383c84d951",
+      "actor_user_id": "anonymous",
+      "entity_type": "Auth",
+      "action": "login_start_otp_requested",
+      "actor_email": "adityahota777@gmail.com",
+      "details": {
+        "loginId": "f4cfaaf4-948b-4ddf-8b66-83c8e06b92ca",
+        "ip": "::1"
+      },
+      "entity_id": "f4cfaaf4-948b-4ddf-8b66-83c8e06b92ca",
+      "timestamp": "2026-12-05T06:36:22.505Z"
+    },
+    {
+      "id": "52c0c9e4-ef6b-45c3-b5d0-6dd931708739",
+      "actor_user_id": "069c9418-b8fc-4f47-b6e5-5ebba89aa675",
+      "entity_type": "User",
+      "action": "user_register_completed",
+      "actor_email": "ahota107@gmail.com",
+      "details": {
+        "role": "donor",
+        "ip": "::1"
+      },
+      "entity_id": "069c9418-b8fc-4f47-b6e5-5ebba89aa675",
+      "timestamp": "2026-12-03T14:45:47.309Z"
+    },
+    {
+      "id": "534d4057-3192-4d71-b27d-288e470aa82e",
+      "actor_user_id": "anonymous",
+      "entity_type": "Auth",
+      "action": "login_start_otp_requested",
+      "actor_email": "malapareddysandhya2003@gmail.com",
+      "details": {
+        "loginId": "b1137eca-b7a8-40a7-82a5-f4a63165329a",
+        "ip": "::1"
+      },
+      "entity_id": "b1137eca-b7a8-40a7-82a5-f4a63165329a",
+      "timestamp": "2026-12-03T15:48:17.500Z"
+    },
+    {
       "id": "575cc3a8-54d7-4966-8eee-cce9ba667956",
       "actor_user_id": "anonymous",
       "entity_type": "Auth",
@@ -852,6 +911,19 @@
       },
       "entity_id": "f609415b-94e8-4534-afb2-12fb09b7cecc",
       "timestamp": "2026-11-26T10:30:41.208Z"
+    },
+    {
+      "id": "5b55fc72-cda0-418c-8e45-1ffa5a7a7c58",
+      "actor_user_id": "anonymous",
+      "entity_type": "Registration",
+      "action": "register_start_otp_requested",
+      "actor_email": "sahoobhagyalaxmi317@gmail.com",
+      "details": {
+        "ip": "::1",
+        "registrationId": "744db0cc-d2d3-437a-bb55-45434f9986e4"
+      },
+      "entity_id": "744db0cc-d2d3-437a-bb55-45434f9986e4",
+      "timestamp": "2026-12-04T07:56:43.362Z"
     },
     {
       "id": "5ecdc286-ee72-4613-bdf9-27aa6e1502e2",
@@ -880,6 +952,19 @@
       "timestamp": "2026-11-26T11:58:18.564Z"
     },
     {
+      "id": "61afbba4-c32d-407d-90a4-ff3a0feb2b98",
+      "actor_user_id": "anonymous",
+      "entity_type": "Registration",
+      "action": "register_start_otp_requested",
+      "actor_email": "soubhagya1hota@gmail.com",
+      "details": {
+        "ip": "::1",
+        "registrationId": "7f31a246-610b-408d-bb7b-703b07e8f63b"
+      },
+      "entity_id": "7f31a246-610b-408d-bb7b-703b07e8f63b",
+      "timestamp": "2026-12-03T15:33:56.051Z"
+    },
+    {
       "id": "65096cc3-34e6-45f8-8ea8-a089051570dd",
       "actor_user_id": "c49e3f02-3924-40be-a595-5177457ed3f3",
       "entity_type": "User",
@@ -905,6 +990,18 @@
       "timestamp": "2026-11-27T06:44:46.661Z"
     },
     {
+      "id": "67db1b50-ef96-48e4-80c6-6e509745db73",
+      "actor_user_id": "069c9418-b8fc-4f47-b6e5-5ebba89aa675",
+      "entity_type": "User",
+      "action": "passwordless_login_verified",
+      "actor_email": "ahota107@gmail.com",
+      "details": {
+        "ip": "::1"
+      },
+      "entity_id": "069c9418-b8fc-4f47-b6e5-5ebba89aa675",
+      "timestamp": "2026-12-05T05:17:52.979Z"
+    },
+    {
       "id": "68883985-1bca-4bef-abc2-5a074eefcfe6",
       "actor_user_id": "anonymous",
       "entity_type": "Auth",
@@ -916,6 +1013,45 @@
       },
       "entity_id": "af25a0b1-03e1-4c2c-abec-9147a359e510",
       "timestamp": "2026-11-26T12:14:16.499Z"
+    },
+    {
+      "id": "68f2a0e4-1d5a-4ee0-a685-9ae5158f2d65",
+      "actor_user_id": "anonymous",
+      "entity_type": "Registration",
+      "action": "register_start_otp_requested",
+      "actor_email": "soubhagya45r@gmail.com",
+      "details": {
+        "ip": "::1",
+        "registrationId": "1ffa6dc4-92c9-44a0-ad2e-99dd5be5fb48"
+      },
+      "entity_id": "1ffa6dc4-92c9-44a0-ad2e-99dd5be5fb48",
+      "timestamp": "2026-12-03T15:58:53.931Z"
+    },
+    {
+      "id": "694be666-3c55-4837-98d0-fd383d516e22",
+      "actor_user_id": "anonymous",
+      "entity_type": "Auth",
+      "action": "login_start_otp_requested",
+      "actor_email": "adityahota03@gmail.com",
+      "details": {
+        "loginId": "d062f8fe-157b-437b-bcc0-a70768cafc43",
+        "ip": "::1"
+      },
+      "entity_id": "d062f8fe-157b-437b-bcc0-a70768cafc43",
+      "timestamp": "2026-12-03T14:34:51.198Z"
+    },
+    {
+      "id": "6b8348de-4e3d-41be-90e6-ff9977f7defb",
+      "actor_user_id": "anonymous",
+      "entity_type": "Auth",
+      "action": "login_start_otp_requested",
+      "actor_email": "malapareddysandhya2003@gmail.com",
+      "details": {
+        "loginId": "6ef60ce9-e5d2-4212-91bf-8e0d891b03a5",
+        "ip": "::1"
+      },
+      "entity_id": "6ef60ce9-e5d2-4212-91bf-8e0d891b03a5",
+      "timestamp": "2026-12-03T14:52:23.984Z"
     },
     {
       "id": "6bc5445c-f7ff-4436-bc88-a2572f8fb4f6",
@@ -931,6 +1067,44 @@
       "timestamp": "2026-11-27T07:17:47.521Z"
     },
     {
+      "id": "6bca23a4-9f71-4a4f-9e2e-0de1255af24d",
+      "actor_user_id": "2a50cc4e-d5e0-438f-8b28-5742366eec49",
+      "entity_type": "User",
+      "action": "user_register_completed",
+      "actor_email": "aditya735816@gmail.com",
+      "details": {
+        "role": "internship",
+        "ip": "::1"
+      },
+      "entity_id": "2a50cc4e-d5e0-438f-8b28-5742366eec49",
+      "timestamp": "2026-12-03T14:57:08.801Z"
+    },
+    {
+      "id": "6ce21df9-63ef-4d4b-b860-10bc618d6bc9",
+      "actor_user_id": "d8f4c4c2-75d1-4682-843a-7ef08c2a11b1",
+      "entity_type": "User",
+      "action": "user_login",
+      "actor_email": "adityahota777@gmail.com",
+      "details": {
+        "ip": "::1"
+      },
+      "entity_id": "d8f4c4c2-75d1-4682-843a-7ef08c2a11b1",
+      "timestamp": "2026-11-29T03:27:52.605Z"
+    },
+    {
+      "id": "6f682b49-fff8-4d33-93a7-a1308e06b0ab",
+      "actor_user_id": "anonymous",
+      "entity_type": "Registration",
+      "action": "register_start_otp_requested",
+      "actor_email": "malapareddysandhya2003@gmail.com",
+      "details": {
+        "ip": "::1",
+        "registrationId": "1d06fb52-2f2d-40da-8383-59c84797868c"
+      },
+      "entity_id": "1d06fb52-2f2d-40da-8383-59c84797868c",
+      "timestamp": "2026-12-04T07:58:29.137Z"
+    },
+    {
       "id": "6f843858-b1aa-43ae-a0db-5e7e76e25f61",
       "actor_user_id": "anonymous",
       "entity_type": "Auth",
@@ -942,6 +1116,19 @@
       },
       "entity_id": "8b36e650-b8dd-4d4a-9547-45b0aed7f073",
       "timestamp": "2026-11-27T06:53:06.188Z"
+    },
+    {
+      "id": "7323ca9e-3d60-4129-95f7-24720a8861fc",
+      "actor_user_id": "anonymous",
+      "entity_type": "Auth",
+      "action": "login_start_otp_requested",
+      "actor_email": "adityahota03@gmail.com",
+      "details": {
+        "loginId": "bfcfd1cc-4a45-4fc6-ba9d-bc5c8aca668b",
+        "ip": "::1"
+      },
+      "entity_id": "bfcfd1cc-4a45-4fc6-ba9d-bc5c8aca668b",
+      "timestamp": "2026-12-03T15:41:11.559Z"
     },
     {
       "id": "73b42e5b-49d3-44aa-889f-08d258d26cee",
@@ -1008,6 +1195,19 @@
       "timestamp": "2026-11-26T07:11:16.312Z"
     },
     {
+      "id": "79e2e0fc-a19d-421d-8676-db57771daffc",
+      "actor_user_id": "d8f4c4c2-75d1-4682-843a-7ef08c2a11b1",
+      "entity_type": "Application",
+      "action": "application.bulk_reject",
+      "actor_email": "adityahota777@gmail.com",
+      "details": {
+        "count": 2,
+        "action": "reject"
+      },
+      "entity_id": "multiple",
+      "timestamp": "2026-11-29T03:32:40.422Z"
+    },
+    {
       "id": "7b2d2757-7d4b-4f88-a2e6-4b7b6d559892",
       "actor_user_id": "anonymous",
       "entity_type": "Registration",
@@ -1019,6 +1219,19 @@
       },
       "entity_id": "dccd305c-1c39-424e-84ea-efb3c23fb381",
       "timestamp": "2026-11-20T05:41:28.311Z"
+    },
+    {
+      "id": "7c193b05-163c-408e-8426-8ceb1394270f",
+      "actor_user_id": "anonymous",
+      "entity_type": "Auth",
+      "action": "login_start_otp_requested",
+      "actor_email": "adityahota03@gmail.com",
+      "details": {
+        "loginId": "d4e31af7-c9f5-445f-af63-5bbc3ef95816",
+        "ip": "::1"
+      },
+      "entity_id": "d4e31af7-c9f5-445f-af63-5bbc3ef95816",
+      "timestamp": "2026-12-05T06:36:03.829Z"
     },
     {
       "id": "7ecb5b50-141b-4640-8223-57dc0df655d2",
@@ -1071,18 +1284,6 @@
       "timestamp": "2026-11-26T10:03:56.632Z"
     },
     {
-      "id": "86336c78-d1d9-4bfe-84b7-305dc982ff7e",
-      "actor_user_id": "70de7a6b-9eff-4397-95b8-a075c1a523b0",
-      "entity_type": "User",
-      "action": "user_register",
-      "actor_email": "volunteer_1795764354230@example.com",
-      "details": {
-        "ip": "127.0.0.1"
-      },
-      "entity_id": "70de7a6b-9eff-4397-95b8-a075c1a523b0",
-      "timestamp": "2026-11-27T07:25:54.376Z"
-    },
-    {
       "id": "8c3da965-0538-43f4-a917-fafeccaa4ded",
       "actor_user_id": "d8f4c4c2-75d1-4682-843a-7ef08c2a11b1",
       "entity_type": "User",
@@ -1121,6 +1322,31 @@
       "timestamp": "2026-11-23T13:51:44.313Z"
     },
     {
+      "id": "8de16a71-cc9d-4068-964c-2fce55dd17b5",
+      "actor_user_id": "d8f4c4c2-75d1-4682-843a-7ef08c2a11b1",
+      "entity_type": "Application",
+      "action": "application.approved",
+      "actor_email": "adityahota777@gmail.com",
+      "details": {
+        "newStatus": "approved",
+        "previousStatus": "rejected"
+      },
+      "entity_id": "e6078b39-744b-41c0-87df-5a466bd77173",
+      "timestamp": "2026-11-29T03:33:18.336Z"
+    },
+    {
+      "id": "8f07563d-130e-4f89-bfa5-68d32236a16f",
+      "actor_user_id": "d8f4c4c2-75d1-4682-843a-7ef08c2a11b1",
+      "entity_type": "User",
+      "action": "passwordless_login_verified",
+      "actor_email": "adityahota777@gmail.com",
+      "details": {
+        "ip": "::1"
+      },
+      "entity_id": "d8f4c4c2-75d1-4682-843a-7ef08c2a11b1",
+      "timestamp": "2026-12-05T06:37:23.943Z"
+    },
+    {
       "id": "9070a9b0-abba-4fa1-be7b-04587ba1c28a",
       "actor_user_id": "0dbfdf9b-e6e1-4daa-ad43-09ad61814170",
       "entity_type": "Event",
@@ -1146,16 +1372,17 @@
       "timestamp": "2026-11-27T06:50:55.420Z"
     },
     {
-      "id": "9c585ecf-af1e-46b0-b026-820587d3bb0a",
-      "actor_user_id": "70de7a6b-9eff-4397-95b8-a075c1a523b0",
-      "entity_type": "User",
-      "action": "user_login",
-      "actor_email": "volunteer_1795764354230@example.com",
+      "id": "a27366ac-4960-4778-a7ea-ec5accf7d584",
+      "actor_user_id": "anonymous",
+      "entity_type": "Auth",
+      "action": "login_start_otp_requested",
+      "actor_email": "soubhagya1hota@gmail.com",
       "details": {
-        "ip": "127.0.0.1"
+        "loginId": "b76442d8-a369-471d-9ec8-770a0743203f",
+        "ip": "::1"
       },
-      "entity_id": "70de7a6b-9eff-4397-95b8-a075c1a523b0",
-      "timestamp": "2026-11-27T07:25:54.503Z"
+      "entity_id": "b76442d8-a369-471d-9ec8-770a0743203f",
+      "timestamp": "2026-12-03T15:57:08.589Z"
     },
     {
       "id": "a9140403-a1a2-4551-8040-feda6dd05ecd",
@@ -1181,6 +1408,19 @@
       },
       "entity_id": "9c8f54ad-d7c3-4d32-a56a-8ae3438b3f08",
       "timestamp": "2026-11-23T14:32:32.229Z"
+    },
+    {
+      "id": "b035f753-627f-45ef-8f86-d522e9d498ec",
+      "actor_user_id": "anonymous",
+      "entity_type": "Auth",
+      "action": "login_start_otp_requested",
+      "actor_email": "ahota107@gmail.com",
+      "details": {
+        "loginId": "22cacc1b-77ae-4a44-b0a9-e71d6a146421",
+        "ip": "::1"
+      },
+      "entity_id": "22cacc1b-77ae-4a44-b0a9-e71d6a146421",
+      "timestamp": "2026-12-03T15:02:10.117Z"
     },
     {
       "id": "b247aa0b-0f6b-4d8a-9442-4a28a33d965b",
@@ -1233,6 +1473,19 @@
       "timestamp": "2026-11-26T05:49:34.788Z"
     },
     {
+      "id": "b4e5f8fb-1183-4d7b-9734-e090b522cb67",
+      "actor_user_id": "anonymous",
+      "entity_type": "Registration",
+      "action": "register_start_otp_requested",
+      "actor_email": "soubhagya45r@gmail.com",
+      "details": {
+        "ip": "::1",
+        "registrationId": "2ea884e9-636c-46fb-9089-4b763d699584"
+      },
+      "entity_id": "2ea884e9-636c-46fb-9089-4b763d699584",
+      "timestamp": "2026-12-03T16:03:06.840Z"
+    },
+    {
       "id": "b97fd90e-8606-4df3-bdb2-f6298aa452ca",
       "actor_user_id": "d8f4c4c2-75d1-4682-843a-7ef08c2a11b1",
       "entity_type": "User",
@@ -1270,6 +1523,43 @@
       "timestamp": "2026-11-20T04:15:13.990Z"
     },
     {
+      "id": "bed82fee-cce7-424b-a10e-f7c8c77042ba",
+      "actor_user_id": "anonymous",
+      "entity_type": "Auth",
+      "action": "login_start_otp_requested",
+      "actor_email": "adityahota03@gmail.com",
+      "details": {
+        "loginId": "495ec2be-0b35-45b0-9d8a-1c8d9a0343fd",
+        "ip": "::1"
+      },
+      "entity_id": "495ec2be-0b35-45b0-9d8a-1c8d9a0343fd",
+      "timestamp": "2026-12-05T05:27:33.057Z"
+    },
+    {
+      "id": "c0a27c8d-b2e5-4a53-808c-aa129a335bec",
+      "actor_user_id": "c49e3f02-3924-40be-a595-5177457ed3f3",
+      "entity_type": "User",
+      "action": "passwordless_login_verified",
+      "actor_email": "adityahota03@gmail.com",
+      "details": {
+        "ip": "::1"
+      },
+      "entity_id": "c49e3f02-3924-40be-a595-5177457ed3f3",
+      "timestamp": "2026-12-03T15:41:31.806Z"
+    },
+    {
+      "id": "c1fe04c3-457c-4191-954a-51a2ae19e537",
+      "actor_user_id": "c49e3f02-3924-40be-a595-5177457ed3f3",
+      "entity_type": "User",
+      "action": "passwordless_login_verified",
+      "actor_email": "adityahota03@gmail.com",
+      "details": {
+        "ip": "::1"
+      },
+      "entity_id": "c49e3f02-3924-40be-a595-5177457ed3f3",
+      "timestamp": "2026-12-05T05:27:48.993Z"
+    },
+    {
       "id": "c24e14bb-0fa4-4351-8e34-7d4ecc029349",
       "actor_user_id": "anonymous",
       "entity_type": "Auth",
@@ -1295,6 +1585,31 @@
       "timestamp": "2026-11-23T15:52:13.452Z"
     },
     {
+      "id": "cd5446c7-ae67-4815-9ed0-afbd6f267cef",
+      "actor_user_id": "8336a8d0-9744-4370-b657-b44a0700c1d0",
+      "entity_type": "User",
+      "action": "user_register_completed",
+      "actor_email": "sahoobhagyalaxmi317@gmail.com",
+      "details": {
+        "role": "donor",
+        "ip": "::1"
+      },
+      "entity_id": "8336a8d0-9744-4370-b657-b44a0700c1d0",
+      "timestamp": "2026-12-04T07:57:03.357Z"
+    },
+    {
+      "id": "d0fb9318-0440-4c39-a77e-547fda72a9c6",
+      "actor_user_id": "c49e3f02-3924-40be-a595-5177457ed3f3",
+      "entity_type": "User",
+      "action": "passwordless_login_verified",
+      "actor_email": "adityahota03@gmail.com",
+      "details": {
+        "ip": "::1"
+      },
+      "entity_id": "c49e3f02-3924-40be-a595-5177457ed3f3",
+      "timestamp": "2026-12-03T14:35:07.797Z"
+    },
+    {
       "id": "d289ac61-959a-4474-a722-525d66e2f8d7",
       "actor_user_id": "anonymous",
       "entity_type": "Auth",
@@ -1308,6 +1623,30 @@
       "timestamp": "2026-11-23T13:48:37.635Z"
     },
     {
+      "id": "d43aa061-033c-4a90-a6ed-84d4ed5114ed",
+      "actor_user_id": "d8f4c4c2-75d1-4682-843a-7ef08c2a11b1",
+      "entity_type": "User",
+      "action": "user_login",
+      "actor_email": "adityahota777@gmail.com",
+      "details": {
+        "ip": "::1"
+      },
+      "entity_id": "d8f4c4c2-75d1-4682-843a-7ef08c2a11b1",
+      "timestamp": "2026-12-03T11:07:41.430Z"
+    },
+    {
+      "id": "d64175c6-bd2c-4ffb-8010-5eb5304cf977",
+      "actor_user_id": "d8f4c4c2-75d1-4682-843a-7ef08c2a11b1",
+      "entity_type": "User",
+      "action": "user_login",
+      "actor_email": "adityahota777@gmail.com",
+      "details": {
+        "ip": "::1"
+      },
+      "entity_id": "d8f4c4c2-75d1-4682-843a-7ef08c2a11b1",
+      "timestamp": "2026-12-05T07:29:41.385Z"
+    },
+    {
       "id": "d7bb31df-6a26-4a06-8ac8-8c9c773a6ee4",
       "actor_user_id": "anonymous",
       "entity_type": "Auth",
@@ -1319,6 +1658,19 @@
       },
       "entity_id": "f10cd905-3d2b-4987-b71e-7e519494a72b",
       "timestamp": "2026-11-27T07:14:46.967Z"
+    },
+    {
+      "id": "daf61a84-6673-4599-b397-3b58ba8c3c40",
+      "actor_user_id": "anonymous",
+      "entity_type": "Auth",
+      "action": "login_start_otp_requested",
+      "actor_email": "soubhagya1hota@gmail.com",
+      "details": {
+        "loginId": "165c98a1-760c-4197-9ec4-92807e4b4f99",
+        "ip": "::1"
+      },
+      "entity_id": "165c98a1-760c-4197-9ec4-92807e4b4f99",
+      "timestamp": "2026-12-03T16:01:09.334Z"
     },
     {
       "id": "dc2fc9e2-a7d7-4efc-abcd-fbcecf2c8f16",
@@ -1410,18 +1762,6 @@
       "timestamp": "2026-11-26T11:58:33.190Z"
     },
     {
-      "id": "ebdbd48e-7a02-43a6-8bd5-520930bee936",
-      "actor_user_id": "9cd00fa8-d89f-43b7-93a7-080fe325c454",
-      "entity_type": "User",
-      "action": "user_login",
-      "actor_email": "volunteer_1795763282409@example.com",
-      "details": {
-        "ip": "127.0.0.1"
-      },
-      "entity_id": "9cd00fa8-d89f-43b7-93a7-080fe325c454",
-      "timestamp": "2026-11-27T07:08:02.630Z"
-    },
-    {
       "id": "f30b4ac4-2b38-4dab-be80-ad139ca262e5",
       "actor_user_id": "anonymous",
       "entity_type": "Registration",
@@ -1433,6 +1773,19 @@
       },
       "entity_id": "9d0435a2-34ee-4ea3-9962-4f1835a7723b",
       "timestamp": "2026-11-20T04:56:20.747Z"
+    },
+    {
+      "id": "f4e0a94e-ff0e-41ec-bc8a-aa0dec7a67c5",
+      "actor_user_id": "anonymous",
+      "entity_type": "Registration",
+      "action": "register_start_otp_requested",
+      "actor_email": "soubhagya45r@gmail.com",
+      "details": {
+        "ip": "::1",
+        "registrationId": "6df2afa7-b95c-46a6-8acd-fcfc1d664351"
+      },
+      "entity_id": "6df2afa7-b95c-46a6-8acd-fcfc1d664351",
+      "timestamp": "2026-12-03T15:55:50.896Z"
     },
     {
       "id": "f78b780d-a94a-415d-805a-dfe61c0ed390",
@@ -1458,6 +1811,18 @@
       },
       "entity_id": "d02573c5-4e1b-47d7-8146-12f67d02da6d",
       "timestamp": "2026-11-26T07:11:16.285Z"
+    },
+    {
+      "id": "fe6723bb-9ab1-465f-8c0d-bb2120c935af",
+      "actor_user_id": "d8f4c4c2-75d1-4682-843a-7ef08c2a11b1",
+      "entity_type": "User",
+      "action": "user_login",
+      "actor_email": "adityahota777@gmail.com",
+      "details": {
+        "ip": "::1"
+      },
+      "entity_id": "d8f4c4c2-75d1-4682-843a-7ef08c2a11b1",
+      "timestamp": "2026-12-03T15:51:04.493Z"
     }
   ],
   "userPortalData": {

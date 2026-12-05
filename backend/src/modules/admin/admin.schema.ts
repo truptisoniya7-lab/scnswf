@@ -29,6 +29,11 @@ export const bulkApplicationsSchema = z.object({
   reason: z.string().optional(),
 });
 
+export const assignReviewerSchema = z.object({
+  reviewerEmail: z.string().email('Valid reviewer email is required'),
+  reviewerName: z.string().optional(),
+});
+
 export const manualDonationSchema = z.object({
   donor_name: z.string().min(1, 'Donor name is required'),
   donor_email: z.string().email('Valid donor email is required'),

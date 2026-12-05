@@ -5,6 +5,17 @@ import { sendSuccess, sendError } from '../../utils/response';
 export const applicationsController = {
   // Public submissions
   submitVolunteer: async (req: Request, res: Response): Promise<void> => {
+    const existing = applicationsRepo.findActiveDuplicate(req.body.email, 'volunteer');
+    if (existing) {
+      sendError(
+        res,
+        409,
+        'duplicate_application',
+        'An active volunteer application with this email address already exists.'
+      );
+      return;
+    }
+
     const created = applicationsRepo.createVolunteer(req.body);
     sendSuccess(
       res,
@@ -18,6 +29,17 @@ export const applicationsController = {
   },
 
   submitInternship: async (req: Request, res: Response): Promise<void> => {
+    const existing = applicationsRepo.findActiveDuplicate(req.body.email, 'internship');
+    if (existing) {
+      sendError(
+        res,
+        409,
+        'duplicate_application',
+        'An active internship application with this email address already exists.'
+      );
+      return;
+    }
+
     const created = applicationsRepo.createInternship(req.body);
     sendSuccess(
       res,

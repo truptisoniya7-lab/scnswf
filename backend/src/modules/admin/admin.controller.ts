@@ -320,7 +320,7 @@ export const adminController = {
   // 3. APPLICATIONS MANAGEMENT
   // ==========================================
   listApplications: async (req: Request, res: Response): Promise<void> => {
-    const { type, status, q, page, pageSize } = req.query;
+    const { type, status, q, startDate, endDate, sortBy, sortDir, page, pageSize } = req.query;
     const parsedPage = parseInt(page as string, 10) || 1;
     const parsedPageSize = parseInt(pageSize as string, 10) || 25;
 
@@ -328,11 +328,19 @@ export const adminController = {
       type: type as string,
       status: status as string,
       q: q as string,
+      startDate: startDate as string,
+      endDate: endDate as string,
+      sortBy: sortBy as string,
+      sortDir: sortDir === 'asc' ? 'asc' : 'desc',
       page: parsedPage,
       pageSize: parsedPageSize,
     });
 
-    sendPaginated(res, result.data, result.meta);
+    res.status(200).json({
+      data: result.data,
+      meta: result.meta,
+      summary: result.summary,
+    });
   },
 
   getApplication: async (req: Request, res: Response): Promise<void> => {
@@ -349,11 +357,6 @@ export const adminController = {
     const { id } = req.params;
     const { status, reason } = req.body;
 
-    if (status === 'rejected' && !reason) {
-      sendError(res, 400, 'reason_required', 'A reason is required when rejecting an application.');
-      return;
-    }
-
     const app = applicationsRepo.findUnifiedById(id);
     if (!app) {
       sendError(res, 404, 'not_found', 'Application not found.');
@@ -361,7 +364,7 @@ export const adminController = {
     }
 
     const actor = req.user?.email || 'Admin';
-    const updated = applicationsRepo.updateUnifiedStatus(id, status, actor, reason);
+    const updated = applicationsRepo.updateUnifiedStatus(id, status, actor, reason?.trim() || undefined);
 
     auditRepo.log({
       actor_user_id: req.user?.userId || 'admin',
@@ -369,7 +372,7 @@ export const adminController = {
       action: `application.${status}`,
       entity_type: 'Application',
       entity_id: id,
-      details: { previousStatus: app.status, newStatus: status, reason },
+      details: { previousStatus: app.status, newStatus: status, reason: reason || null },
     });
 
     // Fire email notification to applicant
@@ -380,14 +383,60 @@ export const adminController = {
         bodyText: `Dear ${app.applicantName},\n\nWe are pleased to inform you that your application for the ${app.type} program at Suresh Chandra Nayak Social Welfare Foundation has been approved!\n\nOur team will contact you soon with next steps.\n\nWarm regards,\nSCNSWF Team`,
       }).catch((e: any) => console.warn('[Email] App approved email warning:', e));
     } else if (status === 'rejected') {
+      const reasonLine = reason?.trim() ? `\n\nReason: ${reason.trim()}` : '';
       emailService.sendGenericEmail({
         toEmail: app.email,
         subject: `Update regarding your ${app.type === 'internship' ? 'Internship' : 'Volunteer'} Application`,
-        bodyText: `Dear ${app.applicantName},\n\nThank you for your interest in SCNSWF. At this time, we are unable to accept your application.\n\nReason: ${reason}\n\nWe encourage you to apply again in the future.\n\nWarm regards,\nSCNSWF Team`,
+        bodyText: `Dear ${app.applicantName},\n\nThank you for your interest in SCNSWF. At this time, we are unable to accept your application.${reasonLine}\n\nWe encourage you to apply again in the future.\n\nWarm regards,\nSCNSWF Team`,
       }).catch((e: any) => console.warn('[Email] App rejected email warning:', e));
     }
 
     sendSuccess(res, { message: `Application marked as ${status}.`, application: updated });
+  },
+
+  assignApplicationReviewer: async (req: Request, res: Response): Promise<void> => {
+    const { id } = req.params;
+    const { reviewerEmail, reviewerName } = req.body;
+    const actor = req.user?.email || 'Admin';
+
+    const existing = applicationsRepo.findUnifiedById(id);
+    if (!existing) {
+      sendError(res, 404, 'not_found', 'Application not found.');
+      return;
+    }
+
+    const updated = applicationsRepo.assignReviewer(id, reviewerEmail, reviewerName, actor);
+    auditRepo.log({
+      actor_user_id: req.user?.userId || 'admin',
+      actor_email: req.user?.email || env.DEFAULT_ADMIN_EMAIL,
+      action: 'application.assign_reviewer',
+      entity_type: 'Application',
+      entity_id: id,
+      details: { reviewerEmail, reviewerName },
+    });
+
+    sendSuccess(res, { message: `Reviewer assigned to ${reviewerName || reviewerEmail}.`, application: updated });
+  },
+
+  deleteApplication: async (req: Request, res: Response): Promise<void> => {
+    const { id } = req.params;
+    const existing = applicationsRepo.findUnifiedById(id);
+    if (!existing) {
+      sendError(res, 404, 'not_found', 'Application not found.');
+      return;
+    }
+
+    applicationsRepo.softDeleteUnified(id);
+    auditRepo.log({
+      actor_user_id: req.user?.userId || 'admin',
+      actor_email: req.user?.email || env.DEFAULT_ADMIN_EMAIL,
+      action: 'application.delete',
+      entity_type: 'Application',
+      entity_id: id,
+      details: { applicantName: existing.applicantName, email: existing.email, type: existing.type },
+    });
+
+    sendSuccess(res, { message: 'Application deleted.' });
   },
 
   addApplicationNote: async (req: Request, res: Response): Promise<void> => {
@@ -706,6 +755,63 @@ export const adminController = {
     sendSuccess(res, staff);
   },
 
+  globalSearch: async (req: Request, res: Response): Promise<void> => {
+    const q = String(req.query.q || '').trim().toLowerCase();
+    if (!q) {
+      sendSuccess(res, { users: [], applications: [], donations: [], content: [] });
+      return;
+    }
+
+    const state = dbStore.getState();
+
+    const users = (state.users || [])
+      .filter((u) => {
+        const fullName = `${u.firstName || ''} ${u.lastName || ''} ${u.name || ''}`.toLowerCase();
+        return fullName.includes(q) || u.email.toLowerCase().includes(q) || (u.phone && u.phone.includes(q));
+      })
+      .slice(0, 5)
+      .map((u) => ({
+        id: u.id,
+        title: `${u.firstName || ''} ${u.lastName || ''}`.trim() || u.name || u.email,
+        subtitle: `${u.email} • ${u.systemRole || u.role}`,
+        path: '/admin/users',
+      }));
+
+    const appsRes = applicationsRepo.findAllUnified({ q, pageSize: 5 });
+    const applications = appsRes.data.map((a: any) => ({
+      id: a.id,
+      title: a.applicantName,
+      subtitle: `${a.email} • ${a.type} (${a.status})`,
+      path: '/admin/applications',
+    }));
+
+    const donations = (state.donations || [])
+      .filter(
+        (d) =>
+          !d.is_deleted &&
+          ((d.donor_name && d.donor_name.toLowerCase().includes(q)) ||
+            (d.donor_email && d.donor_email.toLowerCase().includes(q)) ||
+            (d.receipt_number && d.receipt_number.toLowerCase().includes(q)))
+      )
+      .slice(0, 5)
+      .map((d) => ({
+        id: d.id,
+        title: d.donor_name || 'Anonymous Supporter',
+        subtitle: `₹${Number(d.amount).toLocaleString('en-IN')} • ${d.receipt_number || d.status}`,
+        path: '/admin/donations',
+      }));
+
+    const content = [
+      ...(state.programs || []).map((p) => ({ id: p.id, title: p.title, subtitle: 'Program', path: '/admin/content' })),
+      ...(state.events || []).map((e) => ({ id: e.id, title: e.title, subtitle: 'Event', path: '/admin/content' })),
+      ...(state.impactStories || []).map((s) => ({ id: s.id, title: s.title, subtitle: 'Impact Story', path: '/admin/content' })),
+    ]
+      .filter((c) => c.title.toLowerCase().includes(q))
+      .slice(0, 5);
+
+    sendSuccess(res, { users, applications, donations, content });
+  },
+
   // ==========================================
   // 8. CSV EXPORT
   // ==========================================
@@ -743,8 +849,20 @@ export const adminController = {
         u.createdAt,
       ]);
     } else if (entity === 'applications') {
-      headers = ['ID', 'Type', 'Applicant Name', 'Email', 'Phone', 'Status', 'Submitted At'];
-      const apps = applicationsRepo.findAllUnified({ pageSize: 50000 }).data;
+      headers = ['ID', 'Type', 'Applicant Name', 'Email', 'Phone', 'Status', 'Reviewer', 'Submitted At'];
+      const idsParam = req.query.ids ? String(req.query.ids).split(',').filter(Boolean) : null;
+      let apps = applicationsRepo.findAllUnified({
+        type: req.query.type as string,
+        status: req.query.status as string,
+        q: req.query.q as string,
+        startDate: req.query.startDate as string,
+        endDate: req.query.endDate as string,
+        pageSize: 50000,
+      }).data;
+      if (idsParam && idsParam.length > 0) {
+        const idSet = new Set(idsParam);
+        apps = apps.filter((a: any) => idSet.has(a.id));
+      }
       rows = apps.map((a: any) => [
         a.id,
         a.type,
@@ -752,6 +870,7 @@ export const adminController = {
         a.email,
         a.phone || '',
         a.status,
+        a.reviewerName || a.reviewerId || 'Unassigned',
         a.submittedAt,
       ]);
     } else if (entity === 'donations') {

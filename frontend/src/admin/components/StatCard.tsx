@@ -10,6 +10,9 @@ interface StatCardProps {
     value: string;
     isPositive: boolean;
   };
+  onClick?: () => void;
+  isActive?: boolean;
+  accentColor?: 'emerald' | 'amber' | 'rose' | 'neutral';
 }
 
 export const StatCard: React.FC<StatCardProps> = ({
@@ -18,14 +21,36 @@ export const StatCard: React.FC<StatCardProps> = ({
   subtitle,
   icon: Icon,
   trend,
+  onClick,
+  isActive = false,
+  accentColor = 'neutral',
 }) => {
+  const iconTone =
+    accentColor === 'amber'
+      ? 'bg-amber-500/10 border-amber-500/20 text-amber-300'
+      : accentColor === 'rose'
+      ? 'bg-rose-500/10 border-rose-500/20 text-rose-300'
+      : accentColor === 'emerald'
+      ? 'bg-emerald-500/10 border-emerald-500/25 text-emerald-400'
+      : 'bg-white/[0.04] border-white/10 text-zinc-300';
+
+  const Tag = onClick ? 'button' : 'div';
+
   return (
-    <div className="relative overflow-hidden rounded-xl bg-[rgba(10,42,26,0.6)] backdrop-blur-md border border-[rgba(110,231,183,0.14)] p-5 transition-all duration-200 hover:border-emerald-500/30">
+    <Tag
+      type={onClick ? 'button' : undefined}
+      onClick={onClick}
+      className={`relative w-full text-left overflow-hidden rounded-xl bg-[#081f15] p-5 transition-all duration-150 border ${
+        isActive
+          ? 'border-emerald-500/70 ring-1 ring-emerald-500/30 bg-[#0b281b]'
+          : 'border-white/[0.08] hover:border-white/20'
+      } ${onClick ? 'cursor-pointer hover:bg-[#0b271a]' : ''}`}
+    >
       <div className="flex items-center justify-between">
-        <span className="text-xs font-medium uppercase tracking-wider text-emerald-400/80">
+        <span className="text-[11px] font-semibold uppercase tracking-wider text-zinc-400">
           {title}
         </span>
-        <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-emerald-900/30 border border-emerald-500/20 text-emerald-400">
+        <div className={`flex h-8 w-8 items-center justify-center rounded-lg border ${iconTone}`}>
           <Icon className="h-4 w-4" />
         </div>
       </div>
@@ -48,6 +73,6 @@ export const StatCard: React.FC<StatCardProps> = ({
       {subtitle && (
         <p className="mt-1 text-xs text-zinc-400 line-clamp-1">{subtitle}</p>
       )}
-    </div>
+    </Tag>
   );
 };

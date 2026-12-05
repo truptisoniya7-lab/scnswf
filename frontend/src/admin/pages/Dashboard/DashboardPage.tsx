@@ -78,7 +78,7 @@ export default function DashboardPage() {
         </div>
 
         {/* Date Filter Buttons */}
-        <div className="inline-flex rounded-lg border border-[rgba(110,231,183,0.18)] bg-[#071f14] p-1 text-xs">
+        <div className="inline-flex rounded-lg border border-white/10 bg-[#081f15] p-1 text-xs">
           {[7, 30, 90].map((d) => (
             <button
               key={d}
@@ -128,7 +128,7 @@ export default function DashboardPage() {
       {/* Charts Section: 2 Columns */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Registrations over time (Line chart) */}
-        <div className="lg:col-span-2 rounded-xl border border-[rgba(110,231,183,0.14)] bg-[rgba(10,42,26,0.6)] backdrop-blur-md p-5">
+        <div className="lg:col-span-2 rounded-xl border border-white/[0.08] bg-[#081f15] p-5">
           <div className="flex items-center justify-between mb-4">
             <h3 className="text-sm font-semibold text-white font-heading">
               User Registrations Trend ({daysFilter} Days)
@@ -178,7 +178,7 @@ export default function DashboardPage() {
         </div>
 
         {/* Users by Role (Donut chart) */}
-        <div className="rounded-xl border border-[rgba(110,231,183,0.14)] bg-[rgba(10,42,26,0.6)] backdrop-blur-md p-5 flex flex-col">
+        <div className="rounded-xl border border-white/[0.08] bg-[#081f15] p-5 flex flex-col">
           <h3 className="text-sm font-semibold text-white font-heading mb-4">
             User Composition
           </h3>
@@ -241,7 +241,7 @@ export default function DashboardPage() {
       </div>
 
       {/* Donations per Month Bar Chart */}
-      <div className="rounded-xl border border-[rgba(110,231,183,0.14)] bg-[rgba(10,42,26,0.6)] backdrop-blur-md p-5">
+      <div className="rounded-xl border border-white/[0.08] bg-[#081f15] p-5">
         <h3 className="text-sm font-semibold text-white font-heading mb-4">
           Monthly Donations Received (INR)
         </h3>
@@ -280,7 +280,7 @@ export default function DashboardPage() {
       {/* Recent Activity: Pending Applications & Audit Trail */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Newest Pending Applications */}
-        <div className="rounded-xl border border-[rgba(110,231,183,0.14)] bg-[rgba(10,42,26,0.6)] backdrop-blur-md p-5 flex flex-col">
+        <div className="rounded-xl border border-white/[0.08] bg-[#081f15] p-5 flex flex-col">
           <div className="flex items-center justify-between mb-4">
             <h3 className="text-sm font-semibold text-white font-heading">
               New Pending Applications
@@ -325,7 +325,7 @@ export default function DashboardPage() {
         </div>
 
         {/* Recent Audit Events */}
-        <div className="rounded-xl border border-[rgba(110,231,183,0.14)] bg-[rgba(10,42,26,0.6)] backdrop-blur-md p-5 flex flex-col">
+        <div className="rounded-xl border border-white/[0.08] bg-[#081f15] p-5 flex flex-col">
           <div className="flex items-center justify-between mb-4">
             <h3 className="text-sm font-semibold text-white font-heading">
               Recent System Activity

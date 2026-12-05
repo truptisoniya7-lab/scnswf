@@ -345,14 +345,35 @@ export const teamRepo = {
 };
 
 export const applicationsRepo = {
+  findActiveDuplicate: (email: string, type: 'volunteer' | 'internship') => {
+    const normalized = email.toLowerCase().trim();
+    const state = dbStore.getState();
+    const list = type === 'volunteer' ? state.volunteerApplications : state.internshipApplications;
+    return (list || []).find(
+      (a) =>
+        !a.is_deleted &&
+        a.email.toLowerCase().trim() === normalized &&
+        a.status !== 'rejected'
+    ) || null;
+  },
+
   createVolunteer: (data: Omit<VolunteerApplication, 'id' | 'status' | 'is_deleted' | 'created_at' | 'updated_at'>) => {
-    const newItem: VolunteerApplication = {
+    const now = new Date().toISOString();
+    const newItem: VolunteerApplication & { status_history?: any[] } = {
       ...data,
       id: crypto.randomUUID(),
       status: 'new',
       is_deleted: false,
-      created_at: new Date().toISOString(),
-      updated_at: new Date().toISOString(),
+      status_history: [
+        {
+          status: 'pending',
+          changedBy: data.email,
+          reason: 'Application submitted',
+          at: now,
+        },
+      ],
+      created_at: now,
+      updated_at: now,
     };
     dbStore.update((state) => state.volunteerApplications.push(newItem));
     dbStore.syncDocument('volunteerApplications', newItem.id, newItem);
@@ -380,13 +401,22 @@ export const applicationsRepo = {
   },
 
   createInternship: (data: Omit<InternshipApplication, 'id' | 'status' | 'is_deleted' | 'created_at' | 'updated_at'>) => {
-    const newItem: InternshipApplication = {
+    const now = new Date().toISOString();
+    const newItem: InternshipApplication & { status_history?: any[] } = {
       ...data,
       id: crypto.randomUUID(),
       status: 'new',
       is_deleted: false,
-      created_at: new Date().toISOString(),
-      updated_at: new Date().toISOString(),
+      status_history: [
+        {
+          status: 'pending',
+          changedBy: data.email,
+          reason: 'Application submitted',
+          at: now,
+        },
+      ],
+      created_at: now,
+      updated_at: now,
     };
     dbStore.update((state) => state.internshipApplications.push(newItem));
     dbStore.syncDocument('internshipApplications', newItem.id, newItem);
@@ -419,22 +449,43 @@ export const applicationsRepo = {
     type?: string;
     status?: string;
     q?: string;
+    startDate?: string;
+    endDate?: string;
+    sortBy?: string;
+    sortDir?: 'asc' | 'desc';
     page?: number;
     pageSize?: number;
   }) => {
     const state = dbStore.getState();
-    let unified: any[] = [];
+    const users = state.users || [];
 
-    if (!options?.type || options.type === 'volunteer') {
-      const vol = (state.volunteerApplications || []).filter((a) => !a.is_deleted).map((a) => ({
+    const resolveReviewer = (reviewerId?: string | null, explicitName?: string | null) => {
+      if (!reviewerId) return { reviewerId: null, reviewerName: null };
+      const match = users.find(
+        (u) => u.id === reviewerId || u.email.toLowerCase() === reviewerId.toLowerCase()
+      );
+      if (match) {
+        const name = `${match.firstName || ''} ${match.lastName || ''}`.trim() || match.name || match.email;
+        return { reviewerId: match.email, reviewerName: name };
+      }
+      return { reviewerId, reviewerName: explicitName || reviewerId };
+    };
+
+    const normalizeStatus = (raw: string) =>
+      raw === 'accepted' ? 'approved' : raw === 'new' ? 'pending' : raw === 'in_review' ? 'under_review' : raw;
+
+    const volAll = (state.volunteerApplications || []).filter((a) => !a.is_deleted).map((a) => {
+      const rev = resolveReviewer((a as any).reviewer_id, (a as any).reviewer_name);
+      return {
         id: a.id,
         type: 'volunteer' as const,
         applicantName: a.name,
         email: a.email,
         phone: a.phone,
-        status: a.status === 'accepted' ? 'approved' : a.status === 'new' ? 'pending' : a.status === 'in_review' ? 'under_review' : a.status,
+        status: normalizeStatus(a.status),
         submittedAt: a.created_at,
-        reviewerId: (a as any).reviewer_id || null,
+        reviewerId: rev.reviewerId,
+        reviewerName: rev.reviewerName,
         rejectionReason: (a as any).rejection_reason,
         notes: (a as any).notes || [],
         statusHistory: (a as any).status_history || [],
@@ -445,20 +496,21 @@ export const applicationsRepo = {
           message: a.message,
           location: a.location,
         },
-      }));
-      unified.push(...vol);
-    }
+      };
+    });
 
-    if (!options?.type || options.type === 'internship') {
-      const intern = (state.internshipApplications || []).filter((a) => !a.is_deleted).map((a) => ({
+    const internAll = (state.internshipApplications || []).filter((a) => !a.is_deleted).map((a) => {
+      const rev = resolveReviewer((a as any).reviewer_id, (a as any).reviewer_name);
+      return {
         id: a.id,
         type: 'internship' as const,
         applicantName: a.name,
         email: a.email,
         phone: a.phone,
-        status: a.status === 'accepted' ? 'approved' : a.status === 'new' ? 'pending' : a.status === 'in_review' ? 'under_review' : a.status,
+        status: normalizeStatus(a.status),
         submittedAt: a.created_at,
-        reviewerId: (a as any).reviewer_id || null,
+        reviewerId: rev.reviewerId,
+        reviewerName: rev.reviewerName,
         rejectionReason: (a as any).rejection_reason,
         notes: (a as any).notes || [],
         statusHistory: (a as any).status_history || [],
@@ -469,12 +521,62 @@ export const applicationsRepo = {
           resume_url: a.resume_url,
           message: a.message,
         },
-      }));
-      unified.push(...intern);
+      };
+    });
+
+    const allCombined = [...volAll, ...internAll];
+
+    // Duplicate detection by normalized email + type
+    const emailTypeCounts: Record<string, number> = {};
+    allCombined.forEach((item) => {
+      const key = `${item.email.toLowerCase().trim()}:${item.type}`;
+      emailTypeCounts[key] = (emailTypeCounts[key] || 0) + 1;
+    });
+    allCombined.forEach((item: any) => {
+      const key = `${item.email.toLowerCase().trim()}:${item.type}`;
+      item.duplicateCount = emailTypeCounts[key] || 1;
+      item.isDuplicate = item.duplicateCount > 1;
+    });
+
+    // Global summary counts across all non-deleted applications
+    const weekAgo = Date.now() - 7 * 24 * 60 * 60 * 1000;
+    const summary = {
+      all: allCombined.length,
+      volunteer: volAll.length,
+      internship: internAll.length,
+      pending: allCombined.filter((a) => a.status === 'pending').length,
+      underReview: allCombined.filter((a) => a.status === 'under_review').length,
+      approved: allCombined.filter((a) => a.status === 'approved').length,
+      rejected: allCombined.filter((a) => a.status === 'rejected').length,
+      thisWeek: allCombined.filter((a) => new Date(a.submittedAt).getTime() >= weekAgo).length,
+    };
+
+    let unified: any[] = allCombined;
+
+    if (options?.type && options.type !== 'all') {
+      unified = unified.filter((a) => a.type === options.type);
     }
 
     if (options?.status) {
       unified = unified.filter((a) => a.status === options.status);
+    }
+
+    if (options?.startDate) {
+      const startMs = new Date(options.startDate).getTime();
+      if (!Number.isNaN(startMs)) {
+        unified = unified.filter((a) => new Date(a.submittedAt).getTime() >= startMs);
+      }
+    }
+
+    if (options?.endDate) {
+      const endDateObj = new Date(options.endDate);
+      if (!Number.isNaN(endDateObj.getTime())) {
+        // Include entire end day if YYYY-MM-DD
+        if (options.endDate.length === 10) {
+          endDateObj.setHours(23, 59, 59, 999);
+        }
+        unified = unified.filter((a) => new Date(a.submittedAt).getTime() <= endDateObj.getTime());
+      }
     }
 
     if (options?.q) {
@@ -483,64 +585,39 @@ export const applicationsRepo = {
         (a) =>
           a.applicantName.toLowerCase().includes(q) ||
           a.email.toLowerCase().includes(q) ||
-          (a.phone && a.phone.includes(q))
+          (a.phone && a.phone.includes(q)) ||
+          (a.reviewerName && a.reviewerName.toLowerCase().includes(q))
       );
     }
 
-    unified.sort((a, b) => new Date(b.submittedAt).getTime() - new Date(a.submittedAt).getTime());
-    return paginate(unified, options?.page, options?.pageSize, '/api/v1/admin/applications');
+    const sortBy = options?.sortBy || 'submittedAt';
+    const sortDir = options?.sortDir === 'asc' ? 1 : -1;
+    unified.sort((a, b) => {
+      if (sortBy === 'applicantName') {
+        return a.applicantName.localeCompare(b.applicantName) * sortDir;
+      }
+      if (sortBy === 'type') {
+        return a.type.localeCompare(b.type) * sortDir;
+      }
+      if (sortBy === 'status') {
+        return a.status.localeCompare(b.status) * sortDir;
+      }
+      if (sortBy === 'reviewer') {
+        return (a.reviewerName || '').localeCompare(b.reviewerName || '') * sortDir;
+      }
+      return (new Date(a.submittedAt).getTime() - new Date(b.submittedAt).getTime()) * sortDir;
+    });
+
+    const paginated = paginate(unified, options?.page, options?.pageSize, '/api/v1/admin/applications');
+    return {
+      ...paginated,
+      summary,
+    };
   },
 
   findUnifiedById: (id: string) => {
-    const state = dbStore.getState();
-    const vol = (state.volunteerApplications || []).find((a) => a.id === id);
-    if (vol) {
-      return {
-        id: vol.id,
-        type: 'volunteer' as const,
-        applicantName: vol.name,
-        email: vol.email,
-        phone: vol.phone,
-        status: vol.status === 'accepted' ? 'approved' : vol.status === 'new' ? 'pending' : vol.status === 'in_review' ? 'under_review' : vol.status,
-        submittedAt: vol.created_at,
-        reviewerId: (vol as any).reviewer_id || null,
-        rejectionReason: (vol as any).rejection_reason,
-        notes: (vol as any).notes || [],
-        statusHistory: (vol as any).status_history || [],
-        details: {
-          skills: vol.skills,
-          availability: vol.availability,
-          experience: vol.experience,
-          message: vol.message,
-          location: vol.location,
-        },
-      };
-    }
-
-    const intern = (state.internshipApplications || []).find((a) => a.id === id);
-    if (intern) {
-      return {
-        id: intern.id,
-        type: 'internship' as const,
-        applicantName: intern.name,
-        email: intern.email,
-        phone: intern.phone,
-        status: intern.status === 'accepted' ? 'approved' : intern.status === 'new' ? 'pending' : intern.status === 'in_review' ? 'under_review' : intern.status,
-        submittedAt: intern.created_at,
-        reviewerId: (intern as any).reviewer_id || null,
-        rejectionReason: (intern as any).rejection_reason,
-        notes: (intern as any).notes || [],
-        statusHistory: (intern as any).status_history || [],
-        details: {
-          education: intern.education,
-          area_of_interest: intern.area_of_interest,
-          duration: intern.duration,
-          resume_url: intern.resume_url,
-          message: intern.message,
-        },
-      };
-    }
-    return null;
+    const res = applicationsRepo.findAllUnified({ page: 1, pageSize: 50000 });
+    return res.data.find((a: any) => a.id === id) || null;
   },
 
   updateUnifiedStatus: (
@@ -564,7 +641,7 @@ export const applicationsRepo = {
         const item = state.volunteerApplications[vIdx] as any;
         item.status = status === 'approved' ? 'accepted' : status === 'pending' ? 'new' : status === 'under_review' ? 'in_review' : status;
         item.rejection_reason = reason || null;
-        item.reviewer_id = changedBy;
+        item.reviewer_id = item.reviewer_id || changedBy;
         item.status_history = item.status_history || [];
         item.status_history.push(historyEntry);
         item.updated_at = new Date().toISOString();
@@ -578,7 +655,7 @@ export const applicationsRepo = {
         const item = state.internshipApplications[iIdx] as any;
         item.status = status === 'approved' ? 'accepted' : status === 'pending' ? 'new' : status === 'under_review' ? 'in_review' : status;
         item.rejection_reason = reason || null;
-        item.reviewer_id = changedBy;
+        item.reviewer_id = item.reviewer_id || changedBy;
         item.status_history = item.status_history || [];
         item.status_history.push(historyEntry);
         item.updated_at = new Date().toISOString();
@@ -587,14 +664,92 @@ export const applicationsRepo = {
     });
 
     if (updated) {
-      const collection = updated.skills ? 'volunteerApplications' : 'internshipApplications';
+      const collection = updated.skills !== undefined ? 'volunteerApplications' : 'internshipApplications';
       dbStore.syncDocument(collection, id, updated);
     }
     return updated;
   },
 
+  assignReviewer: (id: string, reviewerEmail: string, reviewerName: string | undefined, assignedBy: string) => {
+    let updated: any = null;
+    let collection = 'volunteerApplications';
+
+    dbStore.update((state) => {
+      const vIdx = (state.volunteerApplications || []).findIndex((a) => a.id === id);
+      if (vIdx !== -1) {
+        const item = state.volunteerApplications[vIdx] as any;
+        item.reviewer_id = reviewerEmail;
+        item.reviewer_name = reviewerName || reviewerEmail;
+        item.status_history = item.status_history || [];
+        item.status_history.push({
+          status: item.status === 'accepted' ? 'approved' : item.status === 'new' ? 'pending' : item.status === 'in_review' ? 'under_review' : item.status,
+          changedBy: assignedBy,
+          reason: `Assigned reviewer: ${reviewerName || reviewerEmail}`,
+          at: new Date().toISOString(),
+        });
+        item.updated_at = new Date().toISOString();
+        updated = item;
+        collection = 'volunteerApplications';
+        return;
+      }
+
+      const iIdx = (state.internshipApplications || []).findIndex((a) => a.id === id);
+      if (iIdx !== -1) {
+        const item = state.internshipApplications[iIdx] as any;
+        item.reviewer_id = reviewerEmail;
+        item.reviewer_name = reviewerName || reviewerEmail;
+        item.status_history = item.status_history || [];
+        item.status_history.push({
+          status: item.status === 'accepted' ? 'approved' : item.status === 'new' ? 'pending' : item.status === 'in_review' ? 'under_review' : item.status,
+          changedBy: assignedBy,
+          reason: `Assigned reviewer: ${reviewerName || reviewerEmail}`,
+          at: new Date().toISOString(),
+        });
+        item.updated_at = new Date().toISOString();
+        updated = item;
+        collection = 'internshipApplications';
+      }
+    });
+
+    if (updated) {
+      dbStore.syncDocument(collection, id, updated);
+    }
+    return updated;
+  },
+
+  softDeleteUnified: (id: string) => {
+    let deletedItem: any = null;
+    let collection = 'volunteerApplications';
+
+    dbStore.update((state) => {
+      const vIdx = (state.volunteerApplications || []).findIndex((a) => a.id === id);
+      if (vIdx !== -1) {
+        state.volunteerApplications[vIdx].is_deleted = true;
+        state.volunteerApplications[vIdx].updated_at = new Date().toISOString();
+        deletedItem = state.volunteerApplications[vIdx];
+        collection = 'volunteerApplications';
+        return;
+      }
+
+      const iIdx = (state.internshipApplications || []).findIndex((a) => a.id === id);
+      if (iIdx !== -1) {
+        state.internshipApplications[iIdx].is_deleted = true;
+        state.internshipApplications[iIdx].updated_at = new Date().toISOString();
+        deletedItem = state.internshipApplications[iIdx];
+        collection = 'internshipApplications';
+      }
+    });
+
+    if (deletedItem) {
+      dbStore.syncDocument(collection, id, deletedItem);
+    }
+    return Boolean(deletedItem);
+  },
+
   addUnifiedNote: (id: string, authorId: string, authorName: string, text: string) => {
     let noteAdded: any = null;
+    let updatedItem: any = null;
+    let collection = 'volunteerApplications';
     const note = {
       id: crypto.randomUUID(),
       authorId,
@@ -611,6 +766,8 @@ export const applicationsRepo = {
         item.notes.push(note);
         item.updated_at = new Date().toISOString();
         noteAdded = note;
+        updatedItem = item;
+        collection = 'volunteerApplications';
         return;
       }
 
@@ -621,8 +778,14 @@ export const applicationsRepo = {
         item.notes.push(note);
         item.updated_at = new Date().toISOString();
         noteAdded = note;
+        updatedItem = item;
+        collection = 'internshipApplications';
       }
     });
+
+    if (updatedItem) {
+      dbStore.syncDocument(collection, id, updatedItem);
+    }
 
     return noteAdded;
   },

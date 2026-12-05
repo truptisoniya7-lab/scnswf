@@ -16,7 +16,7 @@ export default function DonationsPage() {
     totalCount: 0,
   });
   const [page, setPage] = useState<number>(1);
-  const [pageSize] = useState<number>(25);
+  const [pageSize, setPageSize] = useState<number>(25);
   const [isLoading, setIsLoading] = useState<boolean>(true);
 
   // Filters
@@ -51,13 +51,13 @@ export default function DonationsPage() {
 
   useEffect(() => {
     fetchDonations();
-  }, [page, statusFilter, search]);
+  }, [page, pageSize, statusFilter, search]);
 
   const columns: Column<AdminDonation>[] = [
     {
       header: 'Receipt #',
       cell: (row) => (
-        <span className="font-mono text-xs text-emerald-400 font-semibold">
+        <span className="font-mono text-xs text-zinc-200 font-semibold">
           {row.receipt_number || row.id.slice(0, 12)}
         </span>
       ),
@@ -125,14 +125,14 @@ export default function DonationsPage() {
         </button>
       </div>
 
-      {/* Summary Strip (Spec section 4.4) */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 rounded-xl border border-[rgba(110,231,183,0.18)] bg-[rgba(10,42,26,0.6)] backdrop-blur-md p-4">
+      {/* Summary Strip */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 rounded-xl border border-white/[0.08] bg-[#081f15] p-4">
         <div className="flex items-center gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-emerald-900/40 border border-emerald-500/30 text-emerald-400">
+          <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-emerald-400">
             <IndianRupee className="h-5 w-5" />
           </div>
           <div>
-            <div className="text-[11px] text-zinc-400 uppercase font-semibold">
+            <div className="text-[11px] text-zinc-400 uppercase font-semibold tracking-wider">
               Total Raised
             </div>
             <div className="text-xl font-bold text-white font-heading">
@@ -142,11 +142,11 @@ export default function DonationsPage() {
         </div>
 
         <div className="flex items-center gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-emerald-900/40 border border-emerald-500/30 text-emerald-400">
+          <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-white/[0.05] border border-white/10 text-zinc-300">
             <TrendingUp className="h-5 w-5" />
           </div>
           <div>
-            <div className="text-[11px] text-zinc-400 uppercase font-semibold">
+            <div className="text-[11px] text-zinc-400 uppercase font-semibold tracking-wider">
               Successful Transactions
             </div>
             <div className="text-xl font-bold text-white font-heading">
@@ -156,7 +156,7 @@ export default function DonationsPage() {
         </div>
       </div>
 
-      {/* Filter Bar */}
+      {/* Filter Bar with Chips */}
       <FilterBar
         searchValue={search}
         onSearchChange={(val) => {
@@ -164,29 +164,39 @@ export default function DonationsPage() {
           setPage(1);
         }}
         searchPlaceholder="Search donor name, email, receipt #..."
-        dropdowns={[
-          {
-            key: 'status',
-            label: 'Status',
-            value: statusFilter,
-            onChange: (val) => {
-              setStatusFilter(val);
-              setPage(1);
-            },
-            options: [
+        extraFilters={
+          <div className="inline-flex items-center rounded-lg border border-white/10 bg-[#081f15] p-1 gap-1">
+            {[
+              { label: 'All', value: '' },
               { label: 'Succeeded', value: 'succeeded' },
               { label: 'Pending', value: 'pending' },
               { label: 'Refunded', value: 'refunded' },
               { label: 'Failed', value: 'failed' },
-            ],
-          },
-        ]}
+            ].map((chip) => (
+              <button
+                key={chip.label}
+                type="button"
+                onClick={() => {
+                  setStatusFilter(chip.value);
+                  setPage(1);
+                }}
+                className={`rounded-md px-2.5 py-1 text-xs font-medium transition-colors cursor-pointer ${
+                  statusFilter === chip.value
+                    ? 'bg-emerald-500 text-slate-950 font-semibold'
+                    : 'text-zinc-400 hover:text-white'
+                }`}
+              >
+                {chip.label}
+              </button>
+            ))}
+          </div>
+        }
         actions={
           <ExportButton
             entity="donations"
             params={{
-              status: statusFilter,
-              q: search,
+              status: statusFilter || undefined,
+              q: search || undefined,
             }}
           />
         }
@@ -201,11 +211,16 @@ export default function DonationsPage() {
         pageSize={pageSize}
         isLoading={isLoading}
         onPageChange={(newPage) => setPage(newPage)}
+        onPageSizeChange={(newSize) => {
+          setPageSize(newSize);
+          setPage(1);
+        }}
         onRowClick={(row) => {
           setSelectedDonation(row);
           setIsDetailModalOpen(true);
         }}
         emptyMessage="No donation records found"
+        emptyDescription="Verified online donations and manual receipts will appear here."
       />
 
       {/* Manual Donation Entry Modal */}

@@ -76,7 +76,7 @@ export default function UsersPage() {
     {
       header: 'Registration Role',
       cell: (row) => (
-        <span className="capitalize font-medium text-emerald-400">
+        <span className="inline-flex items-center rounded-full border border-white/10 bg-white/[0.05] px-2.5 py-0.5 text-xs font-medium capitalize text-zinc-200">
           {row.registrationRole || row.role}
         </span>
       ),
