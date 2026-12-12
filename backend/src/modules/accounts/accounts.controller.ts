@@ -151,7 +151,35 @@ export const accountsController = {
     try {
       const payload = verifyRefreshToken(refresh);
 
-      // Handle volunteer refresh
+      // Check users collection first (covers super_admin, staff, volunteer, donor, internship)
+      const user =
+        usersRepo.findById(payload.userId) ||
+        (payload.email ? usersRepo.findByEmail(payload.email) : null);
+
+      if (user) {
+        if (!user.isActive) {
+          sendError(res, 401, 'token_invalid', 'User inactive or no longer exists.');
+          return;
+        }
+
+        const fullName = user.name || `${user.firstName || ''} ${user.lastName || ''}`.trim() || 'Supporter';
+        const computedSystemRole =
+          user.systemRole ||
+          (user.role === 'super_admin' ? 'superadmin' : user.role === 'admin' || user.isStaff ? 'staff' : 'user');
+
+        const access = generateAccessToken({
+          userId: user.id,
+          email: user.email,
+          role: user.role,
+          systemRole: computedSystemRole,
+          name: fullName,
+        });
+
+        sendSuccess(res, { access, accessToken: access });
+        return;
+      }
+
+      // Fallback for approved volunteer applications without a user row
       if (payload.role === 'volunteer') {
         const volunteer = otpService.findApprovedVolunteer(payload.email);
         if (!volunteer || !volunteer.isApproved) {
@@ -163,27 +191,14 @@ export const accountsController = {
           userId: volunteer.id,
           email: volunteer.email,
           role: 'volunteer',
+          systemRole: 'user',
           name: volunteer.name,
         });
-        sendSuccess(res, { access });
+        sendSuccess(res, { access, accessToken: access });
         return;
       }
 
-      // Handle staff / admin refresh
-      const user = usersRepo.findById(payload.userId);
-      if (!user || !user.isActive) {
-        sendError(res, 401, 'token_invalid', 'User inactive or no longer exists.');
-        return;
-      }
-
-      const access = generateAccessToken({
-        userId: user.id,
-        email: user.email,
-        role: user.role,
-        name: `${user.firstName} ${user.lastName}`.trim(),
-      });
-
-      sendSuccess(res, { access });
+      sendError(res, 401, 'token_invalid', 'User inactive or no longer exists.');
     } catch (err) {
       sendError(res, 401, 'token_invalid', 'Token is invalid or expired.');
     }
@@ -593,16 +608,20 @@ export const accountsController = {
       if (passwordHash) {
         usersRepo.updatePassword(user.id, passwordHash, passwordSalt);
       }
+      const updates: Record<string, any> = {};
       if (name) {
         const parts = name.trim().split(/\s+/);
-        user.firstName = parts[0] || user.firstName;
-        user.lastName = parts.slice(1).join(' ') || user.lastName;
+        updates.firstName = parts[0] || user.firstName;
+        updates.lastName = parts.slice(1).join(' ') || user.lastName;
       }
       if (phone) {
-        user.phone = phone;
+        updates.phone = phone;
       }
       if (role) {
-        user.role = role as any;
+        updates.role = role as any;
+      }
+      if (Object.keys(updates).length > 0) {
+        user = usersRepo.update(user.id, updates) || user;
       }
     }
 

@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Shield, Eye, X } from 'lucide-react';
+import { Shield, Eye, X, AlertCircle, RefreshCw } from 'lucide-react';
 import { DataTable, Column } from '../../components/DataTable';
 import { FilterBar } from '../../components/FilterBar';
 import { adminApi } from '../../api/adminApi';
@@ -10,6 +10,7 @@ export default function AuditLogPage() {
   const [page, setPage] = useState<number>(1);
   const [pageSize] = useState<number>(25);
   const [isLoading, setIsLoading] = useState<boolean>(true);
+  const [error, setError] = useState<string | null>(null);
 
   // Filters
   const [actionFilter, setActionFilter] = useState('');
@@ -21,6 +22,7 @@ export default function AuditLogPage() {
   const fetchLogs = async () => {
     try {
       setIsLoading(true);
+      setError(null);
       const res = await adminApi.listAudit({
         action: actionFilter || undefined,
         entityType: entityFilter || undefined,
@@ -29,8 +31,9 @@ export default function AuditLogPage() {
       });
       setLogs(res.data || []);
       setTotal(res.meta?.count || 0);
-    } catch (err) {
+    } catch (err: any) {
       console.error('Failed to load audit logs:', err);
+      setError(err?.response?.data?.error?.message || err?.message || 'Unable to fetch audit logs.');
     } finally {
       setIsLoading(false);
     }
@@ -103,6 +106,23 @@ export default function AuditLogPage() {
           Immutable log of administrative operations, role promotions, and record edits
         </p>
       </div>
+
+      {/* Error Banner */}
+      {error && (
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-xl border border-rose-500/30 bg-rose-500/10 px-4 py-3 text-xs text-rose-200">
+          <div className="flex items-center gap-2.5">
+            <AlertCircle className="h-4 w-4 text-rose-400 shrink-0" />
+            <span>Failed to load audit logs: {error}</span>
+          </div>
+          <button
+            type="button"
+            onClick={fetchLogs}
+            className="inline-flex items-center gap-1.5 rounded-lg border border-rose-500/30 bg-rose-500/20 px-3 py-1.5 font-semibold text-rose-100 hover:bg-rose-500/30 transition-colors cursor-pointer self-start sm:self-auto"
+          >
+            <RefreshCw className="h-3.5 w-3.5" /> Retry
+          </button>
+        </div>
+      )}
 
       {/* Filter Bar */}
       <FilterBar

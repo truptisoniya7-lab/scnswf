@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Plus, Trash2 } from 'lucide-react';
+import { Plus, Trash2, AlertCircle, RefreshCw } from 'lucide-react';
 import { DataTable, Column } from '../../components/DataTable';
 import { StatusPill } from '../../components/StatusPill';
 import { ConfirmDialog } from '../../components/ConfirmDialog';
@@ -13,6 +13,7 @@ export default function ContentPage() {
   const [activeType, setActiveType] = useState<ContentType>('programs');
   const [items, setItems] = useState<any[]>([]);
   const [isLoading, setIsLoading] = useState<boolean>(true);
+  const [error, setError] = useState<string | null>(null);
 
   // New item modal state
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
@@ -36,10 +37,12 @@ export default function ContentPage() {
   const fetchContent = async () => {
     try {
       setIsLoading(true);
+      setError(null);
       const data = await adminApi.listContent(activeType);
       setItems(data || []);
-    } catch (err) {
+    } catch (err: any) {
       console.error('Failed to load content:', err);
+      setError(err?.response?.data?.error?.message || err?.message || 'Unable to fetch content from database.');
     } finally {
       setIsLoading(false);
     }
@@ -190,6 +193,23 @@ export default function ContentPage() {
           <span>New {activeType.slice(0, -1)}</span>
         </button>
       </div>
+
+      {/* Error Banner */}
+      {error && (
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-xl border border-rose-500/30 bg-rose-500/10 px-4 py-3 text-xs text-rose-200">
+          <div className="flex items-center gap-2.5">
+            <AlertCircle className="h-4 w-4 text-rose-400 shrink-0" />
+            <span>Failed to load content: {error}</span>
+          </div>
+          <button
+            type="button"
+            onClick={fetchContent}
+            className="inline-flex items-center gap-1.5 rounded-lg border border-rose-500/30 bg-rose-500/20 px-3 py-1.5 font-semibold text-rose-100 hover:bg-rose-500/30 transition-colors cursor-pointer self-start sm:self-auto"
+          >
+            <RefreshCw className="h-3.5 w-3.5" /> Retry
+          </button>
+        </div>
+      )}
 
       {/* Tabs */}
       <div className="flex border-b border-zinc-800 gap-4 text-xs font-semibold">

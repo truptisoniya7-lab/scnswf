@@ -29,9 +29,20 @@ export default function LoginPage() {
   useEffect(() => {
     const user = passwordlessAuthApi.getCurrentUser()
     if (user) {
-      navigate('/profile', { replace: true })
+      const isStaffOrAdmin =
+        user.systemRole === 'staff' ||
+        user.systemRole === 'superadmin' ||
+        user.role === 'super_admin' ||
+        user.role === 'admin'
+      const dest =
+        safeNextUrl && safeNextUrl !== '/profile'
+          ? safeNextUrl
+          : isStaffOrAdmin
+            ? '/admin'
+            : '/profile'
+      navigate(dest, { replace: true })
     }
-  }, [navigate])
+  }, [navigate, safeNextUrl])
 
   const [mode, setMode] = useState<AuthMode>('otp')
   const [step, setStep] = useState<1 | 2 | 3>(1)

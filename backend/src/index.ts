@@ -4,11 +4,14 @@ import { initFirebase } from './db/firebase';
 import { dbStore } from './db/store';
 
 const startServer = async () => {
-  // Initialize Firebase service & Cloud Firestore synchronization asynchronously
+  // Initialize Firebase service & await initial Cloud Firestore sync (with safety timeout)
   initFirebase();
-  dbStore.initFirestore().catch((err) => {
-    console.warn('⚠️ Cloud Firestore background sync error:', err.message || err);
-  });
+  await Promise.race([
+    dbStore.initFirestore().catch((err) => {
+      console.warn('⚠️ Cloud Firestore background sync error:', err.message || err);
+    }),
+    new Promise((resolve) => setTimeout(resolve, 8000)),
+  ]);
 
   const app = createApp();
 

@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Plus, IndianRupee, TrendingUp } from 'lucide-react';
+import { Plus, IndianRupee, TrendingUp, AlertCircle, RefreshCw } from 'lucide-react';
 import { DataTable, Column } from '../../components/DataTable';
 import { FilterBar } from '../../components/FilterBar';
 import { StatusPill } from '../../components/StatusPill';
@@ -18,6 +18,7 @@ export default function DonationsPage() {
   const [page, setPage] = useState<number>(1);
   const [pageSize, setPageSize] = useState<number>(25);
   const [isLoading, setIsLoading] = useState<boolean>(true);
+  const [error, setError] = useState<string | null>(null);
 
   // Filters
   const [statusFilter, setStatusFilter] = useState<string>('');
@@ -31,6 +32,7 @@ export default function DonationsPage() {
   const fetchDonations = async () => {
     try {
       setIsLoading(true);
+      setError(null);
       const res = await adminApi.listDonations({
         status: statusFilter || undefined,
         q: search || undefined,
@@ -42,8 +44,9 @@ export default function DonationsPage() {
       if (res.summary) {
         setSummary(res.summary);
       }
-    } catch (err) {
+    } catch (err: any) {
       console.error('Failed to load donations:', err);
+      setError(err?.response?.data?.error?.message || err?.message || 'Unable to fetch donations from database.');
     } finally {
       setIsLoading(false);
     }
@@ -124,6 +127,23 @@ export default function DonationsPage() {
           <span>Add Manual Donation</span>
         </button>
       </div>
+
+      {/* Error Banner */}
+      {error && (
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-xl border border-rose-500/30 bg-rose-500/10 px-4 py-3 text-xs text-rose-200">
+          <div className="flex items-center gap-2.5">
+            <AlertCircle className="h-4 w-4 text-rose-400 shrink-0" />
+            <span>Failed to load donations: {error}</span>
+          </div>
+          <button
+            type="button"
+            onClick={fetchDonations}
+            className="inline-flex items-center gap-1.5 rounded-lg border border-rose-500/30 bg-rose-500/20 px-3 py-1.5 font-semibold text-rose-100 hover:bg-rose-500/30 transition-colors cursor-pointer self-start sm:self-auto"
+          >
+            <RefreshCw className="h-3.5 w-3.5" /> Retry
+          </button>
+        </div>
+      )}
 
       {/* Summary Strip */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 rounded-xl border border-zinc-800/90 bg-[#131720] p-4">

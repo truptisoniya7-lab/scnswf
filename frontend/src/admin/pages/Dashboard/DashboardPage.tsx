@@ -7,6 +7,8 @@ import {
   Clock,
   ArrowRight,
   TrendingUp,
+  AlertCircle,
+  RefreshCw,
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import {
@@ -34,25 +36,33 @@ export default function DashboardPage() {
   const [donationsData, setDonationsData] = useState<DonationChartItem[]>([]);
   const [daysFilter, setDaysFilter] = useState<number>(30);
   const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+
+  const loadDashboard = async () => {
+    try {
+      setIsLoading(true);
+      setError(null);
+      const [overviewRes, regRes, donRes] = await Promise.all([
+        adminApi.getOverview(),
+        adminApi.getRegistrationsChart(daysFilter),
+        adminApi.getDonationsChart(),
+      ]);
+      setStats(overviewRes);
+      setRegData(regRes);
+      setDonationsData(donRes);
+    } catch (err: any) {
+      console.error('Failed to load admin dashboard:', err);
+      const msg =
+        err?.response?.data?.error?.message ||
+        err?.message ||
+        'Unable to connect to the backend database.';
+      setError(msg);
+    } finally {
+      setIsLoading(false);
+    }
+  };
 
   useEffect(() => {
-    async function loadDashboard() {
-      try {
-        setIsLoading(true);
-        const [overviewRes, regRes, donRes] = await Promise.all([
-          adminApi.getOverview(),
-          adminApi.getRegistrationsChart(daysFilter),
-          adminApi.getDonationsChart(),
-        ]);
-        setStats(overviewRes);
-        setRegData(regRes);
-        setDonationsData(donRes);
-      } catch (err) {
-        console.error('Failed to load admin dashboard:', err);
-      } finally {
-        setIsLoading(false);
-      }
-    }
     loadDashboard();
   }, [daysFilter]);
 
@@ -66,6 +76,22 @@ export default function DashboardPage() {
 
   return (
     <div className="space-y-6">
+      {error && (
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-xl border border-rose-500/30 bg-rose-500/10 px-4 py-3 text-xs text-rose-200">
+          <div className="flex items-center gap-2.5">
+            <AlertCircle className="h-4 w-4 text-rose-400 shrink-0" />
+            <span>Failed to load dashboard metrics: {error}</span>
+          </div>
+          <button
+            type="button"
+            onClick={loadDashboard}
+            className="inline-flex items-center gap-1.5 rounded-lg border border-rose-500/30 bg-rose-500/20 px-3 py-1.5 font-semibold text-rose-100 hover:bg-rose-500/30 transition-colors cursor-pointer self-start sm:self-auto"
+          >
+            <RefreshCw className="h-3.5 w-3.5" /> Retry
+          </button>
+        </div>
+      )}
+
       {/* Top Controls: Filter Strip */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>

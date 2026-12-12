@@ -23,6 +23,7 @@ export type LoginVerifyReq = { loginId: string; otp: string }
 export type LoginVerifyRes = {
   user?: User
   accessToken?: string
+  refresh?: string
   isNewUser?: boolean
   email?: string
   message?: string
@@ -36,7 +37,7 @@ export type SetupPasswordReq = {
   role?: 'volunteer' | 'donor' | 'internship'
   bio?: string
 }
-export type SetupPasswordRes = { user: User; accessToken: string }
+export type SetupPasswordRes = { user: User; accessToken: string; refresh?: string }
 
 export type LoginResendReq = { loginId: string }
 export type LoginResendRes = { otpExpiresInSec: number; resendAfterSec: number }
@@ -51,7 +52,18 @@ export type ResendReq = { registrationId: string }
 export type ResendRes = { otpExpiresInSec: number; resendAfterSec: number }
 
 export type CompleteReq = { registrationId: string; role: 'internship' | 'donor' | 'volunteer' }
-export type CompleteRes = { user: User; accessToken: string }
+export type CompleteRes = { user: User; accessToken: string; refresh?: string }
+
+function persistSession(user: User, accessToken?: string, refreshToken?: string) {
+  if (accessToken) {
+    localStorage.setItem('access_token', accessToken)
+  }
+  if (refreshToken) {
+    localStorage.setItem('refresh_token', refreshToken)
+  }
+  localStorage.setItem('auth_user', JSON.stringify(user))
+  window.dispatchEvent(new Event('authChange'))
+}
 
 export const passwordlessAuthApi = {
   // Login flow
@@ -61,25 +73,23 @@ export const passwordlessAuthApi = {
   },
 
   loginVerify: async (data: LoginVerifyReq): Promise<LoginVerifyRes> => {
-    const res = await apiClient.post<{ data: LoginVerifyRes }>('/auth/login/verify', data)
-    const result = res.data.data ?? (res.data as unknown as LoginVerifyRes)
-    if (result.accessToken && result.user) {
-      localStorage.setItem('access_token', result.accessToken)
-      localStorage.setItem('auth_user', JSON.stringify(result.user))
-      window.dispatchEvent(new Event('authChange'))
+    const res = await apiClient.post<any>('/auth/login/verify', data)
+    const result = res.data.data ?? res.data
+    const token = result.accessToken || result.access
+    if (token && result.user) {
+      persistSession(result.user, token, result.refresh)
     }
-    return result
+    return { ...result, accessToken: token }
   },
 
   setupPassword: async (data: SetupPasswordReq): Promise<SetupPasswordRes> => {
-    const res = await apiClient.post<{ data: SetupPasswordRes }>('/auth/setup-password', data)
-    const result = res.data.data ?? (res.data as unknown as SetupPasswordRes)
-    if (result.accessToken && result.user) {
-      localStorage.setItem('access_token', result.accessToken)
-      localStorage.setItem('auth_user', JSON.stringify(result.user))
-      window.dispatchEvent(new Event('authChange'))
+    const res = await apiClient.post<any>('/auth/setup-password', data)
+    const result = res.data.data ?? res.data
+    const token = result.accessToken || result.access
+    if (token && result.user) {
+      persistSession(result.user, token, result.refresh)
     }
-    return result
+    return { ...result, accessToken: token }
   },
 
   loginResend: async (data: LoginResendReq): Promise<LoginResendRes> => {
@@ -104,14 +114,13 @@ export const passwordlessAuthApi = {
   },
 
   registerComplete: async (data: CompleteReq): Promise<CompleteRes> => {
-    const res = await apiClient.post<{ data: CompleteRes }>('/auth/register/complete', data)
-    const result = res.data.data ?? (res.data as unknown as CompleteRes)
-    if (result.accessToken) {
-      localStorage.setItem('access_token', result.accessToken)
-      localStorage.setItem('auth_user', JSON.stringify(result.user))
-      window.dispatchEvent(new Event('authChange'))
+    const res = await apiClient.post<any>('/auth/register/complete', data)
+    const result = res.data.data ?? res.data
+    const token = result.accessToken || result.access
+    if (token && result.user) {
+      persistSession(result.user, token, result.refresh)
     }
-    return result
+    return { ...result, accessToken: token }
   },
 
   // Password login flow
@@ -120,12 +129,10 @@ export const passwordlessAuthApi = {
     const data = res.data?.data ?? res.data
     const token = data.accessToken || data.access
     const user = data.user
-    if (token) {
-      localStorage.setItem('access_token', token)
-      localStorage.setItem('auth_user', JSON.stringify(user))
-      window.dispatchEvent(new Event('authChange'))
+    if (token && user) {
+      persistSession(user, token, data.refresh)
     }
-    return { user, accessToken: token }
+    return { user, accessToken: token, refresh: data.refresh }
   },
 
   // Password reset flow
@@ -147,8 +154,15 @@ export const passwordlessAuthApi = {
   // Current session & logout
   getCurrentUser: (): User | null => {
     try {
+      const accessToken = localStorage.getItem('access_token')
+      const refreshToken = localStorage.getItem('refresh_token')
       const raw = localStorage.getItem('auth_user')
-      return raw ? JSON.parse(raw) : null
+      if (!raw) return null
+      if (!accessToken && !refreshToken) {
+        localStorage.removeItem('auth_user')
+        return null
+      }
+      return JSON.parse(raw)
     } catch {
       return null
     }
@@ -161,6 +175,7 @@ export const passwordlessAuthApi = {
       // ignore
     } finally {
       localStorage.removeItem('access_token')
+      localStorage.removeItem('refresh_token')
       localStorage.removeItem('auth_user')
       window.dispatchEvent(new Event('authChange'))
     }
