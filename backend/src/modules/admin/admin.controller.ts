@@ -35,7 +35,7 @@ export const adminController = {
     const pendingApplications = pendingVol + pendingIntern;
 
     // Donations this month
-    const donations = (state.donations || []).filter((d) => !d.is_deleted && d.status === 'succeeded');
+    const donations = (state.donations || []).filter((d) => !d.is_deleted && d.payment_mode !== 'test' && d.status === 'succeeded');
     const thisMonthDonations = donations.filter((d) => new Date(d.created_at) >= firstDayOfMonth);
     const donationsThisMonthAmount = thisMonthDonations.reduce((acc, curr) => acc + (curr.amount || 0), 0);
     const donationsThisMonthCount = thisMonthDonations.length;
@@ -115,7 +115,7 @@ export const adminController = {
 
   getDonationsChart: async (req: Request, res: Response): Promise<void> => {
     const state = dbStore.getState();
-    const donations = (state.donations || []).filter((d) => !d.is_deleted && d.status === 'succeeded');
+    const donations = (state.donations || []).filter((d) => !d.is_deleted && d.payment_mode !== 'test' && d.status === 'succeeded');
 
     // Last 6 months bar chart
     const monthMap: Record<string, { month: string; amount: number; count: number }> = {};
@@ -505,7 +505,7 @@ export const adminController = {
 
     // Summary strip for current filtered set
     const state = dbStore.getState();
-    const activeDonations = (state.donations || []).filter((d) => !d.is_deleted && d.status === 'succeeded');
+    const activeDonations = (state.donations || []).filter((d) => !d.is_deleted && d.payment_mode !== 'test' && d.status === 'succeeded');
     const totalAmount = activeDonations.reduce((sum, d) => sum + (d.amount || 0), 0);
     const totalCount = activeDonations.length;
 
@@ -566,6 +566,10 @@ export const adminController = {
     const { id } = req.params;
     const { status } = req.body;
 
+    if (donationsRepo.findById(id)?.razorpay_order_id) {
+      sendError(res, 409, 'provider_managed', 'Razorpay payment status is managed by verified payment events.');
+      return;
+    }
     const updated = donationsRepo.updateStatus(id, status);
     if (!updated) {
       sendError(res, 404, 'not_found', 'Donation not found.');

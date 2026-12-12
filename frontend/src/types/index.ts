@@ -156,6 +156,7 @@ export interface DonationPayload {
 
 export interface DonationSessionResponse {
   data: {
+    payment_mode: 'test' | 'live'
     id: string
     status: string
     payment_session: {
@@ -174,6 +175,7 @@ export interface DonationSessionResponse {
 }
 
 export interface DonationReceipt {
+  payment_mode?: 'test' | 'live'
   id: string
   amount: number
   currency: string

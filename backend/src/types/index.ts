@@ -204,6 +204,9 @@ export interface ContactMessage {
 }
 
 export interface Donation {
+  payment_mode?: 'test' | 'live';
+  razorpay_order_id?: string;
+  razorpay_payment_id?: string;
   id: string;
   program_id: string | null;
   donor_name: string | null;

@@ -59,7 +59,7 @@ export const createApp = () => {
   );
 
   // Body Parsing
-  app.use(express.json({ limit: '10mb' }));
+  app.use(express.json({ limit: '10mb', verify: (req, _res, buffer) => { (req as any).rawBody = Buffer.from(buffer); } }));
   app.use(express.urlencoded({ extended: true, limit: '10mb' }));
 
   // Logging

@@ -14,9 +14,9 @@ export const getDonationStatus = async (id: string): Promise<DonationReceipt> =>
 }
 
 export interface VerifyPaymentPayload {
-  razorpay_payment_id?: string
-  razorpay_order_id?: string
-  razorpay_signature?: string
+  razorpay_payment_id: string
+  razorpay_order_id: string
+  razorpay_signature: string
 }
 
 export const verifyDonationPayment = async (

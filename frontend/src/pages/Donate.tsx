@@ -1,6 +1,8 @@
+import { loadCheckout } from '../lib/razorpay'
+import { getDonationStatus, type VerifyPaymentPayload } from '../api/donations'
 import { useState, useMemo } from "react"
 import { useSearchParams } from "react-router-dom"
-import { motion, AnimatePresence } from "framer-motion"
+import { motion } from "framer-motion"
 import {
   Heart, ShieldCheck, CheckCircle2, Lock,
   CreditCard, Smartphone, Building2, Printer,
@@ -91,8 +93,8 @@ export default function Donate() {
 
   // Validation & UI State
   const [formErrors, setFormErrors] = useState<Record<string, string>>({})
-  const [showSandboxModal, setShowSandboxModal] = useState<boolean>(false)
-  const [activeSession, setActiveSession] = useState<{ id: string; orderId: string; amount: number } | null>(null)
+
+  const [activeSession, setActiveSession] = useState<{ id: string; orderId: string; amount: number; mode: 'test' | 'live' } | null>(null)
   const [receipt, setReceipt] = useState<DonationReceipt | null>(null)
   const [openFaq, setOpenFaq] = useState<number | null>(null)
 
@@ -143,6 +145,7 @@ export default function Donate() {
   const handleProceedToDonate = async (e: React.FormEvent) => {
     e.preventDefault()
     if (!validateForm()) return
+    if (frequency === 'monthly') { setFormErrors({ submit: 'Monthly subscriptions are not available yet. Please choose a one-time donation.' }); return }
 
     try {
       const payload: DonationPayload = {
@@ -155,41 +158,25 @@ export default function Donate() {
         donor_phone: donorPhone.trim() || undefined,
       }
 
+      await loadCheckout()
       const session = await createDonationMutation.mutateAsync(payload)
       setActiveSession({
         id: session.id,
         orderId: session.payment_session.order_id,
         amount: effectiveAmount,
+        mode: session.payment_mode,
       })
 
-      // Try launching Razorpay standard checkout if available, else open Sandbox Modal
-      // @ts-expect-error Razorpay global script
-      if (typeof window !== "undefined" && window.Razorpay) {
-        // @ts-expect-error Razorpay instance
-        const rzp = new window.Razorpay({
-          key: session.payment_session.checkout_params.key,
-          amount: session.payment_session.checkout_params.amount,
-          currency: session.payment_session.checkout_params.currency,
-          name: session.payment_session.checkout_params.name,
-          description: session.payment_session.checkout_params.description,
-          order_id: session.payment_session.order_id,
-          handler: async (response: { razorpay_payment_id: string; razorpay_order_id: string; razorpay_signature: string }) => {
-            await handlePaymentVerification(session.id, response.razorpay_payment_id)
-          },
-          prefill: {
-            name: isAnonymous ? "Anonymous Donor" : donorName,
-            email: donorEmail,
-            contact: donorPhone,
-          },
-          theme: {
-            color: "#1b6b68",
-          },
-        })
-        rzp.open()
-      } else {
-        // Open Interactive Sandbox Modal
-        setShowSandboxModal(true)
-      }
+      const rzp = new window.Razorpay!({
+        ...session.payment_session.checkout_params,
+        notes: { donation_id: session.id },
+        handler: (response: VerifyPaymentPayload) => handlePaymentVerification(session.id, response),
+        prefill: { name: isAnonymous ? 'Anonymous Donor' : donorName, email: donorEmail, contact: donorPhone },
+        theme: { color: '#1b6b68' },
+        modal: { ondismiss: () => setFormErrors({ submit: 'Checkout closed. If you paid, check payment status before trying again.' }) },
+      })
+      rzp.on('payment.failed', () => setFormErrors({ submit: 'Payment was not completed. You can retry checkout.' }))
+      rzp.open()
     } catch (err: unknown) {
       console.error("Failed to initialize donation session", err)
       setFormErrors({
@@ -199,22 +186,17 @@ export default function Donate() {
   }
 
   // Verify Payment & Generate Official Receipt
-  const handlePaymentVerification = async (donationId: string, paymentId?: string) => {
+  const handlePaymentVerification = async (donationId: string, payload: VerifyPaymentPayload) => {
     try {
       const confirmedReceipt = await verifyDonationMutation.mutateAsync({
         id: donationId,
-        payload: {
-          razorpay_payment_id: paymentId || `pay_sim_${Date.now().toString(36)}`,
-          razorpay_order_id: activeSession?.orderId || `order_${Date.now()}`,
-          razorpay_signature: "sig_verified",
-        },
+        payload,
       })
       setReceipt(confirmedReceipt)
-      setShowSandboxModal(false)
       window.scrollTo({ top: 120, behavior: "smooth" })
     } catch (err) {
       console.error("Payment verification failed", err)
-      setFormErrors({ submit: "Payment completed but verification was delayed. A confirmation email has been logged." })
+      setFormErrors({ submit: "Payment confirmation is pending. Check payment status before making another payment." })
     }
   }
 
@@ -227,7 +209,6 @@ export default function Donate() {
   const handleReset = () => {
     setReceipt(null)
     setActiveSession(null)
-    setShowSandboxModal(false)
     setCustomAmount("")
     setIsCustom(false)
     setSelectedAmount(2500)
@@ -324,7 +305,7 @@ export default function Donate() {
                   Thank You for Your Generosity!
                 </h2>
                 <p className="text-xs sm:text-sm text-slate-500 mt-1">
-                  Your official 80G tax exemption donation receipt has been generated.
+                  {receipt.payment_mode === 'test' ? 'TEST PAYMENT ? No real money received. Not a tax receipt.' : 'Your payment has been verified.'}
                 </p>
               </div>
 
@@ -378,10 +359,10 @@ export default function Donate() {
                 <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-[11px] text-slate-600 space-y-1">
                   <div className="font-bold text-slate-800 flex items-center gap-1.5">
                     <ShieldCheck size={14} className="text-teal-700" />
-                    Income Tax Exemption Under Section 80G
+                    Payment acknowledgement
                   </div>
                   <p>
-                    Donations to Suresh Chandra Nayak Social Welfare Foundation (SCNSWF) are eligible for 50% deduction under Section 80G of the Indian Income Tax Act. A certified 10BE form is dispatched annually.
+                    This acknowledgement confirms the payment status only. Test payments are simulated and cannot be used for tax deductions. Contact the foundation for applicable donation documentation.
                   </p>
                   <p className="font-mono text-[10px] text-slate-500 pt-1">
                     NGO Reg No: Section 8 (MCA) · Foundation HQ: Bhubaneswar, Odisha
@@ -842,76 +823,16 @@ export default function Donate() {
         </div>
       </section>
 
-      {/* ── Interactive Razorpay Sandbox Modal ── */}
-      <AnimatePresence>
-        {showSandboxModal && activeSession && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
-            <motion.div
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.95 }}
-              className="bg-white rounded-3xl p-6 sm:p-8 max-w-md w-full shadow-2xl border border-slate-200 relative"
-            >
-              <div className="text-center pb-4 border-b border-slate-100">
-                <div className="w-12 h-12 rounded-xl bg-teal-50 text-teal-700 flex items-center justify-center mx-auto mb-2">
-                  <CreditCard size={24} />
-                </div>
-                <h3 className="font-display font-bold text-lg text-slate-900">
-                  Razorpay Sandbox Gateway
-                </h3>
-                <p className="text-xs text-slate-500">
-                  Order ID: <span className="font-mono font-bold text-slate-700">{activeSession.orderId}</span>
-                </p>
-              </div>
-
-              <div className="py-4 space-y-3">
-                <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 text-xs">
-                  <div className="flex justify-between mb-1">
-                    <span className="text-slate-500">Amount Due:</span>
-                    <span className="font-bold text-slate-900">₹{activeSession.amount.toLocaleString("en-IN")} INR</span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span className="text-slate-500">Beneficiary:</span>
-                    <span className="font-semibold text-teal-700">SCNSWF Foundation</span>
-                  </div>
-                </div>
-
-                <div className="p-3 rounded-xl bg-amber-50 border border-amber-200 text-[11px] text-amber-800 leading-relaxed">
-                  <strong>Sandbox Test Environment:</strong> Click below to simulate an instantaneous successful Razorpay payment callback and trigger official 80G receipt generation.
-                </div>
-              </div>
-
-              <div className="space-y-2 pt-2">
-                <button
-                  type="button"
-                  disabled={verifyDonationMutation.isPending}
-                  onClick={() => handlePaymentVerification(activeSession.id)}
-                  className="btn btn-accent w-full justify-center py-3 text-xs sm:text-sm font-bold gap-2"
-                >
-                  {verifyDonationMutation.isPending ? (
-                    <>
-                      <RefreshCw size={14} className="animate-spin" /> Verifying Payment…
-                    </>
-                  ) : (
-                    <>
-                      <CheckCircle2 size={16} /> Simulate Successful Payment (UPI / Card)
-                    </>
-                  )}
-                </button>
-
-                <button
-                  type="button"
-                  disabled={verifyDonationMutation.isPending}
-                  onClick={() => setShowSandboxModal(false)}
-                  className="btn btn-secondary w-full justify-center py-2 text-xs text-slate-600"
-                >
-                  Cancel
-                </button>
-              </div>
-            </motion.div>
-          </div>
-        )}
-      </AnimatePresence>
+      {activeSession && !receipt && <div className="fixed bottom-4 right-4 rounded-xl bg-white p-4 shadow-lg border max-w-sm">
+        <p>{activeSession.mode === 'test' ? 'Test payment: no real money is charged.' : 'Donation payment'}</p>
+        <button type="button" onClick={async () => {
+          try {
+            const result = await getDonationStatus(activeSession.id)
+            if (result.status === 'succeeded') setReceipt(result)
+            else setFormErrors({ submit: 'Payment is still pending. Please check again shortly.' })
+          } catch { setFormErrors({ submit: 'Unable to check payment status. Please try again.' }) }
+        }}>Check payment status</button>
+      </div>}
     </>
   )
 }

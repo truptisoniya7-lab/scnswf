@@ -74,6 +74,7 @@ export interface GlobalSearchResults {
 }
 
 export interface AdminDonation {
+  payment_mode?: 'test' | 'live';
   id: string;
   donor_name?: string | null;
   donor_email?: string | null;

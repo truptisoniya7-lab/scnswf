@@ -1,26 +1,27 @@
-import { Router } from 'express';
+import { RequestHandler, Router } from 'express';
 import { donationsController } from './donations.controller';
 import { validateRequest } from '../../middleware/validate';
-import { createDonationSchema, donationWebhookSchema } from './donations.schema';
+import { createDonationSchema, verifyPaymentSchema } from './donations.schema';
 import { formLimiter } from '../../middleware/rateLimiter';
 import { authenticate, authorize } from '../../middleware/auth';
 
 const router = Router();
+const safe = (handler: RequestHandler): RequestHandler => (req, res, next) => { Promise.resolve(handler(req, res, next)).catch(next); };
 
 // Public routes
-router.post('/', formLimiter, validateRequest({ body: createDonationSchema }), donationsController.create);
-router.get('/:id', donationsController.getStatus);
-router.get('/:id/', donationsController.getStatus);
-router.post('/:id/verify', donationsController.verifyPayment);
-router.post('/:id/verify/', donationsController.verifyPayment);
-router.post('/webhook/:provider', validateRequest({ body: donationWebhookSchema }), donationsController.handleWebhook);
-router.post('/webhook/:provider/', validateRequest({ body: donationWebhookSchema }), donationsController.handleWebhook);
+router.post('/', formLimiter, validateRequest({ body: createDonationSchema }), safe(donationsController.create));
+router.get('/:id', safe(donationsController.getStatus));
+router.get('/:id/', safe(donationsController.getStatus));
+router.post('/:id/verify', formLimiter, validateRequest({ body: verifyPaymentSchema }), safe(donationsController.verifyPayment));
+router.post('/:id/verify/', formLimiter, validateRequest({ body: verifyPaymentSchema }), safe(donationsController.verifyPayment));
+router.post('/webhook/:provider', safe(donationsController.handleWebhook));
+router.post('/webhook/:provider/', safe(donationsController.handleWebhook));
 
 export const adminDonationsRouter = Router();
 adminDonationsRouter.use(authenticate, authorize(['super_admin']));
 
-adminDonationsRouter.get('/', donationsController.listAdmin);
-adminDonationsRouter.post('/:id/refund', donationsController.refund);
-adminDonationsRouter.post('/:id/refund/', donationsController.refund);
+adminDonationsRouter.get('/', safe(donationsController.listAdmin));
+adminDonationsRouter.post('/:id/refund', safe(donationsController.refund));
+adminDonationsRouter.post('/:id/refund/', safe(donationsController.refund));
 
 export default router;

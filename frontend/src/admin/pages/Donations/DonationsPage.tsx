@@ -61,7 +61,7 @@ export default function DonationsPage() {
       header: 'Receipt #',
       cell: (row) => (
         <span className="font-mono text-xs text-zinc-200 font-semibold">
-          {row.receipt_number || row.id.slice(0, 12)}
+          {row.payment_mode === 'test' && 'TEST - '}{row.receipt_number || row.id.slice(0, 12)}
         </span>
       ),
     },
