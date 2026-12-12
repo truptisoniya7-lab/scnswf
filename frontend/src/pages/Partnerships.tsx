@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useState, useRef } from "react"
 import {
   Building2,
   Handshake,
@@ -23,24 +23,28 @@ import type { PartnershipFormData } from "../types"
 const PARTNERSHIP_MODELS = [
   {
     type: "CSR Sponsorship & Project Funding",
+    formCategory: "CSR Project Sponsorship",
     icon: Building2,
     badge: "Section 135 Compliant",
     desc: "Co-design auditable, high-impact CSR interventions in maternal-child health, clean water, and rural digital education.",
   },
   {
     type: "Medical Equipment & Diagnostics",
+    formCategory: "Medical Equipment & Pharmaceuticals",
     icon: HeartPulse,
     badge: "Healthcare Relief",
     desc: "Equip mobile medical vans with diagnostic kits, ultrasound units, ECG devices, and chronic medicine supplies.",
   },
   {
     type: "Institutional & University MOU",
+    formCategory: "Academic & University Research MOU",
     icon: GraduationCap,
     badge: "Academic Alliance",
     desc: "Partner on public health field epidemiology, social work internships, and community development research.",
   },
   {
     type: "In-Kind & Resource Contribution",
+    formCategory: "In-Kind & Resource Contribution",
     icon: Sparkles,
     badge: "Grassroots Support",
     desc: "Donate school learning kits, winter blankets, relief food supplies, or logistics support for emergency drives.",
@@ -51,6 +55,7 @@ const PARTNERSHIP_TYPES = [
   "CSR Project Sponsorship",
   "Medical Equipment & Pharmaceuticals",
   "Academic & University Research MOU",
+  "In-Kind & Resource Contribution",
   "Technology & Digital Infrastructure",
   "Disaster Emergency Relief Co-Funding",
   "Other Strategic Collaboration",
@@ -70,6 +75,23 @@ export default function Partnerships() {
   const [serverError, setServerError] = useState<string | null>(null)
   const [fieldErrors, setFieldErrors] = useState<Record<string, string[]>>({})
   const [submittedRef, setSubmittedRef] = useState<string | null>(null)
+  const formSectionRef = useRef<HTMLElement | null>(null)
+  const orgInputRef = useRef<HTMLInputElement | null>(null)
+
+  const handleSelectModel = (formCategory: string) => {
+    setSubmittedRef(null)
+    setServerError(null)
+    setFormData((p) => ({ ...p, partnership_type: formCategory }))
+    setFieldErrors((prev) => {
+      if (!prev.partnership_type) return prev
+      const { partnership_type: _removed, ...rest } = prev
+      return rest
+    })
+    formSectionRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })
+    window.setTimeout(() => {
+      orgInputRef.current?.focus({ preventScroll: true })
+    }, 350)
+  }
 
   const validate = (): boolean => {
     const errs: Record<string, string[]> = {}
@@ -141,7 +163,7 @@ export default function Partnerships() {
     <>
       {/* ── Hero Section ── */}
       <section
-        className="relative pt-24 pb-16 md:pt-32 md:pb-24 overflow-hidden"
+        className="relative pt-16 pb-12 sm:pt-24 sm:pb-16 md:pt-28 md:pb-24 overflow-hidden"
         style={{ background: "linear-gradient(155deg, #071f1e 0%, #0d3835 45%, #165b57 85%, #1b6b68 100%)" }}
       >
         <div className="container-custom relative z-10 text-white">
@@ -154,11 +176,11 @@ export default function Partnerships() {
                 color: "#9de4e3",
               }}
             >
-              <Handshake size={15} className="text-amber-300" />
+              <Handshake size={15} className="text-amber-300 shrink-0" />
               <span>Institutional Alliances · CSR Co-Creation</span>
             </span>
 
-            <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold mb-5 tracking-tight leading-tight">
+            <h1 className="font-display text-3xl sm:text-5xl lg:text-6xl font-extrabold mb-5 tracking-tight leading-tight">
               Partner With Us to Scale <br />
               <span className="text-gradient">Measurable Grassroots Impact.</span>
             </h1>
@@ -195,7 +217,7 @@ export default function Partnerships() {
       {/* ── Compliance Badges Bar ── */}
       <section className="bg-slate-50 border-b border-slate-200/80 py-6">
         <div className="container-custom">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
+          <div className="grid grid-cols-1 min-[400px]:grid-cols-2 md:grid-cols-4 gap-3 sm:gap-6">
             <div className="flex items-center gap-3 p-3.5 rounded-2xl bg-white border border-slate-200/70 shadow-xs">
               <div className="w-10 h-10 rounded-xl bg-teal-50 text-teal-700 flex items-center justify-center shrink-0">
                 <ShieldCheck size={20} />
@@ -257,14 +279,24 @@ export default function Partnerships() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
             {PARTNERSHIP_MODELS.map((model) => {
               const Icon = model.icon
+              const isSelected = formData.partnership_type === model.formCategory
               return (
                 <div
                   key={model.type}
-                  className="p-5 rounded-2xl border border-slate-200 bg-slate-50/50 hover:bg-white hover:border-teal-400 hover:shadow-md transition-all flex flex-col justify-between"
+                  onClick={() => handleSelectModel(model.formCategory)}
+                  className={`p-5 rounded-2xl border transition-all flex flex-col justify-between cursor-pointer ${
+                    isSelected
+                      ? "border-teal-600 bg-teal-50/60 shadow-md ring-2 ring-teal-500/20"
+                      : "border-slate-200 bg-slate-50/50 hover:bg-white hover:border-teal-400 hover:shadow-md"
+                  }`}
                 >
                   <div>
-                    <div className="flex items-center justify-between mb-3">
-                      <div className="w-10 h-10 rounded-xl bg-teal-100/80 text-teal-800 flex items-center justify-center">
+                    <div className="flex items-center justify-between gap-2 mb-3">
+                      <div
+                        className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 transition-colors ${
+                          isSelected ? "bg-teal-700 text-white" : "bg-teal-100/80 text-teal-800"
+                        }`}
+                      >
                         <Icon size={20} />
                       </div>
                       <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-teal-100 text-teal-900">
@@ -280,10 +312,25 @@ export default function Partnerships() {
                   </div>
                   <button
                     type="button"
-                    onClick={() => setFormData((p) => ({ ...p, partnership_type: model.type }))}
-                    className="mt-4 text-xs font-bold text-teal-700 hover:text-teal-900 inline-flex items-center gap-1"
+                    onClick={(e) => {
+                      e.stopPropagation()
+                      handleSelectModel(model.formCategory)
+                    }}
+                    className={`mt-4 text-xs font-bold inline-flex items-center gap-1 cursor-pointer transition-colors ${
+                      isSelected ? "text-teal-900" : "text-teal-700 hover:text-teal-900"
+                    }`}
                   >
-                    Select this model <ArrowRight size={12} />
+                    {isSelected ? (
+                      <>
+                        <CheckCircle2 size={14} className="text-teal-700" />
+                        <span>Selected</span>
+                      </>
+                    ) : (
+                      <>
+                        <span>Select this model</span>
+                        <ArrowRight size={12} />
+                      </>
+                    )}
                   </button>
                 </div>
               )
@@ -293,7 +340,11 @@ export default function Partnerships() {
       </section>
 
       {/* ── Main Section: Form & Direct Contact ── */}
-      <section className="py-14 md:py-20 bg-slate-50 border-t border-slate-200/80">
+      <section
+        id="partnership-inquiry-form"
+        ref={formSectionRef}
+        className="scroll-mt-24 py-14 md:py-20 bg-slate-50 border-t border-slate-200/80"
+      >
         <div className="container-custom">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 max-w-6xl mx-auto">
             {/* Left Column: Partnership Assurance & Contacts */}
@@ -440,6 +491,7 @@ export default function Partnerships() {
                             Organization / Corporate Name *
                           </label>
                           <input
+                            ref={orgInputRef}
                             type="text"
                             required
                             value={formData.organization_name}

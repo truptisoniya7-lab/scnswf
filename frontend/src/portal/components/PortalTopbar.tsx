@@ -1,7 +1,7 @@
 import { useState, useRef, useEffect } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { NotificationsDropdown } from './NotificationsDropdown'
-import { ChevronDown, User, Globe, LogOut, Menu } from 'lucide-react'
+import { ChevronDown, User, Globe, LogOut, Menu, ArrowLeft } from 'lucide-react'
 import type { PortalUser } from '../api/portalApi'
 
 interface PortalTopbarProps {
@@ -17,6 +17,7 @@ export function PortalTopbar({
   onSelectTab,
   onLogout,
 }: PortalTopbarProps) {
+  const navigate = useNavigate()
   const [isProfileOpen, setIsProfileOpen] = useState(false)
   const profileRef = useRef<HTMLDivElement>(null)
 
@@ -37,8 +38,8 @@ export function PortalTopbar({
 
   return (
     <header className="sticky top-0 z-30 h-16 bg-white/95 backdrop-blur-xs border-b border-[#edf2ee] px-4 sm:px-8 flex items-center justify-between">
-      {/* Left side: Mobile menu toggle */}
-      <div className="flex items-center gap-3">
+      {/* Left side: Mobile menu toggle + Back */}
+      <div className="flex items-center gap-2 sm:gap-3">
         <button
           type="button"
           onClick={onOpenMobileMenu}
@@ -46,6 +47,23 @@ export function PortalTopbar({
           aria-label="Open navigation"
         >
           <Menu className="w-5 h-5" />
+        </button>
+
+        <button
+          type="button"
+          onClick={() => {
+            const historyState = window.history.state as { idx?: number } | null
+            if (typeof historyState?.idx === 'number' ? historyState.idx > 0 : window.history.length > 1) {
+              navigate(-1)
+            } else {
+              navigate('/')
+            }
+          }}
+          className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold text-[#124734] hover:bg-slate-100 transition-colors cursor-pointer"
+          aria-label="Go back"
+        >
+          <ArrowLeft className="w-4 h-4 shrink-0" />
+          <span>Back</span>
         </button>
       </div>
 

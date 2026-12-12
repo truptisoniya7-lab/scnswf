@@ -239,7 +239,7 @@ export default function ContentPage() {
       {/* Create Modal */}
       {isAddModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
-          <div className="relative w-full max-w-lg rounded-2xl border border-zinc-700/80 bg-[#131720] shadow-2xl p-6 text-zinc-200 text-xs space-y-4">
+          <div className="relative w-full max-w-lg max-h-[90dvh] overflow-y-auto rounded-2xl border border-zinc-700/80 bg-[#131720] shadow-2xl p-5 sm:p-6 text-zinc-200 text-xs space-y-4">
             <div className="flex items-center justify-between border-b border-zinc-800 pb-3">
               <h3 className="text-base font-bold text-white font-heading capitalize">
                 Add New {activeType.slice(0, -1)}

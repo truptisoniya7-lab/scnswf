@@ -289,7 +289,7 @@ export default function Gallery() {
     <>
       {/* ── Hero ── */}
       <section
-        className="relative pt-24 pb-14 md:pt-28 md:pb-18 overflow-hidden"
+        className="relative pt-16 pb-12 sm:pt-24 sm:pb-14 md:pt-28 md:pb-18 overflow-hidden"
         style={{ background: "linear-gradient(155deg, #0a1f1e 0%, #134a48 50%, #1b6b68 90%)" }}
       >
         <div className="container-custom relative z-10 text-white">
@@ -306,7 +306,7 @@ export default function Gallery() {
               <span>Documented Activities & Campaigns</span>
             </span>
           </div>
-          <h1 className="font-display text-4xl sm:text-5xl font-extrabold mb-4">
+          <h1 className="font-display text-3xl sm:text-5xl font-extrabold mb-4">
             Visual <span className="text-gradient">Gallery</span>
           </h1>
           <p className="text-base sm:text-lg max-w-2xl text-teal-100 font-normal leading-relaxed">
@@ -393,7 +393,7 @@ export default function Gallery() {
                   {/* Card Details */}
                   <div className="p-5 flex-1 flex flex-col justify-between">
                     <div>
-                      <div className="flex items-center justify-between text-xs mb-2.5">
+                      <div className="flex flex-wrap items-center justify-between gap-2 text-xs mb-2.5">
                         <span className="font-bold text-teal-800 px-2.5 py-0.5 rounded-full bg-teal-50 border border-teal-100">
                           {item.categoryLabel}
                         </span>
@@ -460,11 +460,11 @@ export default function Gallery() {
             onClick={handleCloseLightbox}
           >
             <div
-              className="relative w-full max-w-5xl bg-white rounded-3xl overflow-hidden shadow-2xl flex flex-col max-h-[92vh]"
+              className="relative w-full max-w-5xl bg-white rounded-3xl overflow-hidden shadow-2xl flex flex-col max-h-[92dvh]"
               onClick={(e) => e.stopPropagation()}
             >
               {/* Modal Header */}
-              <div className="flex items-center justify-between px-5 py-4 border-b border-slate-200 bg-slate-50/80">
+              <div className="flex flex-wrap items-center justify-between gap-2 px-4 sm:px-5 py-3.5 sm:py-4 border-b border-slate-200 bg-slate-50/80">
                 <div className="flex items-center gap-2 sm:gap-3">
                   <span className="text-xs font-bold text-teal-800 px-3 py-1 rounded-full bg-teal-100/70">
                     {activeItem.categoryLabel}

@@ -180,7 +180,7 @@ export default function Internship() {
     <>
       {/* ── Hero Section ── */}
       <section
-        className="relative pt-24 pb-16 md:pt-32 md:pb-24 overflow-hidden"
+        className="relative pt-16 pb-12 sm:pt-24 sm:pb-16 md:pt-28 md:pb-24 overflow-hidden"
         style={{ background: "linear-gradient(155deg, #071f1e 0%, #0e3d3a 45%, #18635f 85%, #1b6b68 100%)" }}
       >
         <div className="container-custom relative z-10 text-white">
@@ -193,11 +193,11 @@ export default function Internship() {
                 color: "#9de4e3",
               }}
             >
-              <GraduationCap size={15} className="text-amber-300" />
+              <GraduationCap size={15} className="text-amber-300 shrink-0" />
               <span>Student & Graduate Fellowships · Social Impact Internships</span>
             </span>
 
-            <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold mb-5 tracking-tight leading-tight">
+            <h1 className="font-display text-3xl sm:text-5xl lg:text-6xl font-extrabold mb-5 tracking-tight leading-tight">
               Gain Real-World Experience. <br />
               <span className="text-gradient">Lead Social Innovation.</span>
             </h1>
@@ -254,7 +254,7 @@ export default function Internship() {
                     : "bg-white text-slate-900 border-slate-200 hover:border-teal-400 hover:shadow-xs"
                 }`}
               >
-                <div className="flex items-center justify-between mb-3">
+                <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
                   <div
                     className={`w-9 h-9 rounded-xl flex items-center justify-center ${
                       formData.area_of_interest === t.id ? "bg-white/15 text-amber-300" : "bg-teal-50 text-teal-700"
@@ -403,7 +403,7 @@ export default function Internship() {
                   /* Form View */
                   <>
                     <div className="mb-6">
-                      <div className="flex items-center justify-between gap-4">
+                      <div className="flex flex-wrap items-center justify-between gap-2 sm:gap-4">
                         <h2 className="font-display text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">
                           Internship Application Form
                         </h2>
@@ -566,12 +566,12 @@ export default function Internship() {
                         />
 
                         {selectedFile ? (
-                          <div className="flex items-center justify-between p-3.5 rounded-xl border border-teal-300 bg-teal-50/70">
-                            <div className="flex items-center gap-3">
+                          <div className="flex flex-wrap items-center justify-between gap-2 p-3.5 rounded-xl border border-teal-300 bg-teal-50/70">
+                            <div className="flex items-center gap-3 min-w-0 flex-1">
                               <div className="w-9 h-9 rounded-lg bg-teal-700 text-white flex items-center justify-center shrink-0">
                                 <FileCheck size={18} />
                               </div>
-                              <div className="truncate max-w-xs">
+                              <div className="truncate min-w-0 flex-1">
                                 <p className="text-xs font-bold text-slate-900 truncate">{selectedFile.name}</p>
                                 <p className="text-[11px] text-slate-500">
                                   {(selectedFile.size / 1024).toFixed(1)} KB

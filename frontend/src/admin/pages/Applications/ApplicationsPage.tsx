@@ -546,7 +546,7 @@ export default function ApplicationsPage() {
       </div>
 
       {/* Tabs Strip with Counts */}
-      <div className="flex border-b border-zinc-800 gap-6 text-xs font-semibold">
+      <div className="flex border-b border-zinc-800 gap-4 sm:gap-6 text-xs font-semibold overflow-x-auto whitespace-nowrap">
         {(
           [
             { key: 'all', label: `All (${summary.all})` },
@@ -583,7 +583,7 @@ export default function ApplicationsPage() {
         extraFilters={
           <div className="flex flex-wrap items-center gap-2">
             {/* Status Filter Chips */}
-            <div className="inline-flex items-center rounded-lg border border-zinc-800 bg-[#131720] p-1 gap-1">
+            <div className="inline-flex flex-wrap items-center rounded-lg border border-zinc-800 bg-[#131720] p-1 gap-1 max-w-full">
               {statusChips.map((chip) => {
                 const isActive = statusFilter === chip.value;
                 return (
@@ -607,7 +607,7 @@ export default function ApplicationsPage() {
             </div>
 
             {/* Date-range Filter */}
-            <div className="inline-flex items-center rounded-lg border border-zinc-800 bg-[#131720] p-1 gap-1">
+            <div className="inline-flex flex-wrap items-center rounded-lg border border-zinc-800 bg-[#131720] p-1 gap-1 max-w-full">
               {(
                 [
                   { id: 'all', label: 'Any Date' },
@@ -634,7 +634,7 @@ export default function ApplicationsPage() {
             </div>
 
             {datePreset === 'custom' && (
-              <div className="flex items-center gap-1.5 text-xs">
+              <div className="flex flex-wrap items-center gap-1.5 text-xs">
                 <input
                   type="date"
                   value={startDate}
@@ -719,7 +719,7 @@ export default function ApplicationsPage() {
 
       {/* Floating Bulk Action Bar */}
       {selectedIds.length > 0 && (
-        <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-40 flex items-center gap-3 rounded-2xl border border-zinc-700 bg-[#181D27] px-4 py-2.5 shadow-2xl text-xs">
+        <div className="fixed bottom-4 sm:bottom-6 left-1/2 -translate-x-1/2 z-40 flex flex-wrap items-center justify-center gap-2 sm:gap-3 w-[calc(100%-1.5rem)] sm:w-auto max-w-[calc(100vw-1.5rem)] rounded-2xl border border-zinc-700 bg-[#181D27] px-3 sm:px-4 py-2.5 shadow-2xl text-xs">
           <span className="font-semibold text-white">
             {selectedIds.length} selected
           </span>

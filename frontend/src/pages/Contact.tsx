@@ -99,7 +99,7 @@ export default function Contact() {
     <>
       {/* ── Hero ── */}
       <section
-        className="relative pt-24 pb-14 md:pt-28 md:pb-18 overflow-hidden"
+        className="relative pt-16 pb-12 sm:pt-24 sm:pb-14 md:pt-28 md:pb-18 overflow-hidden"
         style={{ background: "linear-gradient(155deg, #0a1f1e 0%, #134a48 50%, #1b6b68 90%)" }}
       >
         <div className="container-custom relative z-10 text-white">
@@ -114,7 +114,7 @@ export default function Contact() {
             <MapPin size={14} className="text-amber-300" />
             <span>Headquarters · Bhubaneswar, Odisha</span>
           </span>
-          <h1 className="font-display text-4xl sm:text-5xl font-extrabold mb-4">
+          <h1 className="font-display text-3xl sm:text-5xl font-extrabold mb-4">
             Contact <span className="text-gradient">Our Team</span>
           </h1>
           <p className="text-base sm:text-lg max-w-2xl text-teal-100 font-normal leading-relaxed">
@@ -206,7 +206,7 @@ export default function Contact() {
               </div>
 
               {/* LinkedIn Banner */}
-              <div className="p-5 rounded-2xl border border-teal-200 bg-teal-50/60 flex items-center justify-between">
+              <div className="p-5 rounded-2xl border border-teal-200 bg-teal-50/60 flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-center gap-3">
                   <ShieldCheck size={20} className="text-teal-700 shrink-0" />
                   <span className="text-xs font-semibold text-teal-950">Official LinkedIn Organization</span>

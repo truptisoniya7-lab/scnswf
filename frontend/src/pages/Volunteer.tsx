@@ -140,7 +140,7 @@ export default function Volunteer() {
     <>
       {/* ── Hero Section ── */}
       <section
-        className="relative pt-24 pb-16 md:pt-32 md:pb-24 overflow-hidden"
+        className="relative pt-16 pb-12 sm:pt-24 sm:pb-16 md:pt-28 md:pb-24 overflow-hidden"
         style={{ background: "linear-gradient(155deg, #071f1e 0%, #0d3835 45%, #165b57 85%, #1b6b68 100%)" }}
       >
         <div className="container-custom relative z-10 text-white">
@@ -153,11 +153,11 @@ export default function Volunteer() {
                 color: "#9de4e3",
               }}
             >
-              <HeartHandshake size={15} className="text-amber-300" />
+              <HeartHandshake size={15} className="text-amber-300 shrink-0" />
               <span>SCNSWF Community Volunteers · Grassroots Action</span>
             </span>
 
-            <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold mb-5 tracking-tight leading-tight">
+            <h1 className="font-display text-3xl sm:text-5xl lg:text-6xl font-extrabold mb-5 tracking-tight leading-tight">
               Lend Your Hands. <br />
               <span className="text-gradient">Transform Rural Lives.</span>
             </h1>
@@ -194,7 +194,7 @@ export default function Volunteer() {
       {/* ── Impact Highlights Bar ── */}
       <section className="bg-slate-50 border-b border-slate-200/80 py-6">
         <div className="container-custom">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
+          <div className="grid grid-cols-1 min-[400px]:grid-cols-2 md:grid-cols-4 gap-3 sm:gap-6">
             <div className="flex items-center gap-3 p-3 rounded-2xl bg-white border border-slate-200/70 shadow-xs">
               <div className="w-10 h-10 rounded-xl bg-teal-50 text-teal-700 flex items-center justify-center shrink-0">
                 <Users size={20} />
@@ -363,7 +363,7 @@ export default function Volunteer() {
                   /* Form View */
                   <>
                     <div className="mb-6">
-                      <div className="flex items-center justify-between gap-4">
+                      <div className="flex flex-wrap items-center justify-between gap-2 sm:gap-4">
                         <h2 className="font-display text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">
                           Volunteer Application Form
                         </h2>

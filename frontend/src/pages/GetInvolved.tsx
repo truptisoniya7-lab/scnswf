@@ -46,7 +46,7 @@ export default function GetInvolved() {
     <>
       {/* ── Hero ── */}
       <section
-        className="relative pt-24 pb-14 md:pt-28 md:pb-18 overflow-hidden"
+        className="relative pt-16 pb-12 sm:pt-24 sm:pb-14 md:pt-28 md:pb-18 overflow-hidden"
         style={{ background: "linear-gradient(155deg, #0a1f1e 0%, #134a48 50%, #1b6b68 90%)" }}
       >
         <div className="container-custom relative z-10 text-white">
@@ -61,7 +61,7 @@ export default function GetInvolved() {
             <Users size={14} className="text-amber-300" />
             <span>Community Collaboration · Bhubaneswar, Odisha</span>
           </span>
-          <h1 className="font-display text-4xl sm:text-5xl font-extrabold mb-4">
+          <h1 className="font-display text-3xl sm:text-5xl font-extrabold mb-4">
             Get <span className="text-gradient">Involved</span>
           </h1>
           <p className="text-base sm:text-lg max-w-2xl text-teal-100 font-normal leading-relaxed">

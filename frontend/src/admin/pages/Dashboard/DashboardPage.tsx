@@ -155,7 +155,7 @@ export default function DashboardPage() {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Registrations over time (Line chart) */}
         <div className="lg:col-span-2 rounded-xl border border-zinc-800/90 bg-[#131720] p-5">
-          <div className="flex items-center justify-between mb-4">
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
             <h3 className="text-sm font-semibold text-zinc-50 font-heading">
               User Registrations Trend ({daysFilter} Days)
             </h3>
@@ -249,7 +249,7 @@ export default function DashboardPage() {
           </div>
 
           {/* Donut Legend */}
-          <div className="grid grid-cols-3 gap-2 pt-3 border-t border-zinc-800 text-[11px]">
+          <div className="grid grid-cols-1 min-[360px]:grid-cols-3 gap-2 pt-3 border-t border-zinc-800 text-[11px]">
             {regData?.roles.map((r, idx) => (
               <div key={r.name} className="flex flex-col items-center">
                 <span className="flex items-center gap-1 text-zinc-400">
@@ -307,7 +307,7 @@ export default function DashboardPage() {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Newest Pending Applications */}
         <div className="rounded-xl border border-zinc-800/90 bg-[#131720] p-5 flex flex-col">
-          <div className="flex items-center justify-between mb-4">
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
             <h3 className="text-sm font-semibold text-zinc-50 font-heading">
               New Pending Applications
             </h3>
@@ -322,7 +322,7 @@ export default function DashboardPage() {
           <div className="flex-1 divide-y divide-zinc-800/70">
             {stats?.recentApplications && stats.recentApplications.length > 0 ? (
               stats.recentApplications.map((app: any) => (
-                <div key={app.id} className="py-2.5 flex items-center justify-between">
+                <div key={app.id} className="py-2.5 flex flex-wrap items-center justify-between gap-2">
                   <div>
                     <div className="text-xs font-semibold text-white">
                       {app.applicantName}
@@ -352,7 +352,7 @@ export default function DashboardPage() {
 
         {/* Recent Audit Events */}
         <div className="rounded-xl border border-zinc-800/90 bg-[#131720] p-5 flex flex-col">
-          <div className="flex items-center justify-between mb-4">
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
             <h3 className="text-sm font-semibold text-zinc-50 font-heading">
               Recent System Activity
             </h3>

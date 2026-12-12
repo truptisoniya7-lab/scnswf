@@ -157,7 +157,7 @@ export function DataTable<T extends { id?: string | number }>({
       {/* Pagination Footer */}
       {total !== undefined && onPageChange && (
         <div className="flex flex-col sm:flex-row items-center justify-between gap-3 border-t border-zinc-800 bg-[#181D27] px-4 py-3 text-xs text-zinc-400">
-          <div className="flex items-center gap-4">
+          <div className="flex flex-wrap items-center justify-center sm:justify-start gap-3 sm:gap-4">
             <div>
               {total > 0 ? (
                 <>

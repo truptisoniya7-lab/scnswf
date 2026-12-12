@@ -974,12 +974,12 @@ export default function Home() {
             </p>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 sm:gap-5 max-w-6xl mx-auto">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-5 max-w-6xl mx-auto">
             {PARTNERS.map((partner) => (
               <Link
                 key={partner.name}
                 to="/partnerships"
-                className="group w-full h-32 sm:h-36 p-4 rounded-2xl bg-white hover:bg-[#f8fafc] border border-slate-200/90 hover:border-emerald-400 shadow-[0_2px_10px_rgba(0,0,0,0.03)] hover:shadow-md hover:-translate-y-0.5 transition-all flex flex-col items-center justify-between gap-2"
+                className="group w-full h-28 min-[360px]:h-32 sm:h-36 p-3 sm:p-4 rounded-2xl bg-white hover:bg-[#f8fafc] border border-slate-200/90 hover:border-emerald-400 shadow-[0_2px_10px_rgba(0,0,0,0.03)] hover:shadow-md hover:-translate-y-0.5 transition-all flex flex-col items-center justify-between gap-2"
               >
                 <div className="flex-1 w-full flex items-center justify-center overflow-hidden px-2">
                   <img
