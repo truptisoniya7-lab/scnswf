@@ -1,4 +1,3 @@
-import React, { useState } from 'react'
 import { Link } from 'react-router-dom'
 import {
   Heart,
@@ -8,10 +7,7 @@ import {
   ShieldCheck,
   Award,
   FileText,
-  Send,
-  CheckCircle,
 } from 'lucide-react'
-import Button from '../ui/Button'
 
 const PROGRAMS_LINKS = [
   { label: 'Mobile Health Units', to: '/programs/mobile-health-units' },
@@ -46,17 +42,6 @@ const LEGAL_LINKS = [
 ]
 
 export default function Footer() {
-  const [newsletterEmail, setNewsletterEmail] = useState('')
-  const [subscribed, setSubscribed] = useState(false)
-
-  const handleSubscribe = (e: React.FormEvent) => {
-    e.preventDefault()
-    if (newsletterEmail.trim()) {
-      setSubscribed(true)
-      setNewsletterEmail('')
-    }
-  }
-
   return (
     <footer className="bg-[#051b14] text-slate-300 border-t border-[#0f4737]/60 selection:bg-[#105e49] selection:text-white">
       {/* Upper Trust Strip */}
@@ -114,37 +99,6 @@ export default function Footer() {
               Dedicated to delivering accessible primary healthcare, maternal wellness, clean water,
               and sustainable livelihood to remote and underserved communities across Odisha.
             </p>
-
-            {/* Newsletter Subscription */}
-            <div className="bg-[#082e23] border border-[#0f4737] rounded-2xl p-4 mb-6">
-              <h4 className="text-xs font-bold text-white uppercase tracking-wider mb-1.5">
-                Odisha Impact Dispatch
-              </h4>
-              <p className="text-xs text-slate-400 mb-3">
-                Receive quarterly medical camp reports and verified impact summaries.
-              </p>
-
-              {subscribed ? (
-                <div className="flex items-center gap-2 text-xs text-[#55d5b3] font-medium py-1">
-                  <CheckCircle className="w-4 h-4" />
-                  <span>Thank you! You are subscribed to our updates.</span>
-                </div>
-              ) : (
-                <form onSubmit={handleSubscribe} className="flex flex-col min-[360px]:flex-row gap-2">
-                  <input
-                    type="email"
-                    required
-                    value={newsletterEmail}
-                    onChange={(e) => setNewsletterEmail(e.target.value)}
-                    placeholder="Enter your email"
-                    className="bg-[#051b14] border border-[#0f4737] rounded-xl px-3 py-2 text-xs text-white placeholder:text-slate-500 flex-1 min-w-0 outline-none focus:border-[#55d5b3]"
-                  />
-                  <Button variant="primary" size="sm" type="submit" rightIcon={<Send className="w-3 h-3" />}>
-                    Join
-                  </Button>
-                </form>
-              )}
-            </div>
 
             {/* Head Office Details */}
             <div className="flex flex-col gap-2.5 text-xs text-slate-400">
