@@ -11,6 +11,8 @@ import {
   assignReviewerSchema,
   manualDonationSchema,
   donationStatusSchema,
+  campaignCreateSchema,
+  campaignUpdateSchema,
 } from './admin.schema';
 
 const router = Router();
@@ -95,6 +97,25 @@ router.patch(
   adminController.updateDonationStatus
 );
 router.post('/donations/:id/resend-receipt', authorize(staffRoles), adminController.resendDonationReceipt);
+
+// ==========================================
+// 4B. FUNDRAISING & CAMPAIGNS (staff+)
+// ==========================================
+router.get('/fundraising/dashboard', authorize(staffRoles), adminController.getFundraisingDashboard);
+router.get('/campaigns', authorize(staffRoles), adminController.listCampaigns);
+router.post(
+  '/campaigns',
+  authorize(staffRoles),
+  validateRequest({ body: campaignCreateSchema }),
+  adminController.createCampaign
+);
+router.patch(
+  '/campaigns/:id',
+  authorize(staffRoles),
+  validateRequest({ body: campaignUpdateSchema }),
+  adminController.updateCampaign
+);
+router.post('/campaigns/:id/toggle-status', authorize(staffRoles), adminController.toggleCampaignStatus);
 
 // ==========================================
 // 5. CONTENT (staff+ read/create, superadmin delete)

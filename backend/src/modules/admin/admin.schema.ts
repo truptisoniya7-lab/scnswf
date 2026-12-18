@@ -43,11 +43,28 @@ export const manualDonationSchema = z.object({
   method: z.enum(['cash', 'bank_transfer', 'cheque', 'online']).default('cash'),
   notes: z.string().optional(),
   program_id: z.string().optional().nullable(),
+  campaign_id: z.string().optional().nullable(),
+  category: z.string().optional().nullable(),
+  is_anonymous: z.boolean().optional(),
 });
 
 export const donationStatusSchema = z.object({
   status: z.enum(['pending', 'succeeded', 'failed', 'refunded']),
 });
+
+export const campaignCreateSchema = z.object({
+  title: z.string().min(3, 'Campaign title must be at least 3 characters').max(140),
+  description: z.string().min(10, 'Description must be at least 10 characters').max(600),
+  category: z.string().min(2).max(60).default('Healthcare'),
+  target_amount: z.coerce.number().positive('Target amount must be greater than 0'),
+  currency: z.string().default('INR'),
+  start_date: z.string().min(4, 'Start date is required'),
+  end_date: z.string().min(4, 'End date is required'),
+  status: z.enum(['active', 'paused', 'completed']).default('active'),
+  is_featured: z.boolean().optional().default(true),
+});
+
+export const campaignUpdateSchema = campaignCreateSchema.partial();
 
 export const settingsUpdateSchema = z.object({
   siteName: z.string().optional(),

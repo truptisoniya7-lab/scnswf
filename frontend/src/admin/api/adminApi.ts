@@ -76,6 +76,11 @@ export interface GlobalSearchResults {
 export interface AdminDonation {
   payment_mode?: 'test' | 'live';
   id: string;
+  program_id?: string | null;
+  campaign_id?: string | null;
+  category?: string | null;
+  is_anonymous?: boolean;
+  notes?: string;
   donor_name?: string | null;
   donor_email?: string | null;
   donor_phone?: string | null;
@@ -85,6 +90,106 @@ export interface AdminDonation {
   receipt_number?: string;
   method?: string;
   created_at: string;
+}
+
+export interface AdminCampaign {
+  id: string;
+  title: string;
+  description: string;
+  category: string;
+  target_amount: number;
+  currency: string;
+  start_date: string;
+  end_date: string;
+  status: 'active' | 'paused' | 'completed';
+  is_featured?: boolean;
+  raised_amount?: number;
+  donor_count?: number;
+  progress_percent?: number;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface FundraisingDashboardData {
+  campaigns: AdminCampaign[];
+  activeCampaign: AdminCampaign | null;
+  scope: 'campaign' | 'all';
+  testDonationsCount: number;
+  overview: {
+    totalRaised: number;
+    targetAmount: number;
+    percentageAchieved: number;
+    totalDonors: number;
+    totalDonationsCount: number;
+    averageDonation: number;
+    donationsTodayAmount: number;
+    donationsTodayCount: number;
+    todayDonorsCount: number;
+    growthVsLastWeekPct: number | null;
+    largestDonation: {
+      id: string;
+      amount: number;
+      donorName: string;
+      createdAt: string;
+    } | null;
+  };
+  donorRetention: {
+    returningDonorsPct: number;
+    newDonorsPct: number;
+    returningDonorsCount: number;
+    newDonorsCount: number;
+    goalReachedPct: number;
+  };
+  causeAllocation: {
+    category: string;
+    amount: number;
+    count: number;
+    percentage: number;
+  }[];
+  trendSeries: {
+    label: string;
+    dateKey: string;
+    amount: number;
+    count: number;
+  }[];
+  liveActivity: {
+    id: string;
+    donorName: string;
+    isAnonymous: boolean;
+    amount: number;
+    currency: string;
+    campaignTitle: string;
+    category: string;
+    status: string;
+    method: string;
+    createdAt: string;
+  }[];
+  recentDonations: {
+    id: string;
+    donorName: string;
+    isAnonymous: boolean;
+    amount: number;
+    currency: string;
+    campaignTitle: string;
+    category: string;
+    status: string;
+    method: string;
+    createdAt: string;
+  }[];
+  topDonors: {
+    rank: number;
+    name: string;
+    isAnonymous: boolean;
+    donationCount: number;
+    totalAmount: number;
+  }[];
+  milestones: {
+    key: string;
+    label: string;
+    targetPct: number;
+    thresholdAmount: number;
+    state: 'completed' | 'ongoing' | 'upcoming';
+  }[];
 }
 
 export const adminApi = {
@@ -207,6 +312,46 @@ export const adminApi = {
   resendDonationReceipt: async (id: string) => {
     const res = await apiClient.post(`/admin/donations/${id}/resend-receipt`);
     return res.data;
+  },
+
+  // Fundraising & Campaigns
+  getFundraisingDashboard: async (params?: {
+    campaignId?: string;
+    range?: 'daily' | 'weekly' | 'monthly';
+    startDate?: string;
+    endDate?: string;
+  }): Promise<FundraisingDashboardData> => {
+    const res = await apiClient.get<{ data: FundraisingDashboardData }>('/admin/fundraising/dashboard', { params });
+    return res.data.data;
+  },
+
+  listCampaigns: async (): Promise<AdminCampaign[]> => {
+    const res = await apiClient.get<{ data: AdminCampaign[] }>('/admin/campaigns');
+    return res.data.data;
+  },
+
+  createCampaign: async (data: {
+    title: string;
+    description: string;
+    category: string;
+    target_amount: number;
+    start_date: string;
+    end_date: string;
+    status?: 'active' | 'paused' | 'completed';
+    is_featured?: boolean;
+  }): Promise<AdminCampaign> => {
+    const res = await apiClient.post<{ data: AdminCampaign }>('/admin/campaigns', data);
+    return res.data.data;
+  },
+
+  updateCampaign: async (id: string, data: Partial<AdminCampaign>): Promise<AdminCampaign> => {
+    const res = await apiClient.patch<{ data: AdminCampaign }>(`/admin/campaigns/${id}`, data);
+    return res.data.data;
+  },
+
+  toggleCampaignStatus: async (id: string): Promise<AdminCampaign> => {
+    const res = await apiClient.post<{ data: AdminCampaign }>(`/admin/campaigns/${id}/toggle-status`);
+    return res.data.data;
   },
 
   // Content

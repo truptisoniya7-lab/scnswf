@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, IndianRupee, Send, CheckCircle2 } from 'lucide-react';
+import { X, IndianRupee, Send, CheckCircle2, ShieldAlert } from 'lucide-react';
 import { AdminDonation, adminApi } from '../../api/adminApi';
 import { StatusPill } from '../../components/StatusPill';
 
@@ -44,10 +44,15 @@ export const DonationDetailModal: React.FC<DonationDetailModalProps> = ({
       await adminApi.updateDonationStatus(donation.id, status);
       onRefresh();
       onClose();
-    } catch (err) {
+    } catch (err: any) {
       console.error('Failed to update status:', err);
+      alert(err?.response?.data?.error?.message || 'Unable to update donation status.');
     }
   };
+
+  const displayName = donation.is_anonymous
+    ? 'Anonymous Donor'
+    : donation.donor_name || 'Supporter';
 
   return (
     <AnimatePresence>
@@ -57,120 +62,142 @@ export const DonationDetailModal: React.FC<DonationDetailModalProps> = ({
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          className="fixed inset-0 bg-black/75 backdrop-blur-sm"
+          className="fixed inset-0 bg-black/80 backdrop-blur-sm"
           onClick={onClose}
         />
 
         {/* Modal Window */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.95 }}
+          initial={{ opacity: 0, scale: 0.96 }}
           animate={{ opacity: 1, scale: 1 }}
-          exit={{ opacity: 0, scale: 0.95 }}
-          className="relative w-full max-w-lg overflow-hidden rounded-2xl border border-zinc-700/80 bg-[#131720] shadow-2xl z-10 text-zinc-200"
+          exit={{ opacity: 0, scale: 0.96 }}
+          className="relative w-full max-w-lg overflow-hidden rounded-xl border border-[#263D38] bg-[#122526] shadow-2xl z-10 text-[#CFCAC0]"
         >
           {/* Header */}
-          <div className="flex items-center justify-between px-6 py-4 border-b border-zinc-800 bg-[#0E1117]">
+          <div className="flex items-center justify-between px-6 py-4 border-b border-[#263D38] bg-[#0B1D1F]">
             <div className="flex items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-emerald-400">
+              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#D8C3A5]/15 border border-[#D8C3A5]/35 text-[#D8C3A5]">
                 <IndianRupee className="h-5 w-5" />
               </div>
               <div>
-                <h3 className="text-base font-bold text-white font-heading">
+                <h3
+                  className="text-base font-bold text-[#E9DDCA]"
+                  style={{ fontFamily: 'var(--font-serif)' }}
+                >
                   Donation Record
                 </h3>
-                <p className="text-[11px] text-zinc-400">
+                <p className="text-[11px] font-mono text-[#8EA39D]">
+                  {donation.payment_mode === 'test' && 'TEST • '}
                   {donation.receipt_number || donation.id}
                 </p>
               </div>
             </div>
             <button
+              type="button"
               onClick={onClose}
-              className="rounded-lg p-1.5 text-zinc-400 hover:text-white hover:bg-zinc-800 transition-colors cursor-pointer"
+              className="rounded-lg p-1.5 text-[#8EA39D] hover:text-[#CFCAC0] hover:bg-[#1B3633] transition-colors cursor-pointer"
             >
               <X className="h-5 w-5" />
             </button>
           </div>
 
           {/* Body */}
-          <div className="p-6 space-y-5 text-xs">
+          <div className="p-6 space-y-4 text-xs">
             {/* Amount Banner */}
-            <div className="rounded-xl border border-zinc-800 bg-[#0E1117] p-4 flex items-center justify-between">
+            <div className="rounded-xl border border-[#263D38] bg-[#091719] p-4 flex items-center justify-between">
               <div>
-                <div className="text-[10px] uppercase font-bold text-zinc-400">
+                <div className="text-[10px] uppercase font-semibold tracking-wider text-[#8EA39D]">
                   Total Contribution
                 </div>
-                <div className="text-2xl font-bold text-white font-heading mt-0.5">
+                <div
+                  className="text-2xl font-bold text-[#E9DDCA] mt-0.5 tabular-nums"
+                  style={{ fontFamily: 'var(--font-serif)' }}
+                >
                   ₹{Number(donation.amount).toLocaleString('en-IN')}
                 </div>
               </div>
               <StatusPill status={donation.status} />
             </div>
 
+            {donation.is_anonymous && (
+              <div className="flex items-center gap-2 rounded-lg border border-[#D8C3A5]/30 bg-[#D8C3A5]/10 px-3 py-2 text-[11px] text-[#E9DDCA]">
+                <ShieldAlert className="h-3.5 w-3.5 shrink-0" />
+                <span>Donor opted for anonymity. Public identity is protected.</span>
+              </div>
+            )}
+
             {/* Donor info */}
-            <div className="rounded-xl border border-zinc-800 bg-[#0E1117] p-4 space-y-2.5">
+            <div className="rounded-xl border border-[#263D38] bg-[#091719] p-4 space-y-2.5">
               <div className="flex items-center justify-between">
-                <span className="text-zinc-400">Donor Name</span>
-                <span className="font-semibold text-white">
-                  {donation.donor_name || 'Anonymous Supporter'}
+                <span className="text-[#8EA39D]">Donor Name</span>
+                <span className="font-semibold text-[#CFCAC0]">{displayName}</span>
+              </div>
+              <div className="flex items-center justify-between">
+                <span className="text-[#8EA39D]">Donor Email</span>
+                <span className="font-semibold text-[#CFCAC0]">
+                  {donation.is_anonymous ? 'Protected (Anonymous)' : donation.donor_email || '—'}
                 </span>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-zinc-400">Donor Email</span>
-                <span className="font-semibold text-white">
-                  {donation.donor_email || '—'}
+                <span className="text-[#8EA39D]">Phone</span>
+                <span className="font-semibold text-[#CFCAC0]">
+                  {donation.is_anonymous ? '—' : donation.donor_phone || '—'}
                 </span>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-zinc-400">Phone</span>
-                <span className="font-semibold text-white">
-                  {donation.donor_phone || '—'}
+                <span className="text-[#8EA39D]">Cause Category</span>
+                <span className="font-medium text-[#E9DDCA]">
+                  {donation.category || 'General Welfare'}
                 </span>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-zinc-400">Payment Method</span>
-                <span className="font-semibold text-emerald-400 capitalize">
+                <span className="text-[#8EA39D]">Payment Method</span>
+                <span className="font-semibold text-[#D8C3A5] capitalize">
                   {donation.method || 'Online'}
                 </span>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-zinc-400">Receipt Date</span>
-                <span className="text-zinc-300">
-                  {new Date(donation.created_at).toLocaleString()}
+                <span className="text-[#8EA39D]">Receipt Date</span>
+                <span className="text-[#CFCAC0]/80">
+                  {new Date(donation.created_at).toLocaleString('en-IN')}
                 </span>
               </div>
+              {donation.notes && (
+                <div className="pt-2 border-t border-[#263D38]">
+                  <div className="text-[#8EA39D] mb-1">Remarks</div>
+                  <div className="text-[#CFCAC0]/90">{donation.notes}</div>
+                </div>
+              )}
             </div>
 
-            {/* Notification alert on resend */}
             {resendSuccess && (
-              <div className="flex items-center gap-2 p-3 rounded-lg border border-emerald-500/30 bg-emerald-500/15 text-emerald-300 text-xs font-medium">
+              <div className="flex items-center gap-2 p-3 rounded-lg border border-[#D8C3A5]/35 bg-[#D8C3A5]/15 text-[#D8C3A5] text-xs font-medium">
                 <CheckCircle2 className="h-4 w-4 shrink-0" />
-                <span>Receipt email sent successfully to {donation.donor_email}!</span>
+                <span>Receipt email sent successfully!</span>
               </div>
             )}
           </div>
 
           {/* Footer Actions */}
-          <div className="p-4 border-t border-zinc-800 bg-[#0E1117] flex items-center justify-between gap-3">
-            {/* Status change actions */}
+          <div className="p-4 border-t border-[#263D38] bg-[#0B1D1F] flex items-center justify-between gap-3">
             <div className="flex items-center gap-2">
               {donation.status !== 'refunded' && (
                 <button
                   type="button"
                   onClick={() => handleStatusChange('refunded')}
-                  className="rounded-lg border border-purple-800/40 bg-purple-950/30 px-3 py-1.5 text-xs font-semibold text-purple-300 hover:bg-purple-900/50 transition-colors"
+                  className="rounded-lg border border-[#263D38] bg-[#091719] px-3 py-1.5 text-xs font-semibold text-[#8EA39D] hover:text-[#CFCAC0] hover:border-[#D8C3A5]/40 transition-colors cursor-pointer"
                 >
                   Mark Refunded
                 </button>
               )}
             </div>
 
-            {/* Resend Receipt Button */}
             {donation.donor_email && (
               <button
                 type="button"
                 onClick={handleResendReceipt}
                 disabled={isResending}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-500 px-4 py-2 text-xs font-bold text-slate-950 hover:bg-emerald-400 transition-colors disabled:opacity-50"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-[#D8C3A5] px-4 py-2 text-xs font-bold text-[#091719] hover:bg-[#E9DDCA] transition-colors disabled:opacity-50 cursor-pointer"
               >
                 <Send className="h-3.5 w-3.5" />
                 <span>{isResending ? 'Sending...' : 'Resend Receipt Email'}</span>

@@ -4,6 +4,7 @@ import {
   usersRepo,
   applicationsRepo,
   donationsRepo,
+  campaignsRepo,
   programsRepo,
   eventsRepo,
   galleryRepo,
@@ -488,12 +489,14 @@ export const adminController = {
   // 4. DONATIONS MANAGEMENT
   // ==========================================
   listDonations: async (req: Request, res: Response): Promise<void> => {
-    const { status, q, startDate, endDate, minAmount, maxAmount, page, pageSize } = req.query;
+    const { status, campaignId, category, q, startDate, endDate, minAmount, maxAmount, page, pageSize } = req.query;
     const parsedPage = parseInt(page as string, 10) || 1;
     const parsedPageSize = parseInt(pageSize as string, 10) || 25;
 
     const result = donationsRepo.findAllFiltered({
       status: status as string,
+      campaignId: campaignId as string,
+      category: category as string,
       q: q as string,
       startDate: startDate as string,
       endDate: endDate as string,
@@ -503,7 +506,7 @@ export const adminController = {
       pageSize: parsedPageSize,
     });
 
-    // Summary strip for current filtered set
+    // Summary strip excluding Razorpay test transactions (per RAZORPAY_SETUP.md)
     const state = dbStore.getState();
     const activeDonations = (state.donations || []).filter((d) => !d.is_deleted && d.payment_mode !== 'test' && d.status === 'succeeded');
     const totalAmount = activeDonations.reduce((sum, d) => sum + (d.amount || 0), 0);
@@ -530,7 +533,7 @@ export const adminController = {
   },
 
   createManualDonation: async (req: Request, res: Response): Promise<void> => {
-    const { donor_name, donor_email, donor_phone, amount, currency, method, notes, program_id } = req.body;
+    const { donor_name, donor_email, donor_phone, amount, currency, method, notes, program_id, campaign_id, category, is_anonymous } = req.body;
 
     const donation = donationsRepo.createManual({
       donor_name,
@@ -541,6 +544,9 @@ export const adminController = {
       method,
       notes,
       program_id,
+      campaign_id,
+      category,
+      is_anonymous,
     });
 
     auditRepo.log({
@@ -549,7 +555,7 @@ export const adminController = {
       action: 'donation.create_manual',
       entity_type: 'Donation',
       entity_id: donation.id,
-      details: { amount, donor_name, donor_email, method },
+      details: { amount, donor_name: is_anonymous ? 'Anonymous' : donor_name, donor_email, method, campaign_id, category },
     });
 
     // Dispatch receipt
@@ -617,6 +623,459 @@ export const adminController = {
     });
 
     sendSuccess(res, { message: `Receipt successfully sent to ${donation.donor_email}.` });
+  },
+
+  // ==========================================
+  // 4B. FUNDRAISING DASHBOARD & CAMPAIGNS
+  // ==========================================
+  getFundraisingDashboard: async (req: Request, res: Response): Promise<void> => {
+    const state = dbStore.getState();
+    const campaigns = campaignsRepo.findAll();
+    const requestedCampaignId = typeof req.query.campaignId === 'string' ? req.query.campaignId : undefined;
+    const range = (typeof req.query.range === 'string' ? req.query.range : 'daily') as 'daily' | 'weekly' | 'monthly';
+    const startDateParam = typeof req.query.startDate === 'string' && req.query.startDate ? req.query.startDate : undefined;
+    const endDateParam = typeof req.query.endDate === 'string' && req.query.endDate ? req.query.endDate : undefined;
+
+    const CATEGORIES = [
+      'Education',
+      'Healthcare',
+      'Child Welfare',
+      'Food Distribution',
+      'Women Empowerment',
+      'Community Development',
+    ] as const;
+
+    const normalizeCategory = (raw?: string | null): string | null => {
+      if (!raw) return null;
+      const lower = raw.toLowerCase();
+      if (lower.includes('educat') || lower.includes('skill') || lower.includes('school')) return 'Education';
+      if (lower.includes('health') || lower.includes('medical')) return 'Healthcare';
+      if (lower.includes('child')) return 'Child Welfare';
+      if (lower.includes('food') || lower.includes('nutrition') || lower.includes('ration')) return 'Food Distribution';
+      if (lower.includes('women') || lower.includes('self-reliance')) return 'Women Empowerment';
+      if (lower.includes('community') || lower.includes('disaster') || lower.includes('welfare')) return 'Community Development';
+      const exact = CATEGORIES.find((c) => c.toLowerCase() === lower);
+      return exact || null;
+    };
+
+    const resolveCategory = (d: any): string => {
+      const explicit = normalizeCategory(d.category);
+      if (explicit) return explicit;
+      if (d.campaign_id) {
+        const cmp = campaigns.find((c) => c.id === d.campaign_id);
+        const cmpCat = normalizeCategory(cmp?.category);
+        if (cmpCat) return cmpCat;
+      }
+      if (d.program_id) {
+        if (d.program_id === 'p1111111-1111-1111-1111-111111111111') return 'Healthcare';
+        if (d.program_id === 'p2222222-2222-2222-2222-222222222222') return 'Education';
+        if (d.program_id === 'p3333333-3333-3333-3333-333333333333') return 'Women Empowerment';
+        if (d.program_id === 'p4444444-4444-4444-4444-444444444444') return 'Community Development';
+        const prog = (state.programs || []).find((p) => p.id === d.program_id);
+        const progCat = normalizeCategory(prog?.title);
+        if (progCat) return progCat;
+      }
+      return 'Community Development';
+    };
+
+    // Validated succeeded live/manual donations (excludes Razorpay test transactions)
+    const allValidSucceeded = (state.donations || []).filter(
+      (d) => !d.is_deleted && d.payment_mode !== 'test' && d.status === 'succeeded'
+    );
+    const testDonationsCount = (state.donations || []).filter(
+      (d) => !d.is_deleted && d.payment_mode === 'test'
+    ).length;
+
+    // Enrich each campaign with live raised amount & donor count
+    const isSingleCampaignSelected = Boolean(requestedCampaignId && requestedCampaignId !== 'all');
+    const selectedCampaign = isSingleCampaignSelected
+      ? campaigns.find((c) => c.id === requestedCampaignId) || campaigns[0] || null
+      : campaigns.find((c) => c.status === 'active' && c.is_featured) ||
+        campaigns.find((c) => c.status === 'active') ||
+        campaigns[0] ||
+        null;
+
+    const getCampaignDonations = (cmpId: string, isPrimaryDefault: boolean) =>
+      allValidSucceeded.filter((d) => d.campaign_id === cmpId || (!d.campaign_id && isPrimaryDefault));
+
+    const featuredDefaultId = (campaigns.find((c) => c.is_featured) || campaigns[0])?.id;
+
+    const enrichedCampaigns = campaigns.map((c) => {
+      const cmpDonations = getCampaignDonations(c.id, c.id === featuredDefaultId);
+      const raised = cmpDonations.reduce((s, d) => s + (d.amount || 0), 0);
+      const donors = new Set(cmpDonations.map((d) => (d.is_anonymous ? `anon:${d.id}` : (d.donor_email || d.id).toLowerCase()))).size;
+      const pct = c.target_amount > 0 ? Math.min(1000, (raised / c.target_amount) * 100) : 0;
+      return {
+        ...c,
+        raised_amount: raised,
+        donor_count: donors,
+        progress_percent: Number(pct.toFixed(1)),
+      };
+    });
+
+    const scopedDonations =
+      isSingleCampaignSelected && selectedCampaign
+        ? getCampaignDonations(selectedCampaign.id, selectedCampaign.id === featuredDefaultId)
+        : allValidSucceeded;
+
+    const totalRaised = scopedDonations.reduce((s, d) => s + (d.amount || 0), 0);
+    const targetAmount =
+      isSingleCampaignSelected && selectedCampaign
+        ? selectedCampaign.target_amount
+        : campaigns.reduce((s, c) => s + (c.target_amount || 0), 0) || (selectedCampaign?.target_amount || 500000);
+
+    const percentageAchieved = targetAmount > 0 ? Number(((totalRaised / targetAmount) * 100).toFixed(1)) : 0;
+    const totalDonationsCount = scopedDonations.length;
+    const averageDonation = totalDonationsCount > 0 ? Math.round(totalRaised / totalDonationsCount) : 0;
+
+    // Distinct donor identity respecting anonymity
+    const donorKey = (d: any) =>
+      d.is_anonymous || !d.donor_email ? `anon:${d.id}` : d.donor_email.toLowerCase().trim();
+    const totalDonors = new Set(scopedDonations.map(donorKey)).size;
+
+    // Today & weekly metrics
+    const now = new Date();
+    const startOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const sevenDaysAgo = new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000);
+    const fourteenDaysAgo = new Date(now.getTime() - 14 * 24 * 60 * 60 * 1000);
+
+    const todayDonations = scopedDonations.filter((d) => new Date(d.created_at) >= startOfToday);
+    const donationsTodayAmount = todayDonations.reduce((s, d) => s + (d.amount || 0), 0);
+    const donationsTodayCount = todayDonations.length;
+    const todayDonorsCount = new Set(todayDonations.map(donorKey)).size;
+
+    const last7Amount = scopedDonations
+      .filter((d) => new Date(d.created_at) >= sevenDaysAgo)
+      .reduce((s, d) => s + (d.amount || 0), 0);
+    const prev7Amount = scopedDonations
+      .filter((d) => {
+        const dt = new Date(d.created_at);
+        return dt >= fourteenDaysAgo && dt < sevenDaysAgo;
+      })
+      .reduce((s, d) => s + (d.amount || 0), 0);
+
+    const growthVsLastWeekPct: number | null =
+      prev7Amount > 0
+        ? Number((((last7Amount - prev7Amount) / prev7Amount) * 100).toFixed(1))
+        : last7Amount > 0
+          ? 100
+          : 0;
+
+    const largestRecord = scopedDonations.reduce<any | null>(
+      (max, d) => (!max || d.amount > max.amount ? d : max),
+      null
+    );
+    const largestDonation = largestRecord
+      ? {
+          id: largestRecord.id,
+          amount: largestRecord.amount,
+          donorName: largestRecord.is_anonymous ? 'Anonymous Donor' : largestRecord.donor_name || 'Supporter',
+          createdAt: largestRecord.created_at,
+        }
+      : null;
+
+    // Returning vs New Donors
+    const donorCountsMap = new Map<string, number>();
+    scopedDonations.forEach((d) => {
+      if (!d.is_anonymous && d.donor_email) {
+        const k = d.donor_email.toLowerCase().trim();
+        donorCountsMap.set(k, (donorCountsMap.get(k) || 0) + 1);
+      } else {
+        donorCountsMap.set(`anon:${d.id}`, 1);
+      }
+    });
+    let returningDonorsCount = 0;
+    let newDonorsCount = 0;
+    donorCountsMap.forEach((cnt) => {
+      if (cnt > 1) returningDonorsCount += 1;
+      else newDonorsCount += 1;
+    });
+    const knownDonorTotal = returningDonorsCount + newDonorsCount;
+    const returningDonorsPct = knownDonorTotal > 0 ? Math.round((returningDonorsCount / knownDonorTotal) * 100) : 0;
+    const newDonorsPct = knownDonorTotal > 0 ? Math.round((newDonorsCount / knownDonorTotal) * 100) : 0;
+
+    // Cause allocation across all 6 categories
+    const categoryTotals: Record<string, { amount: number; count: number }> = {};
+    CATEGORIES.forEach((c) => {
+      categoryTotals[c] = { amount: 0, count: 0 };
+    });
+    scopedDonations.forEach((d) => {
+      const cat = resolveCategory(d);
+      if (!categoryTotals[cat]) categoryTotals[cat] = { amount: 0, count: 0 };
+      categoryTotals[cat].amount += d.amount || 0;
+      categoryTotals[cat].count += 1;
+    });
+    const causeAllocation = CATEGORIES.map((cat) => {
+      const stats = categoryTotals[cat];
+      const pct = totalRaised > 0 ? Number(((stats.amount / totalRaised) * 100).toFixed(1)) : 0;
+      return {
+        category: cat,
+        amount: stats.amount,
+        count: stats.count,
+        percentage: pct,
+      };
+    });
+
+    // Analytics trend series (respects startDate/endDate & daily/weekly/monthly view)
+    let trendDonations = [...scopedDonations];
+    if (startDateParam) {
+      const sMs = new Date(startDateParam).getTime();
+      if (!Number.isNaN(sMs)) trendDonations = trendDonations.filter((d) => new Date(d.created_at).getTime() >= sMs);
+    }
+    if (endDateParam) {
+      const eObj = new Date(endDateParam);
+      if (!Number.isNaN(eObj.getTime())) {
+        if (endDateParam.length === 10) eObj.setHours(23, 59, 59, 999);
+        trendDonations = trendDonations.filter((d) => new Date(d.created_at).getTime() <= eObj.getTime());
+      }
+    }
+
+    const trendSeries: { label: string; dateKey: string; amount: number; count: number }[] = [];
+    if (range === 'monthly') {
+      for (let i = 5; i >= 0; i--) {
+        const dt = new Date(now.getFullYear(), now.getMonth() - i, 1);
+        const key = `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}`;
+        const label = dt.toLocaleString('en-IN', { month: 'short', year: '2-digit' });
+        trendSeries.push({ label, dateKey: key, amount: 0, count: 0 });
+      }
+      trendDonations.forEach((d) => {
+        const dt = new Date(d.created_at);
+        const key = `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}`;
+        const bucket = trendSeries.find((b) => b.dateKey === key);
+        if (bucket) {
+          bucket.amount += d.amount || 0;
+          bucket.count += 1;
+        }
+      });
+    } else if (range === 'weekly') {
+      for (let i = 7; i >= 0; i--) {
+        const weekEnd = new Date(now.getFullYear(), now.getMonth(), now.getDate() - i * 7);
+        const weekStart = new Date(weekEnd.getTime() - 6 * 24 * 60 * 60 * 1000);
+        const key = `${weekStart.toISOString().split('T')[0]}_${weekEnd.toISOString().split('T')[0]}`;
+        const label = `${weekStart.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}`;
+        const bucketDonations = trendDonations.filter((d) => {
+          const t = new Date(d.created_at).getTime();
+          const eEnd = new Date(weekEnd);
+          eEnd.setHours(23, 59, 59, 999);
+          return t >= weekStart.getTime() && t <= eEnd.getTime();
+        });
+        trendSeries.push({
+          label,
+          dateKey: key,
+          amount: bucketDonations.reduce((s, d) => s + (d.amount || 0), 0),
+          count: bucketDonations.length,
+        });
+      }
+    } else {
+      // daily: either custom window or last 14 days
+      const endRef = endDateParam ? new Date(endDateParam) : now;
+      const startRef = startDateParam ? new Date(startDateParam) : new Date(endRef.getTime() - 13 * 24 * 60 * 60 * 1000);
+      const diffDays = Math.min(60, Math.max(1, Math.round((endRef.getTime() - startRef.getTime()) / (24 * 60 * 60 * 1000))));
+      for (let i = diffDays; i >= 0; i--) {
+        const dt = new Date(endRef.getFullYear(), endRef.getMonth(), endRef.getDate() - i);
+        const key = dt.toISOString().split('T')[0];
+        const label = dt.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' });
+        trendSeries.push({ label, dateKey: key, amount: 0, count: 0 });
+      }
+      trendDonations.forEach((d) => {
+        const key = new Date(d.created_at).toISOString().split('T')[0];
+        const bucket = trendSeries.find((b) => b.dateKey === key);
+        if (bucket) {
+          bucket.amount += d.amount || 0;
+          bucket.count += 1;
+        }
+      });
+    }
+
+    // Live Activity Feed (most recent 10 non-deleted donations excluding test-only noise unless none exist; wait: show real live donations + recent statuses cleanly, respecting anonymity)
+    const activitySource = [...scopedDonations].sort(
+      (a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime()
+    );
+    const liveActivity = activitySource.slice(0, 10).map((d) => {
+      const cmp = d.campaign_id ? campaigns.find((c) => c.id === d.campaign_id) : selectedCampaign;
+      return {
+        id: d.id,
+        donorName: d.is_anonymous ? 'Anonymous Donor' : d.donor_name || 'Supporter',
+        isAnonymous: Boolean(d.is_anonymous),
+        amount: d.amount,
+        currency: d.currency || 'INR',
+        campaignTitle: cmp?.title || 'SCNSWF General Relief',
+        category: resolveCategory(d),
+        status: d.status,
+        method: d.method || 'Online',
+        createdAt: d.created_at,
+      };
+    });
+
+    // Top Donors (grouped by non-anonymous email or individual anonymous record, respecting privacy)
+    const donorLeaderboard = new Map<
+      string,
+      { name: string; isAnonymous: boolean; donationCount: number; totalAmount: number }
+    >();
+    scopedDonations.forEach((d) => {
+      const isAnon = Boolean(d.is_anonymous);
+      const key = isAnon || !d.donor_email ? `anon:${d.id}` : d.donor_email.toLowerCase().trim();
+      const displayName = isAnon ? 'Anonymous Donor' : d.donor_name || 'Supporter';
+      const existing = donorLeaderboard.get(key);
+      if (existing) {
+        existing.donationCount += 1;
+        existing.totalAmount += d.amount || 0;
+      } else {
+        donorLeaderboard.set(key, {
+          name: displayName,
+          isAnonymous: isAnon,
+          donationCount: 1,
+          totalAmount: d.amount || 0,
+        });
+      }
+    });
+
+    const topDonors = Array.from(donorLeaderboard.values())
+      .sort((a, b) => b.totalAmount - a.totalAmount)
+      .slice(0, 5)
+      .map((entry, idx) => ({
+        rank: idx + 1,
+        ...entry,
+      }));
+
+    // Campaign Milestones
+    const milestoneSteps = [
+      { key: 'init', label: 'Initial fundraising target', targetPct: 0 },
+      { key: '25', label: '25% achieved', targetPct: 25 },
+      { key: '50', label: '50% achieved', targetPct: 50 },
+      { key: '75', label: '75% achieved', targetPct: 75 },
+      { key: '100', label: '100% achieved', targetPct: 100 },
+    ];
+    let ongoingAssigned = false;
+    const milestones = milestoneSteps.map((step) => {
+      const thresholdAmount = Math.round((targetAmount * step.targetPct) / 100);
+      let stateLabel: 'completed' | 'ongoing' | 'upcoming' = 'upcoming';
+      if (step.key === 'init') {
+        stateLabel = targetAmount > 0 ? 'completed' : 'ongoing';
+      } else if (percentageAchieved >= step.targetPct) {
+        stateLabel = 'completed';
+      } else if (!ongoingAssigned) {
+        stateLabel = 'ongoing';
+        ongoingAssigned = true;
+      }
+      return {
+        ...step,
+        thresholdAmount,
+        state: stateLabel,
+      };
+    });
+
+    const activeCampaignDto = selectedCampaign
+      ? enrichedCampaigns.find((c) => c.id === selectedCampaign.id) || enrichedCampaigns[0]
+      : null;
+
+    sendSuccess(res, {
+      campaigns: enrichedCampaigns,
+      activeCampaign: activeCampaignDto,
+      scope: isSingleCampaignSelected ? 'campaign' : 'all',
+      testDonationsCount,
+      overview: {
+        totalRaised,
+        targetAmount,
+        percentageAchieved,
+        totalDonors,
+        totalDonationsCount,
+        averageDonation,
+        donationsTodayAmount,
+        donationsTodayCount,
+        todayDonorsCount,
+        growthVsLastWeekPct,
+        largestDonation,
+      },
+      donorRetention: {
+        returningDonorsPct,
+        newDonorsPct,
+        returningDonorsCount,
+        newDonorsCount,
+        goalReachedPct: Math.min(100, Math.round(percentageAchieved)),
+      },
+      causeAllocation,
+      trendSeries,
+      liveActivity,
+      recentDonations: liveActivity.slice(0, 6),
+      topDonors,
+      milestones,
+    });
+  },
+
+  listCampaigns: async (_req: Request, res: Response): Promise<void> => {
+    const state = dbStore.getState();
+    const campaigns = campaignsRepo.findAll();
+    const validDonations = (state.donations || []).filter(
+      (d) => !d.is_deleted && d.payment_mode !== 'test' && d.status === 'succeeded'
+    );
+    const featuredDefaultId = (campaigns.find((c) => c.is_featured) || campaigns[0])?.id;
+
+    const enriched = campaigns.map((c) => {
+      const cmpDonations = validDonations.filter(
+        (d) => d.campaign_id === c.id || (!d.campaign_id && c.id === featuredDefaultId)
+      );
+      const raised = cmpDonations.reduce((s, d) => s + (d.amount || 0), 0);
+      const donors = new Set(cmpDonations.map((d) => (d.is_anonymous ? `anon:${d.id}` : (d.donor_email || d.id).toLowerCase()))).size;
+      const pct = c.target_amount > 0 ? Number(((raised / c.target_amount) * 100).toFixed(1)) : 0;
+      return {
+        ...c,
+        raised_amount: raised,
+        donor_count: donors,
+        progress_percent: pct,
+      };
+    });
+
+    sendSuccess(res, enriched);
+  },
+
+  createCampaign: async (req: Request, res: Response): Promise<void> => {
+    const created = campaignsRepo.create(req.body);
+    auditRepo.log({
+      actor_user_id: req.user?.userId || 'admin',
+      actor_email: req.user?.email || env.DEFAULT_ADMIN_EMAIL,
+      action: 'campaign.create',
+      entity_type: 'Campaign',
+      entity_id: created.id,
+      details: { title: created.title, target_amount: created.target_amount, category: created.category },
+    });
+    sendSuccess(res, created, 201);
+  },
+
+  updateCampaign: async (req: Request, res: Response): Promise<void> => {
+    const { id } = req.params;
+    const updated = campaignsRepo.update(id, req.body);
+    if (!updated) {
+      sendError(res, 404, 'not_found', 'Campaign not found.');
+      return;
+    }
+    auditRepo.log({
+      actor_user_id: req.user?.userId || 'admin',
+      actor_email: req.user?.email || env.DEFAULT_ADMIN_EMAIL,
+      action: 'campaign.update',
+      entity_type: 'Campaign',
+      entity_id: id,
+      details: req.body,
+    });
+    sendSuccess(res, updated);
+  },
+
+  toggleCampaignStatus: async (req: Request, res: Response): Promise<void> => {
+    const { id } = req.params;
+    const updated = campaignsRepo.togglePause(id);
+    if (!updated) {
+      sendError(res, 404, 'not_found', 'Campaign not found.');
+      return;
+    }
+    auditRepo.log({
+      actor_user_id: req.user?.userId || 'admin',
+      actor_email: req.user?.email || env.DEFAULT_ADMIN_EMAIL,
+      action: updated.status === 'paused' ? 'campaign.pause' : 'campaign.resume',
+      entity_type: 'Campaign',
+      entity_id: id,
+      details: { status: updated.status },
+    });
+    sendSuccess(res, updated);
   },
 
   // ==========================================
@@ -878,16 +1337,28 @@ export const adminController = {
         a.submittedAt,
       ]);
     } else if (entity === 'donations') {
-      headers = ['ID', 'Receipt Number', 'Donor Name', 'Donor Email', 'Donor Phone', 'Amount (INR)', 'Currency', 'Status', 'Created At'];
-      const donations = state.donations || [];
-      rows = donations.map((d) => [
+      headers = ['ID', 'Receipt Number', 'Donor Name', 'Donor Email', 'Donor Phone', 'Amount (INR)', 'Currency', 'Category', 'Campaign ID', 'Method', 'Status', 'Created At'];
+      const filteredDonations = donationsRepo.findAllFiltered({
+        status: req.query.status as string,
+        campaignId: req.query.campaignId as string,
+        category: req.query.category as string,
+        q: req.query.q as string,
+        startDate: req.query.startDate as string,
+        endDate: req.query.endDate as string,
+        page: 1,
+        pageSize: 50000,
+      }).data;
+      rows = filteredDonations.map((d: any) => [
         d.id,
         d.receipt_number || '',
-        d.donor_name || 'Anonymous',
-        d.donor_email || '',
-        d.donor_phone || '',
+        d.is_anonymous ? 'Anonymous Donor' : d.donor_name || 'Supporter',
+        d.is_anonymous ? 'Protected (Anonymous)' : d.donor_email || '',
+        d.is_anonymous ? '' : d.donor_phone || '',
         d.amount,
         d.currency,
+        d.category || 'General Welfare',
+        d.campaign_id || '',
+        d.method || 'online',
         d.status,
         d.created_at,
       ]);

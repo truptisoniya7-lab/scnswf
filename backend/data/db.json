@@ -33,6 +33,21 @@
       "status": "active"
     },
     {
+      "id": "10341909-e6ad-47ba-98e5-08bf293de580",
+      "lastName": "hota",
+      "role": "internship",
+      "salt": "47696f5d86b554a94f58886f6e5786fe",
+      "isStaff": false,
+      "isActive": true,
+      "passwordHash": "915a8a59f89f1581d6ddefd530aef76cc09b6e3e434cf73ff421e097e7ccdaddde24060dfd97147e4aeef420bac8954692ffcbad45c27272c1ff7c8e2b5caf45",
+      "createdAt": "2026-12-12T14:29:49.326Z",
+      "emailVerified": true,
+      "firstName": "soubhagya",
+      "phone": "8249428654",
+      "email": "soubhagya45r@gmail.com",
+      "updatedAt": "2026-12-12T14:29:49.326Z"
+    },
+    {
       "id": "2a50cc4e-d5e0-438f-8b28-5742366eec49",
       "lastName": "king",
       "role": "internship",
@@ -61,21 +76,6 @@
       "phone": "9742436218",
       "email": "malapareddysandhya2003@gmail.com",
       "updatedAt": "2026-12-04T07:58:56.403Z"
-    },
-    {
-      "id": "7f538163-69dd-4859-98e4-12eb9b097f9d",
-      "lastName": "hota",
-      "role": "internship",
-      "salt": "5fb820d48b2bf6be9609d258f83b3d6a",
-      "isStaff": false,
-      "isActive": true,
-      "passwordHash": "e4a3a029715f22cf93b3365ba42a00b9cc577994cfe4484761ec145251b71c3987fbe7004627e5f2f9b0a72ec8e1f8b8fd007c40c74a2c09fac26f01bb02f6c0",
-      "createdAt": "2026-12-03T16:04:04.084Z",
-      "emailVerified": true,
-      "firstName": "soubhagya",
-      "phone": "8249428654",
-      "email": "soubhagya45r@gmail.com",
-      "updatedAt": "2026-12-03T16:04:04.084Z"
     },
     {
       "id": "8336a8d0-9744-4370-b657-b44a0700c1d0",
@@ -117,8 +117,8 @@
       "systemRole": "superadmin",
       "email": "adityahota777@gmail.com",
       "status": "active",
-      "salt": "4f631e2a13b32c1a9a2d388cd7cf2b5b",
-      "passwordHash": "4a71d413741d3946e14713c7c7c0a5cd9904bb64d9220df891bf39e29ad7103e38cd419bff8a943dc55fd0a4453fa9294f0152803b4f48fec43f6b96f1a32368"
+      "salt": "2bf6b811859b4026af32fda1cfca1cc1",
+      "passwordHash": "2795ff3d9e5a04a08a3a8e91faa084b3da5f82fb0960a9bee9a2b220af1225ae712511c6bbe4dd38c8ad7aa8a752c6da1a73b5f6e0c727b708f74b841bafd3ce"
     }
   ],
   "adminProfiles": [
@@ -343,6 +343,18 @@
   ],
   "events": [
     {
+      "id": "a17c269a-a22d-4f41-aadf-74f832920148",
+      "updated_at": "2026-12-15T05:32:02.345Z",
+      "end_datetime": "2026-12-16T05:31:59.571Z",
+      "start_datetime": "2026-12-15T05:31:59.571Z",
+      "created_at": "2026-12-15T05:32:02.345Z",
+      "description": "A 2–3 day free camp for students and young adults (especially from rural/semi-rural areas) focusing on practical digital skills, basic computer literacy, smartphone productivity, online safety, resume building, and introduction to freelancing/job opportunities. Include free health check-up + eye screening (to keep continuity with your existing Mega Health Camp) and a small career counseling session.",
+      "location": "Bhubaneswar, Odisha",
+      "title": "Digital Skills for Tomorrow – Rural Youth Empowerment Camp",
+      "slug": "digital-skills-for-tomorrow-rural-youth-empowerment-camp",
+      "status": "published"
+    },
+    {
       "id": "e1111111-1111-1111-1111-111111111111",
       "updated_at": "2026-02-15T00:00:00.000Z",
       "end_datetime": "2026-11-15T17:00:00Z",
@@ -417,11 +429,149 @@
       "status": "published"
     }
   ],
-  "volunteerApplications": [],
+  "volunteerApplications": [
+    {
+      "id": "2e97951d-5722-4350-a3d5-ba23ba77fc83",
+      "created_at": "2026-12-15T06:26:20.000Z",
+      "availability": "Weekends Only",
+      "experience": "",
+      "message": "i want to gain real time of experiance",
+      "skills": "General Healthcare / First Aid",
+      "is_deleted": false,
+      "phone": "9742436218",
+      "name": "sandhyarani malapareddy",
+      "location": "bhubaneswar",
+      "email": "malapareddysandhya2003@gmail.com",
+      "reviewer_name": "Aditya Hota",
+      "reviewer_id": "truptisoniya7@gmail.com",
+      "updated_at": "2026-12-15T06:30:05.459Z",
+      "status_history": [
+        {
+          "status": "pending",
+          "changedBy": "malapareddysandhya2003@gmail.com",
+          "reason": "Application submitted",
+          "at": "2026-12-15T06:26:20.000Z"
+        },
+        {
+          "status": "pending",
+          "changedBy": "truptisoniya7@gmail.com",
+          "reason": "Assigned reviewer: Aditya Hota",
+          "at": "2026-12-15T06:29:56.484Z"
+        },
+        {
+          "status": "approved",
+          "changedBy": "truptisoniya7@gmail.com",
+          "at": "2026-12-15T06:30:05.458Z"
+        }
+      ],
+      "rejection_reason": null,
+      "status": "accepted"
+    }
+  ],
   "internshipApplications": [],
   "partnershipRequests": [],
-  "contactMessages": [],
-  "donations": [],
+  "contactMessages": [
+    {
+      "id": "bd1be6db-1dd2-42dd-8ed1-aa968fdee324",
+      "is_deleted": false,
+      "updated_at": "2026-12-18T06:08:51.809Z",
+      "phone": "9742436218",
+      "subject": "General Inquiry",
+      "created_at": "2026-12-18T06:08:51.809Z",
+      "last_name": "sandhyarani",
+      "newsletter_subscription": true,
+      "message": "where i found the receipt of payment ",
+      "first_name": "malapareddy ",
+      "email": "malapareddysandhya2003@gmail.com",
+      "status": "new"
+    }
+  ],
+  "donations": [
+    {
+      "id": "01c096db-a888-471b-bc75-3cef182d448f",
+      "program_id": null,
+      "amount": 2500,
+      "currency": "INR",
+      "is_anonymous": false,
+      "donor_name": "Aditya Hota",
+      "donor_email": "adityahota03@gmail.com",
+      "donor_phone": "07735591976",
+      "status": "pending",
+      "receipt_number": null,
+      "is_deleted": false,
+      "created_at": "2026-12-18T05:38:19.531Z",
+      "updated_at": "2026-12-18T05:38:19.531Z",
+      "payment_mode": "test",
+      "razorpay_order_id": "order_UDOfdakoM62FIe"
+    },
+    {
+      "id": "5cf4f601-5dff-4ac6-8f06-5043a46d2720",
+      "program_id": null,
+      "amount": 500,
+      "currency": "INR",
+      "is_anonymous": false,
+      "donor_name": "Aditya Hota",
+      "donor_email": "adityahota03@gmail.com",
+      "donor_phone": "7735591976",
+      "status": "pending",
+      "receipt_number": null,
+      "is_deleted": false,
+      "created_at": "2026-12-12T14:03:40.917Z",
+      "updated_at": "2026-12-12T14:03:40.917Z",
+      "payment_mode": "test",
+      "razorpay_order_id": "order_UBA4jxHWre74Uw"
+    },
+    {
+      "id": "9f112e55-46fd-4657-8b8c-00737e765592",
+      "program_id": null,
+      "amount": 2500,
+      "currency": "INR",
+      "is_anonymous": false,
+      "donor_name": "Aditya Hota",
+      "donor_email": "adityahota03@gmail.com",
+      "donor_phone": "07735591976",
+      "status": "pending",
+      "receipt_number": null,
+      "is_deleted": false,
+      "created_at": "2026-12-18T05:38:48.501Z",
+      "updated_at": "2026-12-18T05:38:48.501Z",
+      "payment_mode": "test",
+      "razorpay_order_id": "order_UDOg7y5mbQAv0I"
+    },
+    {
+      "id": "e0b25527-e13e-4eaa-95bd-0c20bbbf1280",
+      "program_id": null,
+      "amount": 2500,
+      "currency": "INR",
+      "is_anonymous": false,
+      "donor_name": "Aditya Hota",
+      "donor_email": "adityahota03@gmail.com",
+      "donor_phone": "07735591976",
+      "status": "pending",
+      "receipt_number": null,
+      "is_deleted": false,
+      "created_at": "2026-12-15T05:10:47.148Z",
+      "updated_at": "2026-12-15T05:10:47.148Z",
+      "payment_mode": "test",
+      "razorpay_order_id": "order_UCCbAUVXlw17pb"
+    }
+  ],
+  "campaigns": [
+    {
+      "id": "cmp11111-1111-1111-1111-111111111111",
+      "title": "Together, We Can Build a Better Tomorrow.",
+      "description": "SCNSWF Annual Healthcare, Education & Rural Relief Drive supporting mobile clinics, school kits, nutrition support, and women self-help groups across Odisha.",
+      "category": "Healthcare",
+      "target_amount": 500000,
+      "currency": "INR",
+      "start_date": "2026-10-01T00:00:00.000Z",
+      "end_date": "2027-03-31T23:59:59.000Z",
+      "status": "active",
+      "is_featured": true,
+      "created_at": "2026-10-01T00:00:00.000Z",
+      "updated_at": "2026-10-01T00:00:00.000Z"
+    }
+  ],
   "donationTransactions": [],
   "documents": [
     {
@@ -454,7 +604,16 @@
       "status": "published"
     }
   ],
-  "newsletterSubscribers": [],
+  "newsletterSubscribers": [
+    {
+      "id": "0159aed3-b652-4bd2-a5fc-7a1ecb49598d",
+      "is_active": true,
+      "subscribed_at": "2026-12-15T06:32:55.325Z",
+      "updated_at": "2026-12-15T06:32:55.325Z",
+      "created_at": "2026-12-15T06:32:55.325Z",
+      "email": "malapareddysandhya2003@gmail.com"
+    }
+  ],
   "auditLogs": [
     {
       "id": "060dcff5-fd14-4175-b417-347feed7ff19",
@@ -467,6 +626,18 @@
       },
       "entity_id": "0dbfdf9b-e6e1-4daa-ad43-09ad61814170",
       "timestamp": "2026-11-27T07:19:03.167Z"
+    },
+    {
+      "id": "0615194f-875a-4844-87fb-62ca9e012895",
+      "actor_user_id": "d8f4c4c2-75d1-4682-843a-7ef08c2a11b1",
+      "entity_type": "User",
+      "action": "user_login",
+      "actor_email": "adityahota777@gmail.com",
+      "details": {
+        "ip": "::1"
+      },
+      "entity_id": "d8f4c4c2-75d1-4682-843a-7ef08c2a11b1",
+      "timestamp": "2026-12-12T14:27:17.363Z"
     },
     {
       "id": "0863d375-695b-4af5-a090-e250c7eb1362",
@@ -491,6 +662,18 @@
       },
       "entity_id": "069c9418-b8fc-4f47-b6e5-5ebba89aa675",
       "timestamp": "2026-12-03T15:02:29.085Z"
+    },
+    {
+      "id": "0ad3e6cb-9b71-4811-bee9-b2b9f49ee13b",
+      "actor_user_id": "d8f4c4c2-75d1-4682-843a-7ef08c2a11b1",
+      "entity_type": "User",
+      "action": "passwordless_login_verified",
+      "actor_email": "adityahota777@gmail.com",
+      "details": {
+        "ip": "::1"
+      },
+      "entity_id": "d8f4c4c2-75d1-4682-843a-7ef08c2a11b1",
+      "timestamp": "2026-12-05T07:57:00.996Z"
     },
     {
       "id": "0ae41286-97c9-46fe-9052-ed6da2996047",
@@ -594,6 +777,19 @@
       "timestamp": "2026-11-26T10:03:56.608Z"
     },
     {
+      "id": "1698ed8f-9434-4c5f-b1d3-e16a3c9a4c07",
+      "actor_user_id": "anonymous",
+      "entity_type": "Auth",
+      "action": "login_start_otp_requested",
+      "actor_email": "sahoobhagyalaxmi317@gmail.com",
+      "details": {
+        "loginId": "7ceb0e9a-a424-4f6e-9e5d-5f4c782049aa",
+        "ip": "::1"
+      },
+      "entity_id": "7ceb0e9a-a424-4f6e-9e5d-5f4c782049aa",
+      "timestamp": "2026-12-15T06:19:25.195Z"
+    },
+    {
       "id": "16fd877f-e241-4414-b706-b7dc5066dd76",
       "actor_user_id": "anonymous",
       "entity_type": "Registration",
@@ -632,6 +828,32 @@
       "timestamp": "2026-11-20T05:56:16.255Z"
     },
     {
+      "id": "1efe800b-315e-4e51-8512-f479be94e842",
+      "actor_user_id": "0dbfdf9b-e6e1-4daa-ad43-09ad61814170",
+      "entity_type": "Application",
+      "action": "application.assign_reviewer",
+      "actor_email": "truptisoniya7@gmail.com",
+      "details": {
+        "reviewerName": "Aditya Hota",
+        "reviewerEmail": "truptisoniya7@gmail.com"
+      },
+      "entity_id": "2e97951d-5722-4350-a3d5-ba23ba77fc83",
+      "timestamp": "2026-12-15T06:29:56.486Z"
+    },
+    {
+      "id": "2024a351-1b05-475b-996b-54ef8b090ab8",
+      "actor_user_id": "d8f4c4c2-75d1-4682-843a-7ef08c2a11b1",
+      "entity_type": "donations",
+      "action": "export.csv_donations",
+      "actor_email": "adityahota777@gmail.com",
+      "details": {
+        "filename": "scnswf-donations-2026-12-15.csv",
+        "rowCount": 2
+      },
+      "entity_id": "export",
+      "timestamp": "2026-12-15T05:16:09.690Z"
+    },
+    {
       "id": "24154470-efa3-4184-9d41-e7ef250deaa0",
       "actor_user_id": "d8f4c4c2-75d1-4682-843a-7ef08c2a11b1",
       "entity_type": "User",
@@ -642,6 +864,19 @@
       },
       "entity_id": "d8f4c4c2-75d1-4682-843a-7ef08c2a11b1",
       "timestamp": "2026-11-23T15:48:24.970Z"
+    },
+    {
+      "id": "24225613-ec88-4230-9d3c-3f6d4ab92f8c",
+      "actor_user_id": "anonymous",
+      "entity_type": "Auth",
+      "action": "login_start_otp_requested",
+      "actor_email": "malapareddysandhya2003@gmail.com",
+      "details": {
+        "loginId": "b47dd8bf-d931-4daf-bbb7-e006d95c67c7",
+        "ip": "::1"
+      },
+      "entity_id": "b47dd8bf-d931-4daf-bbb7-e006d95c67c7",
+      "timestamp": "2026-12-18T05:47:36.943Z"
     },
     {
       "id": "2b354df2-b70b-4d6f-86cf-278e473ee23e",
@@ -746,6 +981,32 @@
       "timestamp": "2026-11-26T10:46:02.856Z"
     },
     {
+      "id": "38a47cce-8961-4d53-b48b-36000d0a147d",
+      "actor_user_id": "anonymous",
+      "entity_type": "Auth",
+      "action": "login_start_otp_requested",
+      "actor_email": "truptisoniya7@gmail.com",
+      "details": {
+        "loginId": "d141668d-deaa-4cf2-b95a-5d763f72b2c9",
+        "ip": "::1"
+      },
+      "entity_id": "d141668d-deaa-4cf2-b95a-5d763f72b2c9",
+      "timestamp": "2026-12-15T06:11:40.200Z"
+    },
+    {
+      "id": "39b115c7-6c4c-47cf-a92e-3be4f5d8672d",
+      "actor_user_id": "anonymous",
+      "entity_type": "Auth",
+      "action": "login_start_otp_requested",
+      "actor_email": "adityahota03@gmail.com",
+      "details": {
+        "loginId": "d6f5af9e-51e5-4f2e-b700-d3ef15a0e49c",
+        "ip": "::1"
+      },
+      "entity_id": "d6f5af9e-51e5-4f2e-b700-d3ef15a0e49c",
+      "timestamp": "2026-12-05T09:19:50.773Z"
+    },
+    {
       "id": "3d2bb140-c061-4230-8c83-422d98b7d379",
       "actor_user_id": "anonymous",
       "entity_type": "Registration",
@@ -757,6 +1018,19 @@
       },
       "entity_id": "31858ecf-e242-4c3e-a2d4-368ff01698ff",
       "timestamp": "2026-12-03T15:32:44.774Z"
+    },
+    {
+      "id": "3daee80c-cf7f-4696-817f-28963b29fa70",
+      "actor_user_id": "anonymous",
+      "entity_type": "Auth",
+      "action": "login_start_otp_requested",
+      "actor_email": "adityahota777@gmail.com",
+      "details": {
+        "loginId": "75229a16-df05-4276-a814-b8d04bb2e9d5",
+        "ip": "::1"
+      },
+      "entity_id": "75229a16-df05-4276-a814-b8d04bb2e9d5",
+      "timestamp": "2026-12-05T07:56:51.517Z"
     },
     {
       "id": "40721cc9-e839-4a06-aeed-36044d4f2846",
@@ -861,6 +1135,18 @@
       "timestamp": "2026-12-05T06:36:22.505Z"
     },
     {
+      "id": "528c48ab-0ff8-4eff-85ab-dcd9784dd2c9",
+      "actor_user_id": "d8f4c4c2-75d1-4682-843a-7ef08c2a11b1",
+      "entity_type": "User",
+      "action": "user_login",
+      "actor_email": "adityahota777@gmail.com",
+      "details": {
+        "ip": "::1"
+      },
+      "entity_id": "d8f4c4c2-75d1-4682-843a-7ef08c2a11b1",
+      "timestamp": "2026-12-12T12:25:22.850Z"
+    },
+    {
       "id": "52c0c9e4-ef6b-45c3-b5d0-6dd931708739",
       "actor_user_id": "069c9418-b8fc-4f47-b6e5-5ebba89aa675",
       "entity_type": "User",
@@ -913,6 +1199,18 @@
       "timestamp": "2026-11-26T10:30:41.208Z"
     },
     {
+      "id": "5aff4662-4705-4ba7-843c-975daa434231",
+      "actor_user_id": "c49e3f02-3924-40be-a595-5177457ed3f3",
+      "entity_type": "User",
+      "action": "passwordless_login_verified",
+      "actor_email": "adityahota03@gmail.com",
+      "details": {
+        "ip": "::1"
+      },
+      "entity_id": "c49e3f02-3924-40be-a595-5177457ed3f3",
+      "timestamp": "2026-12-05T09:20:14.458Z"
+    },
+    {
       "id": "5b55fc72-cda0-418c-8e45-1ffa5a7a7c58",
       "actor_user_id": "anonymous",
       "entity_type": "Registration",
@@ -939,6 +1237,18 @@
       "timestamp": "2026-11-20T04:18:18.753Z"
     },
     {
+      "id": "60e46804-5a20-4de1-a922-6d365e40d76d",
+      "actor_user_id": "d8f4c4c2-75d1-4682-843a-7ef08c2a11b1",
+      "entity_type": "User",
+      "action": "user_login",
+      "actor_email": "adityahota777@gmail.com",
+      "details": {
+        "ip": "::1"
+      },
+      "entity_id": "d8f4c4c2-75d1-4682-843a-7ef08c2a11b1",
+      "timestamp": "2026-12-18T06:19:19.842Z"
+    },
+    {
       "id": "611b17bf-f2ae-4f29-8d63-8f0664210f63",
       "actor_user_id": "anonymous",
       "entity_type": "Auth",
@@ -952,6 +1262,18 @@
       "timestamp": "2026-11-26T11:58:18.564Z"
     },
     {
+      "id": "6143c313-c139-44ff-8c78-7213116d0285",
+      "actor_user_id": "d8f4c4c2-75d1-4682-843a-7ef08c2a11b1",
+      "entity_type": "User",
+      "action": "user.delete",
+      "actor_email": "adityahota777@gmail.com",
+      "details": {
+        "targetEmail": "soubhagya45r@gmail.com"
+      },
+      "entity_id": "7f538163-69dd-4859-98e4-12eb9b097f9d",
+      "timestamp": "2026-12-12T14:28:06.999Z"
+    },
+    {
       "id": "61afbba4-c32d-407d-90a4-ff3a0feb2b98",
       "actor_user_id": "anonymous",
       "entity_type": "Registration",
@@ -963,6 +1285,18 @@
       },
       "entity_id": "7f31a246-610b-408d-bb7b-703b07e8f63b",
       "timestamp": "2026-12-03T15:33:56.051Z"
+    },
+    {
+      "id": "624f8143-8340-49b0-b126-a4036feb6662",
+      "actor_user_id": "d8f4c4c2-75d1-4682-843a-7ef08c2a11b1",
+      "entity_type": "events",
+      "action": "content.create_events",
+      "actor_email": "adityahota777@gmail.com",
+      "details": {
+        "title": "Digital Skills for Tomorrow – Rural Youth Empowerment Camp"
+      },
+      "entity_id": "a17c269a-a22d-4f41-aadf-74f832920148",
+      "timestamp": "2026-12-15T05:32:02.346Z"
     },
     {
       "id": "65096cc3-34e6-45f8-8ea8-a089051570dd",
@@ -1039,6 +1373,18 @@
       },
       "entity_id": "d062f8fe-157b-437b-bcc0-a70768cafc43",
       "timestamp": "2026-12-03T14:34:51.198Z"
+    },
+    {
+      "id": "694c1f6e-f693-45a8-844f-76330a9cd078",
+      "actor_user_id": "d8f4c4c2-75d1-4682-843a-7ef08c2a11b1",
+      "entity_type": "User",
+      "action": "passwordless_login_verified",
+      "actor_email": "adityahota777@gmail.com",
+      "details": {
+        "ip": "::1"
+      },
+      "entity_id": "d8f4c4c2-75d1-4682-843a-7ef08c2a11b1",
+      "timestamp": "2026-12-12T12:37:53.065Z"
     },
     {
       "id": "6b8348de-4e3d-41be-90e6-ff9977f7defb",
@@ -1246,6 +1592,19 @@
       "timestamp": "2026-11-26T07:09:43.269Z"
     },
     {
+      "id": "7fb1f7a4-9277-4ea4-83fd-6c8bf8811c1c",
+      "actor_user_id": "anonymous",
+      "entity_type": "Auth",
+      "action": "login_start_otp_requested",
+      "actor_email": "malapareddysandhya2003@gmail.com",
+      "details": {
+        "loginId": "f2c6b4e9-43be-488b-9fff-3c30d4fd1fa4",
+        "ip": "::1"
+      },
+      "entity_id": "f2c6b4e9-43be-488b-9fff-3c30d4fd1fa4",
+      "timestamp": "2026-12-15T06:21:43.548Z"
+    },
+    {
       "id": "7feb9615-63e7-4e6a-a3d5-6622f54c054f",
       "actor_user_id": "anonymous",
       "entity_type": "Auth",
@@ -1270,6 +1629,19 @@
       },
       "entity_id": "4963cb5f-cc2b-4c46-8359-a54740fd48e2",
       "timestamp": "2026-11-27T07:15:47.692Z"
+    },
+    {
+      "id": "82ac5b5c-7b20-47b8-8b98-63a6eb589ead",
+      "actor_user_id": "anonymous",
+      "entity_type": "Auth",
+      "action": "login_start_otp_requested",
+      "actor_email": "adityahota777@gmail.com",
+      "details": {
+        "loginId": "36761cae-6c66-4fea-899b-08b4935863df",
+        "ip": "::1"
+      },
+      "entity_id": "36761cae-6c66-4fea-899b-08b4935863df",
+      "timestamp": "2026-12-12T12:37:36.121Z"
     },
     {
       "id": "82f9dbb7-7ae5-4600-9dcc-c70672334447",
@@ -1309,6 +1681,19 @@
       "timestamp": "2026-11-26T07:03:24.135Z"
     },
     {
+      "id": "8db95014-6336-469b-aabe-29c2907891be",
+      "actor_user_id": "10341909-e6ad-47ba-98e5-08bf293de580",
+      "entity_type": "User",
+      "action": "user_register_completed",
+      "actor_email": "soubhagya45r@gmail.com",
+      "details": {
+        "role": "internship",
+        "ip": "::1"
+      },
+      "entity_id": "10341909-e6ad-47ba-98e5-08bf293de580",
+      "timestamp": "2026-12-12T14:29:49.327Z"
+    },
+    {
       "id": "8dc9c4e9-769f-4744-b85d-cac544dacccb",
       "actor_user_id": "anonymous",
       "entity_type": "Auth",
@@ -1335,6 +1720,20 @@
       "timestamp": "2026-11-29T03:33:18.336Z"
     },
     {
+      "id": "8e6abe03-11f6-4e9a-9573-feb8ca1f44cc",
+      "actor_user_id": "0dbfdf9b-e6e1-4daa-ad43-09ad61814170",
+      "entity_type": "Application",
+      "action": "application.approved",
+      "actor_email": "truptisoniya7@gmail.com",
+      "details": {
+        "reason": null,
+        "newStatus": "approved",
+        "previousStatus": "pending"
+      },
+      "entity_id": "2e97951d-5722-4350-a3d5-ba23ba77fc83",
+      "timestamp": "2026-12-15T06:30:05.460Z"
+    },
+    {
       "id": "8f07563d-130e-4f89-bfa5-68d32236a16f",
       "actor_user_id": "d8f4c4c2-75d1-4682-843a-7ef08c2a11b1",
       "entity_type": "User",
@@ -1359,6 +1758,18 @@
       "timestamp": "2026-11-26T10:03:56.636Z"
     },
     {
+      "id": "929385ad-f4f5-474a-9d2f-f0d50d622432",
+      "actor_user_id": "0dbfdf9b-e6e1-4daa-ad43-09ad61814170",
+      "entity_type": "User",
+      "action": "passwordless_login_verified",
+      "actor_email": "truptisoniya7@gmail.com",
+      "details": {
+        "ip": "::1"
+      },
+      "entity_id": "0dbfdf9b-e6e1-4daa-ad43-09ad61814170",
+      "timestamp": "2026-12-15T06:12:26.341Z"
+    },
+    {
       "id": "94804e30-53cc-48ed-9401-c719163e6f88",
       "actor_user_id": "anonymous",
       "entity_type": "Auth",
@@ -1370,6 +1781,18 @@
       },
       "entity_id": "4a5c0059-3d06-48a4-be0b-3473013502b1",
       "timestamp": "2026-11-27T06:50:55.420Z"
+    },
+    {
+      "id": "a066c4c4-d78f-46a4-93bc-b9361bbe4714",
+      "actor_user_id": "5588c3af-b84c-47c2-a3c8-b27f4b009aa8",
+      "entity_type": "User",
+      "action": "passwordless_login_verified",
+      "actor_email": "malapareddysandhya2003@gmail.com",
+      "details": {
+        "ip": "::1"
+      },
+      "entity_id": "5588c3af-b84c-47c2-a3c8-b27f4b009aa8",
+      "timestamp": "2026-12-18T05:47:50.966Z"
     },
     {
       "id": "a27366ac-4960-4778-a7ea-ec5accf7d584",
@@ -1408,6 +1831,18 @@
       },
       "entity_id": "9c8f54ad-d7c3-4d32-a56a-8ae3438b3f08",
       "timestamp": "2026-11-23T14:32:32.229Z"
+    },
+    {
+      "id": "afee0ac1-b89d-4a13-9109-ddc3b8ebf7db",
+      "actor_user_id": "5588c3af-b84c-47c2-a3c8-b27f4b009aa8",
+      "entity_type": "User",
+      "action": "passwordless_login_verified",
+      "actor_email": "malapareddysandhya2003@gmail.com",
+      "details": {
+        "ip": "::1"
+      },
+      "entity_id": "5588c3af-b84c-47c2-a3c8-b27f4b009aa8",
+      "timestamp": "2026-12-15T06:22:01.486Z"
     },
     {
       "id": "b035f753-627f-45ef-8f86-d522e9d498ec",
@@ -1484,6 +1919,18 @@
       },
       "entity_id": "2ea884e9-636c-46fb-9089-4b763d699584",
       "timestamp": "2026-12-03T16:03:06.840Z"
+    },
+    {
+      "id": "b8a07ff4-4e2b-4721-9a69-c4e3fafd6ce5",
+      "actor_user_id": "8336a8d0-9744-4370-b657-b44a0700c1d0",
+      "entity_type": "User",
+      "action": "passwordless_login_verified",
+      "actor_email": "sahoobhagyalaxmi317@gmail.com",
+      "details": {
+        "ip": "::1"
+      },
+      "entity_id": "8336a8d0-9744-4370-b657-b44a0700c1d0",
+      "timestamp": "2026-12-15T06:19:36.561Z"
     },
     {
       "id": "b97fd90e-8606-4df3-bdb2-f6298aa452ca",
@@ -1647,6 +2094,18 @@
       "timestamp": "2026-12-05T07:29:41.385Z"
     },
     {
+      "id": "d6978caf-1773-43b4-a5e5-0e801a421704",
+      "actor_user_id": "10341909-e6ad-47ba-98e5-08bf293de580",
+      "entity_type": "Event",
+      "action": "volunteer_joined_event",
+      "actor_email": "soubhagya45r@gmail.com",
+      "details": {
+        "eventTitle": "Rural Women Artisan Handicraft Exhibition"
+      },
+      "entity_id": "e2222222-2222-2222-2222-222222222222",
+      "timestamp": "2026-12-12T14:30:38.265Z"
+    },
+    {
       "id": "d7bb31df-6a26-4a06-8ac8-8c9c773a6ee4",
       "actor_user_id": "anonymous",
       "entity_type": "Auth",
@@ -1699,6 +2158,19 @@
       "timestamp": "2026-11-23T14:33:03.880Z"
     },
     {
+      "id": "e4e2a055-3083-41f4-8e13-25adf2ad74c3",
+      "actor_user_id": "anonymous",
+      "entity_type": "Registration",
+      "action": "register_start_otp_requested",
+      "actor_email": "soubhagya45r@gmail.com",
+      "details": {
+        "ip": "::1",
+        "registrationId": "c2638076-2996-4ded-b7b1-f9db533c4808"
+      },
+      "entity_id": "c2638076-2996-4ded-b7b1-f9db533c4808",
+      "timestamp": "2026-12-12T14:29:17.074Z"
+    },
+    {
       "id": "e7b390ab-1dbd-402e-948b-b7a504ce17e9",
       "actor_user_id": "0dbfdf9b-e6e1-4daa-ad43-09ad61814170",
       "entity_type": "User",
@@ -1748,6 +2220,18 @@
       },
       "entity_id": "7e21a1f4-c151-4155-be7c-5cd34f296272",
       "timestamp": "2026-11-27T06:50:27.616Z"
+    },
+    {
+      "id": "eb702c46-7a44-49d7-808f-4a1852815c94",
+      "actor_user_id": "d8f4c4c2-75d1-4682-843a-7ef08c2a11b1",
+      "entity_type": "User",
+      "action": "user_login",
+      "actor_email": "adityahota777@gmail.com",
+      "details": {
+        "ip": "::1"
+      },
+      "entity_id": "d8f4c4c2-75d1-4682-843a-7ef08c2a11b1",
+      "timestamp": "2026-12-05T09:20:32.186Z"
     },
     {
       "id": "eb81d449-dcdd-4853-949b-a1ca3af1e11f",
@@ -1823,6 +2307,30 @@
       },
       "entity_id": "d8f4c4c2-75d1-4682-843a-7ef08c2a11b1",
       "timestamp": "2026-12-03T15:51:04.493Z"
+    },
+    {
+      "actor_user_id": "d8f4c4c2-75d1-4682-843a-7ef08c2a11b1",
+      "actor_email": "adityahota777@gmail.com",
+      "action": "user_login",
+      "entity_type": "User",
+      "entity_id": "d8f4c4c2-75d1-4682-843a-7ef08c2a11b1",
+      "details": {
+        "ip": "::1"
+      },
+      "id": "d3ea4d31-5b65-42e2-9969-c19450d281ca",
+      "timestamp": "2026-12-18T06:26:08.666Z"
+    },
+    {
+      "actor_user_id": "d8f4c4c2-75d1-4682-843a-7ef08c2a11b1",
+      "actor_email": "adityahota777@gmail.com",
+      "action": "user_login",
+      "entity_type": "User",
+      "entity_id": "d8f4c4c2-75d1-4682-843a-7ef08c2a11b1",
+      "details": {
+        "ip": "::1"
+      },
+      "id": "ea1fd070-5dfc-49a6-91c3-700b6e66bf52",
+      "timestamp": "2026-12-18T06:57:46.814Z"
     }
   ],
   "userPortalData": {
@@ -1859,6 +2367,38 @@
       ]
     },
     "c49e3f02-3924-40be-a595-5177457ed3f3": {
+      "eventsJoined": 5,
+      "volunteerHours": 48,
+      "campsSupported": 2,
+      "certificatesEarned": 1,
+      "joinedEventIds": [
+        "e3333333-3333-3333-3333-333333333333",
+        "e1111111-1111-1111-1111-111111111111"
+      ],
+      "activities": [
+        {
+          "id": "act-1",
+          "text": "You joined the Free Health Check-up Camp",
+          "timestamp": "2 days ago"
+        },
+        {
+          "id": "act-2",
+          "text": "You completed your volunteer hours",
+          "timestamp": "5 days ago"
+        },
+        {
+          "id": "act-3",
+          "text": "Certificate for Community Health Drive awarded",
+          "timestamp": "1 week ago"
+        },
+        {
+          "id": "act-4",
+          "text": "Account registered and email verified",
+          "timestamp": "2 weeks ago"
+        }
+      ]
+    },
+    "d8f4c4c2-75d1-4682-843a-7ef08c2a11b1": {
       "eventsJoined": 5,
       "volunteerHours": 48,
       "campsSupported": 2,

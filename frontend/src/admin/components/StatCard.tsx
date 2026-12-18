@@ -12,7 +12,7 @@ interface StatCardProps {
   };
   onClick?: () => void;
   isActive?: boolean;
-  accentColor?: 'emerald' | 'amber' | 'rose' | 'neutral';
+  accentColor?: 'emerald' | 'amber' | 'rose' | 'neutral' | 'gold';
 }
 
 export const StatCard: React.FC<StatCardProps> = ({
@@ -23,16 +23,21 @@ export const StatCard: React.FC<StatCardProps> = ({
   trend,
   onClick,
   isActive = false,
-  accentColor = 'neutral',
+  accentColor = 'gold',
 }) => {
   const iconTone =
-    accentColor === 'amber'
-      ? 'bg-amber-500/10 border-amber-500/20 text-amber-300'
-      : accentColor === 'rose'
-      ? 'bg-rose-500/10 border-rose-500/20 text-rose-300'
+    accentColor === 'rose'
+      ? 'bg-[#D97870]/12 border-[#D97870]/30 text-[#D97870]'
       : accentColor === 'emerald'
-      ? 'bg-emerald-500/10 border-emerald-500/25 text-emerald-400'
-      : 'bg-zinc-800/80 border-zinc-700/70 text-zinc-300';
+        ? 'bg-[#36BFA0]/12 border-[#36BFA0]/28 text-[#36BFA0]'
+        : accentColor === 'neutral'
+          ? 'bg-[#172D2C] border-[#263D38] text-[#8EA39D]'
+          : 'bg-[#172D2C] border-[#263D38] text-[#D8C3A5]';
+
+  const valueTone =
+    accentColor === 'rose'
+      ? 'text-[#D97870]'
+      : 'text-[#E9DDCA]';
 
   const Tag = onClick ? 'button' : 'div';
 
@@ -40,29 +45,32 @@ export const StatCard: React.FC<StatCardProps> = ({
     <Tag
       type={onClick ? 'button' : undefined}
       onClick={onClick}
-      className={`relative w-full text-left overflow-hidden rounded-xl bg-[#131720] p-5 transition-all duration-150 border ${
+      className={`relative w-full text-left overflow-hidden rounded-xl bg-[#122526] p-5 transition-all duration-150 border ${
         isActive
-          ? 'border-emerald-500/70 ring-1 ring-emerald-500/30 bg-[#181D27]'
-          : 'border-zinc-800/90 hover:border-zinc-700'
-      } ${onClick ? 'cursor-pointer hover:bg-[#181D27]' : ''}`}
+          ? 'border-[#D8C3A5]/75 ring-1 ring-[#D8C3A5]/30 bg-[#172D2C]'
+          : 'border-[#263D38] hover:border-[#BDA98C]/60'
+      } ${onClick ? 'cursor-pointer hover:bg-[#1B3633]' : ''}`}
     >
-      <div className="flex items-center justify-between">
-        <span className="text-[11px] font-semibold uppercase tracking-wider text-zinc-400">
+      <div className="flex items-center justify-between gap-2">
+        <span className="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#8EA39D]">
           {title}
         </span>
-        <div className={`flex h-8 w-8 items-center justify-center rounded-lg border ${iconTone}`}>
+        <div className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border ${iconTone}`}>
           <Icon className="h-4 w-4" />
         </div>
       </div>
 
-      <div className="mt-3 flex items-baseline gap-2">
-        <span className="text-2xl font-bold tracking-tight text-white font-heading">
+      <div className="mt-3 flex items-baseline gap-2.5">
+        <span
+          className={`text-2xl sm:text-[26px] font-bold tracking-tight tabular-nums ${valueTone}`}
+          style={{ fontFamily: 'var(--font-serif)' }}
+        >
           {value}
         </span>
         {trend && (
           <span
             className={`text-xs font-semibold ${
-              trend.isPositive ? 'text-emerald-400' : 'text-rose-400'
+              trend.isPositive ? 'text-[#36BFA0]' : 'text-[#D97870]'
             }`}
           >
             {trend.isPositive ? '↑' : '↓'} {trend.value}
@@ -71,7 +79,7 @@ export const StatCard: React.FC<StatCardProps> = ({
       </div>
 
       {subtitle && (
-        <p className="mt-1 text-xs text-zinc-400 line-clamp-1">{subtitle}</p>
+        <p className="mt-1 text-xs text-[#8EA39D] line-clamp-1">{subtitle}</p>
       )}
     </Tag>
   );

@@ -15,6 +15,7 @@ import {
   PartnershipRequest,
   ContactMessage,
   Donation,
+  Campaign,
   DonationTransaction,
   AnnualReport,
   DocumentItem,
@@ -953,6 +954,8 @@ export const donationsRepo = {
 
   findAllFiltered: (options?: {
     status?: string;
+    campaignId?: string;
+    category?: string;
     q?: string;
     startDate?: string;
     endDate?: string;
@@ -965,6 +968,13 @@ export const donationsRepo = {
     if (options?.status) {
       items = items.filter((d) => d.status === options.status);
     }
+    if (options?.campaignId && options.campaignId !== 'all') {
+      items = items.filter((d) => d.campaign_id === options.campaignId);
+    }
+    if (options?.category && options.category !== 'all') {
+      const cat = options.category.toLowerCase();
+      items = items.filter((d) => (d.category || '').toLowerCase() === cat);
+    }
     if (options?.q) {
       const q = options.q.toLowerCase().trim();
       items = items.filter(
@@ -976,10 +986,19 @@ export const donationsRepo = {
       );
     }
     if (options?.startDate) {
-      items = items.filter((d) => new Date(d.created_at) >= new Date(options.startDate!));
+      const startMs = new Date(options.startDate).getTime();
+      if (!Number.isNaN(startMs)) {
+        items = items.filter((d) => new Date(d.created_at).getTime() >= startMs);
+      }
     }
     if (options?.endDate) {
-      items = items.filter((d) => new Date(d.created_at) <= new Date(options.endDate!));
+      const endObj = new Date(options.endDate);
+      if (!Number.isNaN(endObj.getTime())) {
+        if (options.endDate.length === 10) {
+          endObj.setHours(23, 59, 59, 999);
+        }
+        items = items.filter((d) => new Date(d.created_at).getTime() <= endObj.getTime());
+      }
     }
     if (options?.minAmount !== undefined) {
       items = items.filter((d) => d.amount >= options.minAmount!);
@@ -1000,16 +1019,23 @@ export const donationsRepo = {
     method: 'cash' | 'bank_transfer' | 'cheque' | 'online';
     notes?: string;
     program_id?: string | null;
+    campaign_id?: string | null;
+    category?: string | null;
+    is_anonymous?: boolean;
   }) => {
     const donationId = crypto.randomUUID();
     const receiptNo = `SCNSWF-MAN-${Date.now().toString().slice(-6)}`;
     const newDonation: Donation = {
       id: donationId,
       program_id: data.program_id || null,
-      donor_name: data.donor_name,
+      campaign_id: data.campaign_id || null,
+      category: data.category || null,
+      method: data.method,
+      notes: data.notes,
+      donor_name: data.is_anonymous ? null : data.donor_name,
       donor_email: data.donor_email,
-      donor_phone: data.donor_phone || null,
-      is_anonymous: false,
+      donor_phone: data.is_anonymous ? null : data.donor_phone || null,
+      is_anonymous: Boolean(data.is_anonymous),
       amount: data.amount,
       currency: data.currency || 'INR',
       status: 'succeeded',
@@ -1086,6 +1112,88 @@ export const documentsRepo = {
     dbStore.update((state) => state.annualReports.push(newItem));
     dbStore.syncDocument('annualReports', newItem.id, newItem);
     return newItem;
+  },
+};
+
+export const campaignsRepo = {
+  findAll: () => {
+    return [...(dbStore.getState().campaigns || [])].sort((a, b) => {
+      if (a.is_featured && !b.is_featured) return -1;
+      if (!a.is_featured && b.is_featured) return 1;
+      return new Date(b.created_at).getTime() - new Date(a.created_at).getTime();
+    });
+  },
+
+  findById: (id: string) => {
+    return (dbStore.getState().campaigns || []).find((c) => c.id === id) || null;
+  },
+
+  create: (data: Omit<Campaign, 'id' | 'created_at' | 'updated_at'>) => {
+    const now = new Date().toISOString();
+    const newItem: Campaign = {
+      ...data,
+      id: crypto.randomUUID(),
+      created_at: now,
+      updated_at: now,
+    };
+    dbStore.update((state) => {
+      state.campaigns = state.campaigns || [];
+      if (newItem.is_featured) {
+        state.campaigns.forEach((c) => {
+          c.is_featured = false;
+        });
+      }
+      state.campaigns.push(newItem);
+    });
+    dbStore.syncDocument('campaigns', newItem.id, newItem);
+    return newItem;
+  },
+
+  update: (id: string, data: Partial<Campaign>): Campaign | null => {
+    let updated: Campaign | null = null;
+    dbStore.update((state) => {
+      state.campaigns = state.campaigns || [];
+      const idx = state.campaigns.findIndex((c) => c.id === id);
+      if (idx !== -1) {
+        if (data.is_featured) {
+          state.campaigns.forEach((c) => {
+            c.is_featured = false;
+          });
+        }
+        state.campaigns[idx] = {
+          ...state.campaigns[idx],
+          ...data,
+          updated_at: new Date().toISOString(),
+        };
+        updated = state.campaigns[idx];
+      }
+    });
+    if (updated) {
+      dbStore.syncDocument('campaigns', id, updated);
+    }
+    return updated;
+  },
+
+  togglePause: (id: string): Campaign | null => {
+    let updated: Campaign | null = null;
+    dbStore.update((state) => {
+      state.campaigns = state.campaigns || [];
+      const idx = state.campaigns.findIndex((c) => c.id === id);
+      if (idx !== -1) {
+        const current = state.campaigns[idx];
+        const nextStatus = current.status === 'paused' ? 'active' : 'paused';
+        state.campaigns[idx] = {
+          ...current,
+          status: nextStatus,
+          updated_at: new Date().toISOString(),
+        };
+        updated = state.campaigns[idx];
+      }
+    });
+    if (updated) {
+      dbStore.syncDocument('campaigns', id, updated);
+    }
+    return updated;
   },
 };
 

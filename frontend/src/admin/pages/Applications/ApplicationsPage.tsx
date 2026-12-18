@@ -9,12 +9,10 @@ import {
   UserPlus,
   Trash2,
   Clock,
-  CalendarDays,
+  Layers,
   AlertTriangle,
   Download,
   X,
-  AlertCircle,
-  RefreshCw,
 } from 'lucide-react';
 import { DataTable, Column } from '../../components/DataTable';
 import { FilterBar } from '../../components/FilterBar';
@@ -22,6 +20,7 @@ import { StatusPill } from '../../components/StatusPill';
 import { StatCard } from '../../components/StatCard';
 import { ExportButton } from '../../components/ExportButton';
 import { ConfirmDialog } from '../../components/ConfirmDialog';
+import { AdminPageHeader, AdminErrorBanner } from '../../components/AdminUi';
 import { ApplicationDetailModal } from './ApplicationDetailModal';
 import {
   AdminApplication,
@@ -46,7 +45,7 @@ function formatRelativeTime(isoDate: string): string {
   const months = Math.floor(days / 30);
   if (months === 1) return '1 month ago';
   if (months < 12) return `${months} months ago`;
-  return new Date(isoDate).toLocaleDateString();
+  return new Date(isoDate).toLocaleDateString('en-IN');
 }
 
 export default function ApplicationsPage() {
@@ -106,8 +105,8 @@ export default function ApplicationsPage() {
     datePreset === 'week'
       ? new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString()
       : datePreset === 'custom' && startDate
-      ? startDate
-      : undefined;
+        ? startDate
+        : undefined;
 
   const computedEndDate =
     datePreset === 'custom' && endDate ? endDate : undefined;
@@ -135,7 +134,11 @@ export default function ApplicationsPage() {
       setSelectedIds([]);
     } catch (err: any) {
       console.error('Failed to load applications:', err);
-      setError(err?.response?.data?.error?.message || err?.message || 'Unable to fetch applications from database.');
+      setError(
+        err?.response?.data?.error?.message ||
+          err?.message ||
+          'Unable to fetch applications from database.'
+      );
     } finally {
       setIsLoading(false);
     }
@@ -152,7 +155,6 @@ export default function ApplicationsPage() {
       .catch(() => {});
   }, []);
 
-  // Close row dropdown menu when clicking outside
   useEffect(() => {
     if (!openMenuId) return;
     const close = () => setOpenMenuId(null);
@@ -278,11 +280,11 @@ export default function ApplicationsPage() {
         <button
           type="button"
           onClick={toggleSelectAll}
-          className="text-zinc-400 hover:text-white p-1 cursor-pointer"
+          className="text-[#8EA39D] hover:text-[#CFCAC0] p-1 cursor-pointer"
           title="Select all on this page"
         >
           {selectedIds.length > 0 && selectedIds.length === applications.length ? (
-            <CheckSquare className="h-4 w-4 text-emerald-400" />
+            <CheckSquare className="h-4 w-4 text-[#D8C3A5]" />
           ) : (
             <Square className="h-4 w-4" />
           )}
@@ -293,11 +295,11 @@ export default function ApplicationsPage() {
         <button
           type="button"
           onClick={(e) => toggleSelectOne(row.id, e)}
-          className="text-zinc-400 hover:text-white p-1 cursor-pointer"
+          className="text-[#8EA39D] hover:text-[#CFCAC0] p-1 cursor-pointer"
           aria-label={`Select ${row.applicantName}`}
         >
           {selectedIds.includes(row.id) ? (
-            <CheckSquare className="h-4 w-4 text-emerald-400" />
+            <CheckSquare className="h-4 w-4 text-[#D8C3A5]" />
           ) : (
             <Square className="h-4 w-4" />
           )}
@@ -310,17 +312,17 @@ export default function ApplicationsPage() {
       cell: (row) => (
         <div>
           <div className="flex items-center gap-2">
-            <span className="font-semibold text-white">{row.applicantName}</span>
+            <span className="font-semibold text-[#CFCAC0]">{row.applicantName}</span>
             {row.isDuplicate && (
               <span
                 title="Multiple submissions found for this email and type"
-                className="inline-flex items-center gap-1 rounded-full border border-amber-500/35 bg-amber-500/15 px-1.5 py-0.5 text-[10px] font-semibold text-amber-300"
+                className="inline-flex items-center gap-1 rounded-full border border-[#E9DDCA]/35 bg-[#E9DDCA]/12 px-1.5 py-0.5 text-[10px] font-semibold text-[#E9DDCA]"
               >
                 <AlertTriangle className="h-2.5 w-2.5" /> Duplicate
               </span>
             )}
           </div>
-          <div className="text-[11px] text-zinc-400">{row.email}</div>
+          <div className="text-[11px] text-[#8EA39D]">{row.email}</div>
         </div>
       ),
     },
@@ -328,7 +330,7 @@ export default function ApplicationsPage() {
       header: 'Type',
       sortKey: 'type',
       cell: (row) => (
-        <span className="inline-flex items-center rounded-full border border-white/10 bg-white/[0.05] px-2.5 py-0.5 text-xs font-medium capitalize text-zinc-200">
+        <span className="inline-flex items-center rounded-full border border-[#263D38] bg-[#172D2C] px-2.5 py-0.5 text-xs font-medium capitalize text-[#E9DDCA]">
           {row.type}
         </span>
       ),
@@ -343,7 +345,7 @@ export default function ApplicationsPage() {
       sortKey: 'submittedAt',
       cell: (row) => (
         <span
-          className="text-zinc-300 text-xs"
+          className="text-[#8EA39D] text-xs"
           title={new Date(row.submittedAt).toLocaleString()}
         >
           {formatRelativeTime(row.submittedAt)}
@@ -356,7 +358,7 @@ export default function ApplicationsPage() {
       cell: (row) => {
         const display = row.reviewerName || row.reviewerId;
         if (!display) {
-          return <span className="text-zinc-500 text-xs italic">Unassigned</span>;
+          return <span className="text-[#BDA98C] text-xs italic">Unassigned</span>;
         }
         const initials = display
           .split(/[\s@._-]+/)
@@ -367,10 +369,13 @@ export default function ApplicationsPage() {
 
         return (
           <div className="flex items-center gap-2">
-            <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-zinc-700 bg-zinc-800 text-[10px] font-semibold text-zinc-200">
+            <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-[#D8C3A5]/35 bg-[#172D2C] text-[10px] font-semibold text-[#E9DDCA]">
               {initials || 'R'}
             </span>
-            <span className="text-xs text-zinc-200 truncate max-w-[140px]" title={row.reviewerId || display}>
+            <span
+              className="text-xs text-[#CFCAC0] truncate max-w-[140px]"
+              title={row.reviewerId || display}
+            >
               {display}
             </span>
           </div>
@@ -390,7 +395,7 @@ export default function ApplicationsPage() {
             onClick={(e) => handleQuickStatus(row, 'approved', e)}
             disabled={row.status === 'approved'}
             title="Approve application"
-            className="rounded-md p-1.5 text-zinc-400 hover:bg-emerald-500/15 hover:text-emerald-400 transition-colors disabled:opacity-30 cursor-pointer"
+            className="rounded-md p-1.5 text-[#8EA39D] hover:bg-[#D8C3A5]/15 hover:text-[#D8C3A5] transition-colors disabled:opacity-30 cursor-pointer"
           >
             <CheckCircle2 className="h-4 w-4" />
           </button>
@@ -400,7 +405,7 @@ export default function ApplicationsPage() {
             onClick={(e) => handleQuickStatus(row, 'rejected', e)}
             disabled={row.status === 'rejected'}
             title="Reject application"
-            className="rounded-md p-1.5 text-zinc-400 hover:bg-rose-500/15 hover:text-rose-400 transition-colors disabled:opacity-30 cursor-pointer"
+            className="rounded-md p-1.5 text-[#8EA39D] hover:bg-[#D97870]/15 hover:text-[#D97870] transition-colors disabled:opacity-30 cursor-pointer"
           >
             <XCircle className="h-4 w-4" />
           </button>
@@ -409,13 +414,13 @@ export default function ApplicationsPage() {
             type="button"
             onClick={() => setOpenMenuId((prev) => (prev === row.id ? null : row.id))}
             title="More actions"
-            className="rounded-md p-1.5 text-zinc-400 hover:bg-white/[0.06] hover:text-white transition-colors cursor-pointer"
+            className="rounded-md p-1.5 text-[#8EA39D] hover:bg-[#1B3633] hover:text-[#E9DDCA] transition-colors cursor-pointer"
           >
             <MoreHorizontal className="h-4 w-4" />
           </button>
 
           {openMenuId === row.id && (
-            <div className="absolute right-0 top-9 z-30 w-44 rounded-xl border border-zinc-700 bg-[#131720] py-1.5 shadow-2xl text-left text-xs">
+            <div className="absolute right-0 top-9 z-30 w-44 rounded-xl border border-[#263D38] bg-[#122526] py-1.5 shadow-2xl text-left text-xs">
               <button
                 type="button"
                 onClick={() => {
@@ -423,9 +428,9 @@ export default function ApplicationsPage() {
                   setSelectedApp(row);
                   setIsDrawerOpen(true);
                 }}
-                className="w-full flex items-center gap-2 px-3 py-2 text-zinc-200 hover:bg-zinc-800 cursor-pointer"
+                className="w-full flex items-center gap-2 px-3 py-2 text-[#CFCAC0] hover:bg-[#1B3633] cursor-pointer"
               >
-                <Eye className="h-3.5 w-3.5 text-zinc-400" />
+                <Eye className="h-3.5 w-3.5 text-[#D8C3A5]" />
                 <span>View application</span>
               </button>
               <button
@@ -434,16 +439,16 @@ export default function ApplicationsPage() {
                   setOpenMenuId(null);
                   setAssigningApp(row);
                 }}
-                className="w-full flex items-center gap-2 px-3 py-2 text-zinc-200 hover:bg-zinc-800 cursor-pointer"
+                className="w-full flex items-center gap-2 px-3 py-2 text-[#CFCAC0] hover:bg-[#1B3633] cursor-pointer"
               >
-                <UserPlus className="h-3.5 w-3.5 text-zinc-400" />
+                <UserPlus className="h-3.5 w-3.5 text-[#D8C3A5]" />
                 <span>Assign reviewer</span>
               </button>
-              <div className="my-1 border-t border-zinc-800" />
+              <div className="my-1 border-t border-[#263D38]" />
               <button
                 type="button"
                 onClick={() => handleDeleteApp(row)}
-                className="w-full flex items-center gap-2 px-3 py-2 text-rose-300 hover:bg-rose-500/15 cursor-pointer"
+                className="w-full flex items-center gap-2 px-3 py-2 text-[#D97870] hover:bg-[#D97870]/12 cursor-pointer"
               >
                 <Trash2 className="h-3.5 w-3.5" />
                 <span>Delete</span>
@@ -464,37 +469,29 @@ export default function ApplicationsPage() {
 
   return (
     <div className="space-y-5 pb-16">
-      {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-        <div>
-          <h2 className="text-xl font-bold text-white font-heading">
-            Applications Review
-          </h2>
-          <p className="text-xs text-zinc-400 mt-0.5">
-            Review and manage incoming volunteer and internship submissions
-          </p>
-        </div>
-      </div>
+      <AdminPageHeader
+        title="Applications Review"
+        subtitle="Review and manage incoming volunteer and internship submissions"
+      />
 
-      {/* Error Banner */}
       {error && (
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-xl border border-rose-500/30 bg-rose-500/10 px-4 py-3 text-xs text-rose-200">
-          <div className="flex items-center gap-2.5">
-            <AlertCircle className="h-4 w-4 text-rose-400 shrink-0" />
-            <span>Failed to load applications: {error}</span>
-          </div>
-          <button
-            type="button"
-            onClick={fetchApplications}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-rose-500/30 bg-rose-500/20 px-3 py-1.5 font-semibold text-rose-100 hover:bg-rose-500/30 transition-colors cursor-pointer self-start sm:self-auto"
-          >
-            <RefreshCw className="h-3.5 w-3.5" /> Retry
-          </button>
-        </div>
+        <AdminErrorBanner
+          message={`Failed to load applications: ${error}`}
+          onRetry={fetchApplications}
+        />
       )}
 
       {/* Clickable Summary Cards */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <StatCard
+          title="Total Applications"
+          value={summary.all}
+          subtitle={`${summary.thisWeek} received this week`}
+          icon={Layers}
+          accentColor="gold"
+          isActive={statusFilter === '' && activeTab === 'all'}
+          onClick={clearFilters}
+        />
         <StatCard
           title="Pending"
           value={summary.pending}
@@ -531,22 +528,10 @@ export default function ApplicationsPage() {
             setPage(1);
           }}
         />
-        <StatCard
-          title="This week"
-          value={summary.thisWeek}
-          subtitle="Last 7 days"
-          icon={CalendarDays}
-          accentColor="neutral"
-          isActive={datePreset === 'week'}
-          onClick={() => {
-            setDatePreset((prev) => (prev === 'week' ? 'all' : 'week'));
-            setPage(1);
-          }}
-        />
       </div>
 
       {/* Tabs Strip with Counts */}
-      <div className="flex border-b border-zinc-800 gap-4 sm:gap-6 text-xs font-semibold overflow-x-auto whitespace-nowrap">
+      <div className="flex border-b border-[#263D38] gap-4 sm:gap-6 text-xs font-semibold overflow-x-auto whitespace-nowrap">
         {(
           [
             { key: 'all', label: `All (${summary.all})` },
@@ -563,8 +548,8 @@ export default function ApplicationsPage() {
             }}
             className={`pb-3 transition-colors cursor-pointer ${
               activeTab === tab.key
-                ? 'border-b-2 border-emerald-400 text-emerald-300'
-                : 'text-zinc-400 hover:text-white'
+                ? 'border-b-2 border-[#D8C3A5] text-[#E9DDCA]'
+                : 'text-[#8EA39D] hover:text-[#CFCAC0]'
             }`}
           >
             {tab.label}
@@ -583,7 +568,7 @@ export default function ApplicationsPage() {
         extraFilters={
           <div className="flex flex-wrap items-center gap-2">
             {/* Status Filter Chips */}
-            <div className="inline-flex flex-wrap items-center rounded-lg border border-zinc-800 bg-[#131720] p-1 gap-1 max-w-full">
+            <div className="inline-flex flex-wrap items-center rounded-lg border border-[#263D38] bg-[#122526] p-1 gap-1 max-w-full">
               {statusChips.map((chip) => {
                 const isActive = statusFilter === chip.value;
                 return (
@@ -596,8 +581,8 @@ export default function ApplicationsPage() {
                     }}
                     className={`rounded-md px-2.5 py-1 text-xs font-medium transition-colors cursor-pointer ${
                       isActive
-                        ? 'bg-emerald-500 text-zinc-950 font-semibold'
-                        : 'text-zinc-400 hover:text-white'
+                        ? 'bg-[#D8C3A5] text-[#091719] font-bold'
+                        : 'text-[#8EA39D] hover:text-[#CFCAC0]'
                     }`}
                   >
                     {chip.label}
@@ -607,7 +592,7 @@ export default function ApplicationsPage() {
             </div>
 
             {/* Date-range Filter */}
-            <div className="inline-flex flex-wrap items-center rounded-lg border border-zinc-800 bg-[#131720] p-1 gap-1 max-w-full">
+            <div className="inline-flex flex-wrap items-center rounded-lg border border-[#263D38] bg-[#122526] p-1 gap-1 max-w-full">
               {(
                 [
                   { id: 'all', label: 'Any Date' },
@@ -624,8 +609,8 @@ export default function ApplicationsPage() {
                   }}
                   className={`rounded-md px-2.5 py-1 text-xs font-medium transition-colors cursor-pointer ${
                     datePreset === d.id
-                      ? 'bg-zinc-800 text-white font-semibold'
-                      : 'text-zinc-400 hover:text-white'
+                      ? 'bg-[#172D2C] border border-[#D8C3A5]/35 text-[#E9DDCA] font-semibold'
+                      : 'text-[#8EA39D] hover:text-[#CFCAC0]'
                   }`}
                 >
                   {d.label}
@@ -643,9 +628,9 @@ export default function ApplicationsPage() {
                     setPage(1);
                   }}
                   aria-label="Start date"
-                  className="rounded-lg border border-zinc-800 bg-[#131720] px-2.5 py-1.5 text-xs text-zinc-200 focus:border-emerald-500 focus:outline-none"
+                  className="rounded-lg border border-[#263D38] bg-[#122526] px-2.5 py-1.5 text-xs text-[#CFCAC0] focus:border-[#D8C3A5] focus:outline-none [color-scheme:dark]"
                 />
-                <span className="text-zinc-500">to</span>
+                <span className="text-[#BDA98C]">to</span>
                 <input
                   type="date"
                   value={endDate}
@@ -654,7 +639,7 @@ export default function ApplicationsPage() {
                     setPage(1);
                   }}
                   aria-label="End date"
-                  className="rounded-lg border border-zinc-800 bg-[#131720] px-2.5 py-1.5 text-xs text-zinc-200 focus:border-emerald-500 focus:outline-none"
+                  className="rounded-lg border border-[#263D38] bg-[#122526] px-2.5 py-1.5 text-xs text-[#CFCAC0] focus:border-[#D8C3A5] focus:outline-none [color-scheme:dark]"
                 />
               </div>
             )}
@@ -709,7 +694,7 @@ export default function ApplicationsPage() {
             <button
               type="button"
               onClick={clearFilters}
-              className="rounded-lg border border-white/10 bg-white/[0.05] px-3 py-1.5 text-xs font-medium text-zinc-200 hover:bg-white/[0.1] cursor-pointer"
+              className="rounded-lg border border-[#D8C3A5]/40 bg-[#172D2C] px-3 py-1.5 text-xs font-medium text-[#E9DDCA] hover:bg-[#263D38] cursor-pointer"
             >
               Clear all filters
             </button>
@@ -719,29 +704,29 @@ export default function ApplicationsPage() {
 
       {/* Floating Bulk Action Bar */}
       {selectedIds.length > 0 && (
-        <div className="fixed bottom-4 sm:bottom-6 left-1/2 -translate-x-1/2 z-40 flex flex-wrap items-center justify-center gap-2 sm:gap-3 w-[calc(100%-1.5rem)] sm:w-auto max-w-[calc(100vw-1.5rem)] rounded-2xl border border-zinc-700 bg-[#181D27] px-3 sm:px-4 py-2.5 shadow-2xl text-xs">
-          <span className="font-semibold text-white">
+        <div className="fixed bottom-4 sm:bottom-6 left-1/2 -translate-x-1/2 z-40 flex flex-wrap items-center justify-center gap-2 sm:gap-3 w-[calc(100%-1.5rem)] sm:w-auto max-w-[calc(100vw-1.5rem)] rounded-xl border border-[#D8C3A5]/45 bg-[#172D2C] px-3 sm:px-4 py-2.5 shadow-2xl text-xs">
+          <span className="font-semibold text-[#CFCAC0]">
             {selectedIds.length} selected
           </span>
-          <span className="h-4 w-px bg-white/15" />
+          <span className="h-4 w-px bg-[#263D38]" />
           <button
             type="button"
             onClick={() => handleBulkAction('approve')}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-500 px-3 py-1.5 font-bold text-slate-950 hover:bg-emerald-400 transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-[#D8C3A5] px-3 py-1.5 font-bold text-[#091719] hover:opacity-90 transition-opacity cursor-pointer"
           >
             <CheckCircle2 className="h-3.5 w-3.5" /> Approve
           </button>
           <button
             type="button"
             onClick={() => handleBulkAction('reject')}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-rose-500/35 bg-rose-500/15 px-3 py-1.5 font-semibold text-rose-300 hover:bg-rose-500/25 transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-[#D97870]/40 bg-[#D97870]/15 px-3 py-1.5 font-semibold text-[#D97870] hover:bg-[#D97870]/25 transition-colors cursor-pointer"
           >
             <XCircle className="h-3.5 w-3.5" /> Reject
           </button>
           <button
             type="button"
             onClick={handleBulkExport}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-white/[0.06] px-3 py-1.5 font-medium text-zinc-200 hover:bg-white/[0.12] transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-[#263D38] bg-[#122526] px-3 py-1.5 font-medium text-[#E9DDCA] hover:border-[#D8C3A5]/55 transition-colors cursor-pointer"
           >
             <Download className="h-3.5 w-3.5" /> Export
           </button>
@@ -749,7 +734,7 @@ export default function ApplicationsPage() {
             type="button"
             onClick={() => setSelectedIds([])}
             aria-label="Clear selection"
-            className="ml-1 rounded-md p-1 text-zinc-400 hover:text-white cursor-pointer"
+            className="ml-1 rounded-md p-1 text-[#8EA39D] hover:text-[#CFCAC0] cursor-pointer"
           >
             <X className="h-4 w-4" />
           </button>
@@ -771,26 +756,29 @@ export default function ApplicationsPage() {
       {/* Quick Assign Reviewer Modal */}
       {assigningApp && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-xs"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm"
           onClick={() => setAssigningApp(null)}
         >
           <div
-            className="w-full max-w-sm rounded-2xl border border-zinc-700 bg-[#131720] p-5 shadow-2xl space-y-4 text-xs"
+            className="w-full max-w-sm rounded-xl border border-[#263D38] bg-[#122526] p-5 shadow-2xl space-y-4 text-xs text-[#CFCAC0]"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between border-b border-zinc-800 pb-3">
+            <div className="flex items-center justify-between border-b border-[#263D38] pb-3">
               <div>
-                <h3 className="text-sm font-bold text-white font-heading">
+                <h3
+                  className="text-sm font-bold text-[#E9DDCA]"
+                  style={{ fontFamily: 'var(--font-serif)' }}
+                >
                   Assign Reviewer
                 </h3>
-                <p className="text-[11px] text-zinc-400">
+                <p className="text-[11px] text-[#8EA39D]">
                   For {assigningApp.applicantName}
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => setAssigningApp(null)}
-                className="text-zinc-400 hover:text-white cursor-pointer"
+                className="text-[#8EA39D] hover:text-[#CFCAC0] cursor-pointer"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -818,16 +806,16 @@ export default function ApplicationsPage() {
                     }}
                     className={`w-full flex items-center justify-between rounded-lg border px-3 py-2 text-left transition-colors cursor-pointer ${
                       isCurrent
-                        ? 'border-emerald-500/40 bg-emerald-500/15 text-emerald-200'
-                        : 'border-zinc-800 bg-[#0E1117] text-zinc-200 hover:bg-zinc-800/60'
+                        ? 'border-[#D8C3A5]/55 bg-[#D8C3A5]/15 text-[#E9DDCA]'
+                        : 'border-[#263D38] bg-[#091719] text-[#CFCAC0] hover:bg-[#1B3633]'
                     }`}
                   >
                     <div>
                       <div className="font-semibold">{name}</div>
-                      <div className="text-[11px] text-zinc-400">{staff.email}</div>
+                      <div className="text-[11px] text-[#8EA39D]">{staff.email}</div>
                     </div>
                     {isCurrent && (
-                      <span className="text-[10px] font-semibold text-emerald-300">
+                      <span className="text-[10px] font-semibold text-[#E9DDCA]">
                         Current
                       </span>
                     )}

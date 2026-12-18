@@ -203,12 +203,31 @@ export interface ContactMessage {
   updated_at: string;
 }
 
+export interface Campaign {
+  id: string;
+  title: string;
+  description: string;
+  category: string;
+  target_amount: number;
+  currency: string;
+  start_date: string;
+  end_date: string;
+  status: 'active' | 'paused' | 'completed';
+  is_featured?: boolean;
+  created_at: string;
+  updated_at: string;
+}
+
 export interface Donation {
   payment_mode?: 'test' | 'live';
   razorpay_order_id?: string;
   razorpay_payment_id?: string;
   id: string;
   program_id: string | null;
+  campaign_id?: string | null;
+  category?: string | null;
+  method?: string;
+  notes?: string;
   donor_name: string | null;
   donor_email: string | null;
   donor_phone: string | null;

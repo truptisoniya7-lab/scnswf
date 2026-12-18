@@ -36,52 +36,56 @@ export const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.15 }}
-          className="fixed inset-0 bg-black/75 backdrop-blur-sm"
+          className="fixed inset-0 bg-black/80 backdrop-blur-sm"
           onClick={onCancel}
         />
 
         {/* Modal Dialog */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.95 }}
+          initial={{ opacity: 0, scale: 0.96 }}
           animate={{ opacity: 1, scale: 1 }}
-          exit={{ opacity: 0, scale: 0.95 }}
+          exit={{ opacity: 0, scale: 0.96 }}
           transition={{ duration: 0.15 }}
-          className="relative w-full max-w-md overflow-hidden rounded-xl border border-zinc-700/80 bg-[#131720] p-6 shadow-2xl z-10"
+          className="relative w-full max-w-md overflow-hidden rounded-xl border border-[#263D38] bg-[#122526] p-6 shadow-2xl z-10 text-[#CFCAC0]"
         >
           <button
+            type="button"
             onClick={onCancel}
-            className="absolute top-4 right-4 rounded-lg p-1 text-zinc-400 hover:text-white transition-colors cursor-pointer"
+            className="absolute top-4 right-4 rounded-lg p-1 text-[#8EA39D] hover:text-[#CFCAC0] hover:bg-[#1B3633] transition-colors cursor-pointer"
           >
             <X className="h-5 w-5" />
           </button>
 
           <div className="flex items-start gap-4">
             <div
-              className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full ${
+              className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full border ${
                 isDestructive
-                  ? 'bg-rose-500/15 text-rose-400 border border-rose-500/30'
-                  : 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30'
+                  ? 'bg-[#D97870]/15 text-[#D97870] border-[#D97870]/35'
+                  : 'bg-[#D8C3A5]/15 text-[#E9DDCA] border-[#D8C3A5]/35'
               }`}
             >
               <AlertTriangle className="h-5 w-5" />
             </div>
 
             <div className="flex-1">
-              <h3 className="text-base font-semibold text-white font-heading">
+              <h3
+                className="text-base font-semibold text-[#E9DDCA]"
+                style={{ fontFamily: 'var(--font-serif)' }}
+              >
                 {title}
               </h3>
-              <p className="mt-2 text-sm text-zinc-300 leading-relaxed">
+              <p className="mt-2 text-xs sm:text-sm text-[#8EA39D] leading-relaxed">
                 {message}
               </p>
             </div>
           </div>
 
-          <div className="mt-6 flex justify-end gap-3">
+          <div className="mt-6 flex justify-end gap-3 pt-4 border-t border-[#263D38]">
             <button
               type="button"
               onClick={onCancel}
               disabled={isLoading}
-              className="rounded-lg border border-zinc-700/60 bg-zinc-800/40 px-4 py-2 text-sm font-medium text-zinc-300 hover:bg-zinc-800 hover:text-white transition-colors disabled:opacity-50"
+              className="rounded-lg border border-[#263D38] bg-[#0B1D1F] px-4 py-2 text-xs sm:text-sm font-medium text-[#8EA39D] hover:bg-[#1B3633] hover:text-[#CFCAC0] transition-colors disabled:opacity-50 cursor-pointer"
             >
               {cancelLabel}
             </button>
@@ -89,10 +93,10 @@ export const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
               type="button"
               onClick={onConfirm}
               disabled={isLoading}
-              className={`rounded-lg px-4 py-2 text-sm font-semibold transition-colors disabled:opacity-50 ${
+              className={`rounded-lg px-4 py-2 text-xs sm:text-sm font-bold transition-colors disabled:opacity-50 cursor-pointer ${
                 isDestructive
-                  ? 'bg-rose-600 text-white hover:bg-rose-500 shadow-sm shadow-rose-900/40'
-                  : 'bg-emerald-500 text-slate-950 hover:bg-emerald-400'
+                  ? 'bg-[#D97870] text-[#091719] hover:bg-[#e38c85]'
+                  : 'bg-[#D8C3A5] text-[#091719] hover:bg-[#E9DDCA]'
               }`}
             >
               {isLoading ? 'Processing...' : confirmLabel}

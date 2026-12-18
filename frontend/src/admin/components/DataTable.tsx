@@ -49,12 +49,12 @@ export function DataTable<T extends { id?: string | number }>({
   const totalPages = total ? Math.max(1, Math.ceil(total / pageSize)) : 1;
 
   return (
-    <div className="flex flex-col rounded-xl border border-zinc-800/90 bg-[#131720] overflow-hidden shadow-sm">
+    <div className="flex flex-col rounded-xl border border-[#263D38] bg-[#122526] overflow-hidden shadow-sm">
       {/* Table Container with Horizontal Scroll for Mobile */}
       <div className="overflow-x-auto min-w-full">
-        <table className="w-full text-left text-sm text-zinc-200">
+        <table className="w-full text-left text-sm text-[#CFCAC0]">
           {/* Sticky Header */}
-          <thead className="sticky top-0 z-10 border-b border-zinc-800 bg-[#181D27] text-[11px] uppercase tracking-wider text-zinc-400 font-semibold">
+          <thead className="sticky top-0 z-10 border-b border-[#263D38] bg-[#0B1D1F] text-[11px] uppercase tracking-[0.08em] text-[#8EA39D] font-semibold">
             <tr>
               {columns.map((col, idx) => {
                 const isSortable = Boolean(col.sortKey && onSort);
@@ -69,16 +69,16 @@ export function DataTable<T extends { id?: string | number }>({
                       <button
                         type="button"
                         onClick={() => onSort && col.sortKey && onSort(col.sortKey)}
-                        className={`inline-flex items-center gap-1.5 uppercase tracking-wider hover:text-zinc-100 transition-colors cursor-pointer ${
-                          isSorted ? 'text-emerald-400' : 'text-zinc-400'
+                        className={`inline-flex items-center gap-1.5 uppercase tracking-[0.08em] hover:text-[#CFCAC0] transition-colors cursor-pointer ${
+                          isSorted ? 'text-[#E9DDCA]' : 'text-[#8EA39D]'
                         }`}
                       >
                         <span>{col.header}</span>
                         {isSorted ? (
                           sortDir === 'asc' ? (
-                            <ArrowUp className="h-3 w-3" />
+                            <ArrowUp className="h-3 w-3 text-[#D8C3A5]" />
                           ) : (
-                            <ArrowDown className="h-3 w-3" />
+                            <ArrowDown className="h-3 w-3 text-[#D8C3A5]" />
                           )
                         ) : (
                           <ArrowUpDown className="h-3 w-3 opacity-50" />
@@ -93,58 +93,55 @@ export function DataTable<T extends { id?: string | number }>({
             </tr>
           </thead>
 
-          <tbody className="divide-y divide-zinc-800/70">
+          <tbody className="divide-y divide-[#263D38]">
             {isLoading ? (
-              // Loading Skeleton Rows
               Array.from({ length: 5 }).map((_, rIdx) => (
                 <tr key={rIdx} className="h-14 animate-pulse">
                   {columns.map((_, cIdx) => (
                     <td key={cIdx} className="px-4 py-3">
                       <div className="space-y-1.5">
-                        <div className="h-3.5 bg-zinc-800 rounded w-3/4" />
-                        {cIdx === 1 && <div className="h-2.5 bg-zinc-800/60 rounded w-1/2" />}
+                        <div className="h-3.5 bg-[#1B3633] rounded w-3/4" />
+                        {cIdx === 1 && <div className="h-2.5 bg-[#172D2C] rounded w-1/2" />}
                       </div>
                     </td>
                   ))}
                 </tr>
               ))
             ) : data.length === 0 ? (
-              // Empty State
               <tr>
                 <td
                   colSpan={columns.length}
-                  className="px-4 py-14 text-center text-zinc-400"
+                  className="px-4 py-14 text-center text-[#8EA39D]"
                 >
-                  <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full border border-zinc-800 bg-zinc-900 text-zinc-400">
+                  <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full border border-[#263D38] bg-[#0B1D1F] text-[#D8C3A5]">
                     <Inbox className="h-5 w-5" />
                   </div>
-                  <p className="text-sm font-semibold text-zinc-100">{emptyMessage}</p>
-                  <p className="mt-1 text-xs text-zinc-500 max-w-sm mx-auto">{emptyDescription}</p>
+                  <p className="text-sm font-semibold text-[#CFCAC0]">{emptyMessage}</p>
+                  <p className="mt-1 text-xs text-[#BDA98C] max-w-sm mx-auto">{emptyDescription}</p>
                   {emptyAction && <div className="mt-4">{emptyAction}</div>}
                 </td>
               </tr>
             ) : (
-              // Data Rows
               data.map((row, rIdx) => (
                 <tr
                   key={row.id || rIdx}
                   onClick={() => onRowClick && onRowClick(row)}
-                  className={`h-13 transition-colors hover:bg-zinc-800/40 ${
+                  className={`h-13 transition-colors hover:bg-[#1B3633] ${
                     onRowClick ? 'cursor-pointer' : ''
                   }`}
                 >
                   {columns.map((col, cIdx) => (
                     <td
                       key={cIdx}
-                      className={`px-4 py-3 whitespace-nowrap text-xs sm:text-sm text-zinc-100 ${
+                      className={`px-4 py-3 whitespace-nowrap text-xs sm:text-sm text-[#CFCAC0] ${
                         col.className || ''
                       }`}
                     >
                       {col.cell
                         ? col.cell(row)
                         : col.accessorKey
-                        ? (row[col.accessorKey] as unknown as React.ReactNode)
-                        : null}
+                          ? (row[col.accessorKey] as unknown as React.ReactNode)
+                          : null}
                     </td>
                   ))}
                 </tr>
@@ -156,20 +153,20 @@ export function DataTable<T extends { id?: string | number }>({
 
       {/* Pagination Footer */}
       {total !== undefined && onPageChange && (
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-3 border-t border-zinc-800 bg-[#181D27] px-4 py-3 text-xs text-zinc-400">
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-3 border-t border-[#263D38] bg-[#0B1D1F] px-4 py-3 text-xs text-[#8EA39D]">
           <div className="flex flex-wrap items-center justify-center sm:justify-start gap-3 sm:gap-4">
             <div>
               {total > 0 ? (
                 <>
                   Showing{' '}
-                  <span className="font-semibold text-zinc-100">
+                  <span className="font-semibold text-[#CFCAC0] tabular-nums">
                     {(page - 1) * pageSize + 1}
                   </span>{' '}
                   to{' '}
-                  <span className="font-semibold text-zinc-100">
+                  <span className="font-semibold text-[#CFCAC0] tabular-nums">
                     {Math.min(page * pageSize, total)}
                   </span>{' '}
-                  of <span className="font-semibold text-zinc-100">{total}</span> entries
+                  of <span className="font-semibold text-[#E9DDCA] tabular-nums">{total}</span> entries
                 </>
               ) : (
                 '0 entries'
@@ -177,16 +174,16 @@ export function DataTable<T extends { id?: string | number }>({
             </div>
 
             {onPageSizeChange && (
-              <div className="flex items-center gap-1.5 border-l border-zinc-800 pl-4">
-                <span className="text-zinc-500">Rows:</span>
+              <div className="flex items-center gap-1.5 border-l border-[#263D38] pl-4">
+                <span className="text-[#BDA98C]">Rows:</span>
                 <select
                   value={pageSize}
                   onChange={(e) => onPageSizeChange(Number(e.target.value))}
                   aria-label="Rows per page"
-                  className="rounded-md border border-zinc-700 bg-[#131720] px-2 py-1 text-xs text-zinc-200 focus:border-emerald-500 focus:outline-none cursor-pointer"
+                  className="rounded-md border border-[#263D38] bg-[#122526] px-2 py-1 text-xs text-[#CFCAC0] focus:border-[#D8C3A5] focus:outline-none cursor-pointer"
                 >
                   {pageSizeOptions.map((opt) => (
-                    <option key={opt} value={opt} className="bg-[#131720]">
+                    <option key={opt} value={opt} className="bg-[#122526]">
                       {opt}
                     </option>
                   ))}
@@ -200,21 +197,22 @@ export function DataTable<T extends { id?: string | number }>({
               type="button"
               onClick={() => onPageChange(page - 1)}
               disabled={page <= 1 || isLoading}
-              className="inline-flex items-center gap-1 rounded-md border border-zinc-700 bg-zinc-800/60 px-2.5 py-1 text-xs font-medium text-zinc-300 hover:bg-zinc-700 hover:text-white transition-colors disabled:opacity-40 cursor-pointer"
+              className="inline-flex items-center gap-1 rounded-md border border-[#263D38] bg-[#122526] px-2.5 py-1 text-xs font-medium text-[#8EA39D] hover:border-[#D8C3A5]/50 hover:text-[#CFCAC0] transition-colors disabled:opacity-40 cursor-pointer"
             >
               <ChevronLeft className="h-3.5 w-3.5" />
               <span>Prev</span>
             </button>
 
-            <span className="px-2 text-zinc-400">
-              Page {page} of {totalPages}
+            <span className="px-2 text-[#8EA39D] tabular-nums">
+              Page <strong className="text-[#CFCAC0]">{page}</strong> of{' '}
+              <strong className="text-[#CFCAC0]">{totalPages}</strong>
             </span>
 
             <button
               type="button"
               onClick={() => onPageChange(page + 1)}
               disabled={page >= totalPages || isLoading}
-              className="inline-flex items-center gap-1 rounded-md border border-zinc-700 bg-zinc-800/60 px-2.5 py-1 text-xs font-medium text-zinc-300 hover:bg-zinc-700 hover:text-white transition-colors disabled:opacity-40 cursor-pointer"
+              className="inline-flex items-center gap-1 rounded-md border border-[#263D38] bg-[#122526] px-2.5 py-1 text-xs font-medium text-[#8EA39D] hover:border-[#D8C3A5]/50 hover:text-[#CFCAC0] transition-colors disabled:opacity-40 cursor-pointer"
             >
               <span>Next</span>
               <ChevronRight className="h-3.5 w-3.5" />

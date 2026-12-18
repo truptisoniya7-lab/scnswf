@@ -29,22 +29,22 @@ export default function AdminLayout() {
     return () => window.removeEventListener('adminDataChanged', handler);
   }, [refreshPendingCount]);
 
-  // Compute page title from path
   const getPageTitle = (path: string): string => {
     if (path === '/admin' || path === '/admin/') return 'Dashboard Overview';
-    if (path.startsWith('/admin/users')) return 'User Accounts';
-    if (path.startsWith('/admin/applications')) return 'Volunteer & Internship Applications';
+    if (path.startsWith('/admin/users')) return 'User Management';
+    if (path.startsWith('/admin/applications')) return 'Applications Review';
     if (path.startsWith('/admin/donations')) return 'Donations & Receipts';
     if (path.startsWith('/admin/content')) return 'Website Content Management';
-    if (path.startsWith('/admin/audit')) return 'Security Audit Trail';
+    if (path.startsWith('/admin/audit')) return 'Security Audit Logs';
     if (path.startsWith('/admin/settings')) return 'System Settings';
     return 'Admin Console';
   };
 
   const currentTitle = getPageTitle(location.pathname);
+  const isDonationsRoute = location.pathname.startsWith('/admin/donations');
 
   return (
-    <div className="min-h-screen bg-[#090B0F] text-zinc-100 flex overflow-x-clip font-sans antialiased selection:bg-emerald-500 selection:text-slate-950">
+    <div className="admin-shell min-h-screen bg-[#091719] text-[#CFCAC0] flex overflow-x-clip font-sans antialiased selection:bg-[#D8C3A5] selection:text-[#091719]">
       {/* Sidebar */}
       <AdminSidebar
         isCollapsed={isCollapsed}
@@ -66,7 +66,13 @@ export default function AdminLayout() {
           pendingCount={pendingCount}
         />
 
-        <main className="flex-1 p-4 sm:p-6 md:p-8 max-w-7xl w-full mx-auto">
+        <main
+          className={`bg-[#0A191A] flex-1 w-full mx-auto ${
+            isDonationsRoute
+              ? 'p-3 sm:p-5 lg:p-6 max-w-[1680px]'
+              : 'p-4 sm:p-6 md:p-8 max-w-7xl'
+          }`}
+        >
           <Outlet />
         </main>
       </div>

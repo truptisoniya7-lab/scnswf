@@ -157,6 +157,7 @@ class UnifiedStore {
         state.partnershipRequests = state.partnershipRequests || [];
         state.contactMessages = state.contactMessages || [];
         state.donations = state.donations || [];
+        state.campaigns = state.campaigns && state.campaigns.length > 0 ? state.campaigns : initial.campaigns;
         state.donationTransactions = state.donationTransactions || [];
 
         if (this.purgeTestFixtures(state, false)) {
@@ -223,6 +224,9 @@ class UnifiedStore {
           ...this.data,
           ...remoteState,
         };
+        if (!this.data.campaigns || this.data.campaigns.length === 0) {
+          this.data.campaigns = getInitialSeedData().campaigns;
+        }
         this.ensureDefaultAdmin(this.data);
         this.isFirestoreSynced = true;
         this.purgeTestFixtures(this.data, true);

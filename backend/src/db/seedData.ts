@@ -16,6 +16,7 @@ import {
   VolunteerApplication,
   ContactMessage,
   Donation,
+  Campaign,
   NewsletterSubscriber,
   AuditLog,
 } from '../types';
@@ -39,6 +40,7 @@ export interface DatabaseState {
   partnershipRequests: any[];
   contactMessages: ContactMessage[];
   donations: Donation[];
+  campaigns: Campaign[];
   donationTransactions: any[];
   documents: DocumentItem[];
   annualReports: AnnualReport[];
@@ -394,6 +396,24 @@ export const getInitialSeedData = (): DatabaseState => {
     },
   ];
 
+  const campaigns: Campaign[] = [
+    {
+      id: 'cmp11111-1111-1111-1111-111111111111',
+      title: 'Together, We Can Build a Better Tomorrow.',
+      description:
+        'SCNSWF Annual Healthcare, Education & Rural Relief Drive supporting mobile clinics, school kits, nutrition support, and women self-help groups across Odisha.',
+      category: 'Healthcare',
+      target_amount: 500000,
+      currency: 'INR',
+      start_date: '2026-10-01T00:00:00.000Z',
+      end_date: '2027-03-31T23:59:59.000Z',
+      status: 'active',
+      is_featured: true,
+      created_at: new Date('2026-10-01T00:00:00.000Z').toISOString(),
+      updated_at: new Date('2026-10-01T00:00:00.000Z').toISOString(),
+    },
+  ];
+
   return {
     users: [
       {
@@ -436,6 +456,7 @@ export const getInitialSeedData = (): DatabaseState => {
     partnershipRequests: [],
     contactMessages: [],
     donations: [],
+    campaigns,
     donationTransactions: [],
     documents,
     annualReports,

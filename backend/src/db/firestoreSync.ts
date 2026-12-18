@@ -19,6 +19,7 @@ export const FIRESTORE_COLLECTIONS: { key: FirestoreCollectionKey; name: string 
   { key: 'partnershipRequests', name: 'partnershipRequests' },
   { key: 'contactMessages', name: 'contactMessages' },
   { key: 'donations', name: 'donations' },
+  { key: 'campaigns', name: 'campaigns' },
   { key: 'donationTransactions', name: 'donationTransactions' },
   { key: 'documents', name: 'documents' },
   { key: 'annualReports', name: 'annualReports' },

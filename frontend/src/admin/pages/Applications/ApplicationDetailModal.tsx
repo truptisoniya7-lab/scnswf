@@ -74,7 +74,6 @@ export const ApplicationDetailModal: React.FC<ApplicationDetailModalProps> = ({
     window.dispatchEvent(new Event('adminDataChanged'));
   };
 
-  // Add internal note
   const handleAddNote = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!newNote.trim()) return;
@@ -91,7 +90,6 @@ export const ApplicationDetailModal: React.FC<ApplicationDetailModalProps> = ({
     }
   };
 
-  // Assign reviewer
   const handleAssignReviewer = async (reviewerEmail: string) => {
     if (!reviewerEmail) return;
     const staffMember = staffList.find((s) => s.email === reviewerEmail);
@@ -110,7 +108,6 @@ export const ApplicationDetailModal: React.FC<ApplicationDetailModalProps> = ({
     }
   };
 
-  // Change status action
   const handleStatusChange = (status: 'approved' | 'rejected' | 'under_review') => {
     if (status === 'rejected' && !showRejectInput) {
       setShowRejectInput(true);
@@ -161,7 +158,7 @@ export const ApplicationDetailModal: React.FC<ApplicationDetailModalProps> = ({
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 bg-black/65 backdrop-blur-xs"
+            className="fixed inset-0 bg-black/75 backdrop-blur-sm"
             onClick={onClose}
           />
 
@@ -172,29 +169,32 @@ export const ApplicationDetailModal: React.FC<ApplicationDetailModalProps> = ({
               animate={{ x: 0 }}
               exit={{ x: '100%' }}
               transition={{ type: 'spring', damping: 28, stiffness: 260 }}
-              className="w-screen max-w-lg bg-[#131720] border-l border-zinc-800 shadow-2xl flex flex-col text-zinc-100"
+              className="w-screen max-w-lg bg-[#122526] border-l border-[#263D38] shadow-2xl flex flex-col text-[#CFCAC0]"
             >
               {/* Drawer Header */}
-              <div className="flex items-start justify-between px-6 py-4 border-b border-zinc-800 bg-[#0E1117]">
+              <div className="flex items-start justify-between px-6 py-4 border-b border-[#263D38] bg-[#0B1D1F]">
                 <div className="space-y-1.5 pr-4">
                   <div className="flex flex-wrap items-center gap-2">
-                    <h3 className="text-base font-bold text-white font-heading">
+                    <h3
+                      className="text-base font-bold text-[#E9DDCA]"
+                      style={{ fontFamily: 'var(--font-serif)' }}
+                    >
                       {liveApp.applicantName}
                     </h3>
-                    <span className="inline-flex items-center rounded-full border border-white/10 bg-white/[0.06] px-2.5 py-0.5 text-[11px] font-medium capitalize text-zinc-200">
+                    <span className="inline-flex items-center rounded-full border border-[#263D38] bg-[#172D2C] px-2.5 py-0.5 text-[11px] font-medium capitalize text-[#E9DDCA]">
                       {liveApp.type}
                     </span>
                     {liveApp.isDuplicate && (
-                      <span className="inline-flex items-center gap-1 rounded-full border border-amber-500/35 bg-amber-500/15 px-2 py-0.5 text-[10px] font-semibold text-amber-300">
+                      <span className="inline-flex items-center gap-1 rounded-full border border-[#E9DDCA]/35 bg-[#E9DDCA]/12 px-2 py-0.5 text-[10px] font-semibold text-[#E9DDCA]">
                         <AlertTriangle className="h-3 w-3" /> Duplicate
                       </span>
                     )}
                   </div>
-                  <div className="flex items-center gap-2.5 text-xs text-zinc-400">
+                  <div className="flex items-center gap-2.5 text-xs text-[#8EA39D]">
                     <StatusPill status={liveApp.status} size="sm" />
                     <span className="inline-flex items-center gap-1" title={new Date(liveApp.submittedAt).toLocaleString()}>
-                      <Calendar className="h-3 w-3 text-zinc-500" />
-                      {new Date(liveApp.submittedAt).toLocaleDateString()}
+                      <Calendar className="h-3 w-3 text-[#D8C3A5]" />
+                      {new Date(liveApp.submittedAt).toLocaleDateString('en-IN')}
                     </span>
                   </div>
                 </div>
@@ -203,7 +203,7 @@ export const ApplicationDetailModal: React.FC<ApplicationDetailModalProps> = ({
                   type="button"
                   onClick={onClose}
                   aria-label="Close drawer"
-                  className="rounded-lg p-1.5 text-zinc-400 hover:text-white hover:bg-white/[0.06] transition-colors cursor-pointer"
+                  className="rounded-lg p-1.5 text-[#8EA39D] hover:text-[#CFCAC0] hover:bg-[#1B3633] transition-colors cursor-pointer"
                 >
                   <X className="h-5 w-5" />
                 </button>
@@ -212,22 +212,20 @@ export const ApplicationDetailModal: React.FC<ApplicationDetailModalProps> = ({
               {/* Drawer Body */}
               <div className="flex-1 overflow-y-auto p-6 space-y-6 text-xs">
                 {/* Contact & Reviewer Card */}
-                <div className="rounded-xl border border-zinc-800 bg-[#0E1117] p-4 space-y-3">
-                  <div className="flex items-center justify-between gap-2">
-                    <div className="flex items-center gap-2.5 min-w-0">
-                      <Mail className="h-4 w-4 text-zinc-400 shrink-0" />
-                      <span className="text-zinc-100 truncate">{liveApp.email}</span>
-                    </div>
+                <div className="rounded-xl border border-[#263D38] bg-[#091719] p-4 space-y-3">
+                  <div className="flex items-center gap-2.5 min-w-0">
+                    <Mail className="h-4 w-4 text-[#D8C3A5] shrink-0" />
+                    <span className="text-[#CFCAC0] truncate">{liveApp.email}</span>
                   </div>
                   <div className="flex items-center gap-2.5">
-                    <Phone className="h-4 w-4 text-zinc-400 shrink-0" />
-                    <span className="text-zinc-200">{liveApp.phone || 'No phone provided'}</span>
+                    <Phone className="h-4 w-4 text-[#D8C3A5] shrink-0" />
+                    <span className="text-[#CFCAC0]">{liveApp.phone || 'No phone provided'}</span>
                   </div>
 
                   {/* Assign Reviewer Selector */}
-                  <div className="pt-2 border-t border-zinc-800 flex items-center justify-between gap-3">
-                    <div className="flex items-center gap-2 text-zinc-400">
-                      <UserCheck className="h-4 w-4 shrink-0" />
+                  <div className="pt-2 border-t border-[#263D38] flex items-center justify-between gap-3">
+                    <div className="flex items-center gap-2 text-[#8EA39D]">
+                      <UserCheck className="h-4 w-4 text-[#D8C3A5] shrink-0" />
                       <span className="font-medium">Reviewer</span>
                     </div>
                     <select
@@ -235,20 +233,20 @@ export const ApplicationDetailModal: React.FC<ApplicationDetailModalProps> = ({
                       disabled={isAssigning}
                       onChange={(e) => handleAssignReviewer(e.target.value)}
                       aria-label="Assign reviewer"
-                      className="rounded-lg border border-zinc-700 bg-[#131720] px-2.5 py-1.5 text-xs text-zinc-100 focus:border-emerald-500 focus:outline-none cursor-pointer disabled:opacity-50"
+                      className="rounded-lg border border-[#263D38] bg-[#122526] px-2.5 py-1.5 text-xs text-[#CFCAC0] focus:border-[#D8C3A5] focus:outline-none cursor-pointer disabled:opacity-50"
                     >
                       <option value="">Unassigned</option>
                       {staffList.map((s) => {
                         const name = `${s.firstName || ''} ${s.lastName || ''}`.trim() || s.name || s.email;
                         return (
-                          <option key={s.id} value={s.email} className="bg-[#131720]">
+                          <option key={s.id} value={s.email} className="bg-[#122526]">
                             {name} ({s.email})
                           </option>
                         );
                       })}
                       {liveApp.reviewerId &&
                         !staffList.some((s) => s.email === liveApp.reviewerId) && (
-                          <option value={liveApp.reviewerId} className="bg-[#131720]">
+                          <option value={liveApp.reviewerId} className="bg-[#122526]">
                             {liveApp.reviewerName || liveApp.reviewerId}
                           </option>
                         )}
@@ -258,22 +256,22 @@ export const ApplicationDetailModal: React.FC<ApplicationDetailModalProps> = ({
 
                 {/* Submitted Answers / Details */}
                 <div className="space-y-2.5">
-                  <h4 className="text-[11px] font-semibold text-zinc-400 uppercase tracking-wider">
+                  <h4 className="text-[11px] font-semibold text-[#8EA39D] uppercase tracking-wider">
                     Applicant Answers
                   </h4>
-                  <div className="rounded-xl border border-zinc-800 bg-[#0E1117] p-4 space-y-3">
+                  <div className="rounded-xl border border-[#263D38] bg-[#091719] p-4 space-y-3">
                     {Object.entries(liveApp.details || {}).map(([key, val]) => (
-                      <div key={key} className="border-b border-zinc-800/80 pb-2.5 last:border-0 last:pb-0">
-                        <div className="text-[10px] text-zinc-500 uppercase font-semibold tracking-wider">
+                      <div key={key} className="border-b border-[#263D38] pb-2.5 last:border-0 last:pb-0">
+                        <div className="text-[10px] text-[#BDA98C] uppercase font-semibold tracking-wider">
                           {key.replace(/_/g, ' ')}
                         </div>
-                        <div className="text-zinc-100 mt-1 whitespace-pre-wrap leading-relaxed">
+                        <div className="text-[#CFCAC0] mt-1 whitespace-pre-wrap leading-relaxed">
                           {typeof val === 'string' && val.startsWith('http') && val.includes('resume') ? (
                             <a
                               href={val}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1.5 text-emerald-400 hover:underline font-medium"
+                              className="inline-flex items-center gap-1.5 text-[#E9DDCA] hover:underline font-medium"
                             >
                               <Download className="h-3.5 w-3.5" /> View Resume
                             </a>
@@ -288,38 +286,38 @@ export const ApplicationDetailModal: React.FC<ApplicationDetailModalProps> = ({
 
                 {/* Timeline / Status Audit Trail */}
                 <div className="space-y-2.5">
-                  <h4 className="text-[11px] font-semibold text-zinc-400 uppercase tracking-wider flex items-center gap-1.5">
-                    <Clock className="h-3.5 w-3.5" /> Status Timeline
+                  <h4 className="text-[11px] font-semibold text-[#8EA39D] uppercase tracking-wider flex items-center gap-1.5">
+                    <Clock className="h-3.5 w-3.5 text-[#D8C3A5]" /> Status Timeline
                   </h4>
-                  <div className="rounded-xl border border-zinc-800 bg-[#0E1117] p-4">
-                    <ol className="relative border-l border-zinc-700 ml-2 space-y-4">
+                  <div className="rounded-xl border border-[#263D38] bg-[#091719] p-4">
+                    <ol className="relative border-l border-[#263D38] ml-2 space-y-4">
                       {timeline.map((h, i) => (
                         <li key={i} className="ml-4">
                           <span
-                            className={`absolute -left-1.5 mt-1 h-3 w-3 rounded-full border border-[#0E1117] ${
+                            className={`absolute -left-1.5 mt-1 h-3 w-3 rounded-full border border-[#091719] ${
                               h.status === 'approved'
-                                ? 'bg-emerald-400'
+                                ? 'bg-[#D8C3A5]'
                                 : h.status === 'rejected'
-                                ? 'bg-rose-400'
-                                : 'bg-amber-400'
+                                  ? 'bg-[#D97870]'
+                                  : 'bg-[#E9DDCA]'
                             }`}
                           />
                           <div className="flex items-center justify-between gap-2">
-                            <span className="font-semibold capitalize text-zinc-100">
+                            <span className="font-semibold capitalize text-[#CFCAC0]">
                               {h.status.replace(/_/g, ' ')}
                             </span>
                             <span
-                              className="text-[10px] text-zinc-500"
+                              className="text-[10px] text-[#BDA98C]"
                               title={new Date(h.at).toLocaleString()}
                             >
                               {new Date(h.at).toLocaleString()}
                             </span>
                           </div>
-                          <div className="text-[11px] text-zinc-400 mt-0.5">
+                          <div className="text-[11px] text-[#8EA39D] mt-0.5">
                             by {h.changedBy}
                           </div>
                           {h.reason && (
-                            <div className="mt-1 rounded-md bg-white/[0.03] border border-white/[0.06] px-2.5 py-1.5 text-[11px] text-zinc-300">
+                            <div className="mt-1 rounded-md bg-[#122526] border border-[#263D38] px-2.5 py-1.5 text-[11px] text-[#CFCAC0]">
                               {h.reason}
                             </div>
                           )}
@@ -331,8 +329,8 @@ export const ApplicationDetailModal: React.FC<ApplicationDetailModalProps> = ({
 
                 {/* Internal Reviewer Notes */}
                 <div className="space-y-2.5">
-                  <h4 className="text-[11px] font-semibold text-zinc-400 uppercase tracking-wider flex items-center gap-1.5">
-                    <MessageSquare className="h-3.5 w-3.5" /> Internal Notes ({liveApp.notes?.length || 0})
+                  <h4 className="text-[11px] font-semibold text-[#8EA39D] uppercase tracking-wider flex items-center gap-1.5">
+                    <MessageSquare className="h-3.5 w-3.5 text-[#D8C3A5]" /> Internal Notes ({liveApp.notes?.length || 0})
                   </h4>
 
                   <div className="space-y-2 max-h-44 overflow-y-auto">
@@ -340,19 +338,19 @@ export const ApplicationDetailModal: React.FC<ApplicationDetailModalProps> = ({
                       liveApp.notes.map((n) => (
                         <div
                           key={n.id}
-                          className="rounded-lg border border-zinc-800 bg-[#0E1117] p-3"
+                          className="rounded-lg border border-[#263D38] bg-[#091719] p-3"
                         >
-                          <div className="flex justify-between text-[10px] text-zinc-400 mb-1">
-                            <span className="font-semibold text-zinc-200">
+                          <div className="flex justify-between text-[10px] text-[#8EA39D] mb-1">
+                            <span className="font-semibold text-[#E9DDCA]">
                               {n.authorName}
                             </span>
                             <span>{new Date(n.createdAt).toLocaleString()}</span>
                           </div>
-                          <p className="text-zinc-200 text-xs">{n.text}</p>
+                          <p className="text-[#CFCAC0] text-xs">{n.text}</p>
                         </div>
                       ))
                     ) : (
-                      <p className="text-zinc-500 italic">No internal notes yet.</p>
+                      <p className="text-[#BDA98C] italic">No internal notes yet.</p>
                     )}
                   </div>
 
@@ -363,12 +361,12 @@ export const ApplicationDetailModal: React.FC<ApplicationDetailModalProps> = ({
                       value={newNote}
                       onChange={(e) => setNewNote(e.target.value)}
                       placeholder="Write a reviewer note..."
-                      className="flex-1 rounded-lg border border-zinc-700 bg-[#0E1117] px-3 py-2 text-xs text-zinc-100 placeholder-zinc-500 focus:border-emerald-500 focus:outline-none"
+                      className="flex-1 rounded-lg border border-[#263D38] bg-[#091719] px-3 py-2 text-xs text-[#CFCAC0] placeholder-[#BDA98C] focus:border-[#D8C3A5] focus:outline-none"
                     />
                     <button
                       type="submit"
                       disabled={isSubmittingNote || !newNote.trim()}
-                      className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-500 px-3 py-2 text-xs font-bold text-slate-950 hover:bg-emerald-400 transition-colors disabled:opacity-40 cursor-pointer"
+                      className="inline-flex items-center gap-1.5 rounded-lg bg-[#D8C3A5] px-3 py-2 text-xs font-bold text-[#091719] hover:bg-[#E9DDCA] transition-colors disabled:opacity-40 cursor-pointer"
                     >
                       <Send className="h-3.5 w-3.5" />
                       <span>Post</span>
@@ -376,10 +374,10 @@ export const ApplicationDetailModal: React.FC<ApplicationDetailModalProps> = ({
                   </form>
                 </div>
 
-                {/* Rejection reason box if rejecting */}
+                {/* Rejection reason box */}
                 {showRejectInput && (
-                  <div className="p-4 rounded-xl border border-rose-500/30 bg-rose-500/10 space-y-2.5">
-                    <label className="text-xs font-semibold text-rose-200 block">
+                  <div className="p-4 rounded-xl border border-[#D97870]/35 bg-[#D97870]/10 space-y-2.5">
+                    <label className="text-xs font-semibold text-[#CFCAC0] block">
                       Reason for rejection (optional, included in email if provided):
                     </label>
                     <textarea
@@ -387,20 +385,20 @@ export const ApplicationDetailModal: React.FC<ApplicationDetailModalProps> = ({
                       value={rejectReason}
                       onChange={(e) => setRejectReason(e.target.value)}
                       placeholder="e.g. Positions for this session have been filled..."
-                      className="w-full rounded-lg border border-rose-500/30 bg-[#0E1117] p-2.5 text-xs text-zinc-100 focus:border-rose-400 focus:outline-none"
+                      className="w-full rounded-lg border border-[#D97870]/35 bg-[#091719] p-2.5 text-xs text-[#CFCAC0] placeholder-[#BDA98C] focus:border-[#D97870] focus:outline-none"
                     />
                     <div className="flex justify-end gap-2">
                       <button
                         type="button"
                         onClick={() => setShowRejectInput(false)}
-                        className="px-3 py-1.5 text-xs font-medium text-zinc-300 hover:text-white cursor-pointer"
+                        className="px-3 py-1.5 text-xs font-medium text-[#8EA39D] hover:text-[#CFCAC0] cursor-pointer"
                       >
                         Cancel
                       </button>
                       <button
                         type="button"
                         onClick={() => handleStatusChange('rejected')}
-                        className="rounded-lg bg-rose-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-rose-500 cursor-pointer"
+                        className="rounded-lg bg-[#D97870] px-3 py-1.5 text-xs font-bold text-[#091719] hover:bg-[#e38c85] cursor-pointer"
                       >
                         Confirm Rejection
                       </button>
@@ -411,11 +409,11 @@ export const ApplicationDetailModal: React.FC<ApplicationDetailModalProps> = ({
 
               {/* Sticky Footer Action Buttons */}
               {!showRejectInput && (
-                <div className="p-4 border-t border-zinc-800 bg-[#0E1117] flex items-center justify-between gap-2">
+                <div className="p-4 border-t border-[#263D38] bg-[#0B1D1F] flex items-center justify-between gap-2">
                   <button
                     type="button"
                     onClick={() => handleStatusChange('under_review')}
-                    className="rounded-lg border border-white/10 bg-white/[0.04] px-3 py-2 text-xs font-medium text-zinc-200 hover:bg-white/[0.08] transition-colors cursor-pointer"
+                    className="rounded-lg border border-[#263D38] bg-[#122526] px-3 py-2 text-xs font-medium text-[#CFCAC0] hover:border-[#D8C3A5]/55 hover:bg-[#1B3633] transition-colors cursor-pointer"
                   >
                     Mark Under Review
                   </button>
@@ -424,7 +422,7 @@ export const ApplicationDetailModal: React.FC<ApplicationDetailModalProps> = ({
                     <button
                       type="button"
                       onClick={() => handleStatusChange('rejected')}
-                      className="inline-flex items-center gap-1.5 rounded-lg border border-rose-500/30 bg-rose-500/10 px-3.5 py-2 text-xs font-semibold text-rose-300 hover:bg-rose-500/20 transition-colors cursor-pointer"
+                      className="inline-flex items-center gap-1.5 rounded-lg border border-[#D97870]/35 bg-[#D97870]/12 px-3.5 py-2 text-xs font-semibold text-[#D97870] hover:bg-[#D97870]/22 transition-colors cursor-pointer"
                     >
                       <XCircle className="h-4 w-4" /> Reject
                     </button>
@@ -432,7 +430,7 @@ export const ApplicationDetailModal: React.FC<ApplicationDetailModalProps> = ({
                     <button
                       type="button"
                       onClick={() => handleStatusChange('approved')}
-                      className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-500 px-4 py-2 text-xs font-bold text-slate-950 hover:bg-emerald-400 transition-colors cursor-pointer"
+                      className="inline-flex items-center gap-1.5 rounded-lg bg-[#D8C3A5] px-4 py-2 text-xs font-bold text-[#091719] hover:opacity-90 transition-opacity cursor-pointer"
                     >
                       <CheckCircle className="h-4 w-4" /> Approve
                     </button>

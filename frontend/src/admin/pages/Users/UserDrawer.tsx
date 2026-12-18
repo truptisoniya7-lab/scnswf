@@ -34,7 +34,6 @@ export const UserDrawer: React.FC<UserDrawerProps> = ({
   const [details, setDetails] = useState<{ linkedApplications?: any; linkedDonations?: any[] } | null>(null);
   const [isLoadingDetails, setIsLoadingDetails] = useState(false);
 
-  // Confirmation dialog state
   const [confirmDialog, setConfirmDialog] = useState<{
     isOpen: boolean;
     title: string;
@@ -49,7 +48,6 @@ export const UserDrawer: React.FC<UserDrawerProps> = ({
     isDestructive: false,
   });
 
-  // Fetch full details when drawer opens
   React.useEffect(() => {
     if (user && isOpen) {
       setIsLoadingDetails(true);
@@ -68,7 +66,6 @@ export const UserDrawer: React.FC<UserDrawerProps> = ({
   const fullName = user.name || `${user.firstName || ''} ${user.lastName || ''}`.trim() || 'Supporter';
   const isSuspended = user.status === 'suspended';
 
-  // Suspend / Reactivate action
   const handleToggleSuspend = () => {
     setConfirmDialog({
       isOpen: true,
@@ -90,7 +87,6 @@ export const UserDrawer: React.FC<UserDrawerProps> = ({
     });
   };
 
-  // Change System Role action (Superadmin)
   const handleChangeRole = (newRole: 'user' | 'staff' | 'superadmin') => {
     setConfirmDialog({
       isOpen: true,
@@ -106,7 +102,6 @@ export const UserDrawer: React.FC<UserDrawerProps> = ({
     });
   };
 
-  // Delete User action (Superadmin)
   const handleDeleteUser = () => {
     setConfirmDialog({
       isOpen: true,
@@ -131,7 +126,7 @@ export const UserDrawer: React.FC<UserDrawerProps> = ({
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 bg-black/60 backdrop-blur-sm"
+            className="fixed inset-0 bg-black/70 backdrop-blur-sm"
             onClick={onClose}
           />
 
@@ -142,45 +137,51 @@ export const UserDrawer: React.FC<UserDrawerProps> = ({
               animate={{ x: 0 }}
               exit={{ x: '100%' }}
               transition={{ type: 'spring', damping: 25, stiffness: 200 }}
-              className="w-screen max-w-md bg-[#131720] border-l border-zinc-800 shadow-2xl flex flex-col text-zinc-200"
+              className="w-screen max-w-md bg-[#122526] border-l border-[#263D38] shadow-2xl flex flex-col text-[#CFCAC0]"
             >
               {/* Header */}
-              <div className="flex items-center justify-between px-6 py-4 border-b border-zinc-800 bg-[#0E1117]">
+              <div className="flex items-center justify-between px-6 py-4 border-b border-[#263D38] bg-[#0B1D1F]">
                 <div>
-                  <h3 className="text-base font-bold text-white font-heading">
+                  <h3
+                    className="text-base font-bold text-[#E9DDCA]"
+                    style={{ fontFamily: 'var(--font-serif)' }}
+                  >
                     User Details
                   </h3>
-                  <p className="text-[11px] text-zinc-400">ID: {user.id}</p>
+                  <p className="text-[11px] font-mono text-[#8EA39D]">ID: {user.id}</p>
                 </div>
                 <button
+                  type="button"
                   onClick={onClose}
-                  className="rounded-lg p-1.5 text-zinc-400 hover:text-white hover:bg-zinc-800 transition-colors cursor-pointer"
+                  className="rounded-lg p-1.5 text-[#8EA39D] hover:text-[#CFCAC0] hover:bg-[#1B3633] transition-colors cursor-pointer"
                 >
                   <X className="h-5 w-5" />
                 </button>
               </div>
 
               {/* Tabs */}
-              <div className="flex border-b border-zinc-800 px-6 text-xs bg-[#0E1117]">
+              <div className="flex border-b border-[#263D38] px-6 text-xs bg-[#0B1D1F]">
                 <button
+                  type="button"
                   onClick={() => setActiveTab('profile')}
-                  className={`py-3 font-semibold border-b-2 mr-6 transition-colors ${
+                  className={`py-3 font-semibold border-b-2 mr-6 transition-colors cursor-pointer ${
                     activeTab === 'profile'
-                      ? 'border-emerald-400 text-emerald-300'
-                      : 'border-transparent text-zinc-400 hover:text-white'
+                      ? 'border-[#D8C3A5] text-[#E9DDCA]'
+                      : 'border-transparent text-[#8EA39D] hover:text-[#CFCAC0]'
                   }`}
                 >
-                  Profile & Role
+                  Profile &amp; Role
                 </button>
                 <button
+                  type="button"
                   onClick={() => setActiveTab('linked')}
-                  className={`py-3 font-semibold border-b-2 transition-colors ${
+                  className={`py-3 font-semibold border-b-2 transition-colors cursor-pointer ${
                     activeTab === 'linked'
-                      ? 'border-emerald-400 text-emerald-300'
-                      : 'border-transparent text-zinc-400 hover:text-white'
+                      ? 'border-[#D8C3A5] text-[#E9DDCA]'
+                      : 'border-transparent text-[#8EA39D] hover:text-[#CFCAC0]'
                   }`}
                 >
-                  Applications & Donations
+                  Applications &amp; Donations
                 </button>
               </div>
 
@@ -190,11 +191,14 @@ export const UserDrawer: React.FC<UserDrawerProps> = ({
                   <>
                     {/* User Avatar & Name */}
                     <div className="flex items-center gap-4">
-                      <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-zinc-800 border border-zinc-700 text-zinc-100 font-bold text-xl font-heading">
+                      <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-[#172D2C] border border-[#D8C3A5]/40 text-[#E9DDCA] font-bold text-xl">
                         {fullName[0].toUpperCase()}
                       </div>
                       <div>
-                        <h4 className="text-base font-bold text-white font-heading">
+                        <h4
+                          className="text-base font-bold text-[#E9DDCA]"
+                          style={{ fontFamily: 'var(--font-serif)' }}
+                        >
                           {fullName}
                         </h4>
                         <div className="flex items-center gap-2 mt-1">
@@ -205,42 +209,42 @@ export const UserDrawer: React.FC<UserDrawerProps> = ({
                     </div>
 
                     {/* Contact & Identity Cards */}
-                    <div className="rounded-xl border border-zinc-800 bg-[#0E1117] p-4 space-y-3">
+                    <div className="rounded-xl border border-[#263D38] bg-[#091719] p-4 space-y-3">
                       <div className="flex items-center gap-3">
-                        <Mail className="h-4 w-4 text-zinc-400 shrink-0" />
-                        <span className="text-zinc-200 truncate">{user.email}</span>
+                        <Mail className="h-4 w-4 text-[#D8C3A5] shrink-0" />
+                        <span className="text-[#CFCAC0] truncate">{user.email}</span>
                       </div>
                       <div className="flex items-center gap-3">
-                        <Phone className="h-4 w-4 text-zinc-400 shrink-0" />
-                        <span className="text-zinc-200">{user.phone || 'Not provided'}</span>
+                        <Phone className="h-4 w-4 text-[#D8C3A5] shrink-0" />
+                        <span className="text-[#CFCAC0]">{user.phone || 'Not provided'}</span>
                       </div>
                       <div className="flex items-center gap-3">
-                        <Calendar className="h-4 w-4 text-zinc-400 shrink-0" />
-                        <span className="text-zinc-400">
-                          Joined {new Date(user.createdAt).toLocaleDateString()}
+                        <Calendar className="h-4 w-4 text-[#D8C3A5] shrink-0" />
+                        <span className="text-[#8EA39D]">
+                          Joined {new Date(user.createdAt).toLocaleDateString('en-IN')}
                         </span>
                       </div>
                     </div>
 
                     {/* Role Specifications */}
                     <div className="space-y-3">
-                      <h5 className="text-[11px] font-semibold text-zinc-400 uppercase tracking-wider">
+                      <h5 className="text-[11px] font-semibold text-[#8EA39D] uppercase tracking-wider">
                         Role Assignments
                       </h5>
                       <div className="grid grid-cols-2 gap-3">
-                        <div className="rounded-lg border border-zinc-800 bg-[#0E1117] p-3">
-                          <div className="text-[10px] text-zinc-500 uppercase">
+                        <div className="rounded-lg border border-[#263D38] bg-[#091719] p-3">
+                          <div className="text-[10px] text-[#BDA98C] uppercase">
                             Registration Role
                           </div>
-                          <div className="font-semibold text-white capitalize mt-0.5">
+                          <div className="font-semibold text-[#CFCAC0] capitalize mt-0.5">
                             {user.registrationRole || user.role}
                           </div>
                         </div>
-                        <div className="rounded-lg border border-zinc-800 bg-[#0E1117] p-3">
-                          <div className="text-[10px] text-zinc-500 uppercase">
+                        <div className="rounded-lg border border-[#263D38] bg-[#091719] p-3">
+                          <div className="text-[10px] text-[#BDA98C] uppercase">
                             System Access
                           </div>
-                          <div className="font-semibold text-white capitalize mt-0.5">
+                          <div className="font-semibold text-[#E9DDCA] capitalize mt-0.5">
                             {user.systemRole || (user.role === 'super_admin' ? 'superadmin' : 'user')}
                           </div>
                         </div>
@@ -249,19 +253,20 @@ export const UserDrawer: React.FC<UserDrawerProps> = ({
 
                     {/* System Role Switcher (Superadmin Only) */}
                     {isSuperadmin && (
-                      <div className="space-y-2 pt-2 border-t border-zinc-800">
-                        <h5 className="text-xs font-semibold text-zinc-300">
+                      <div className="space-y-2 pt-3 border-t border-[#263D38]">
+                        <h5 className="text-xs font-semibold text-[#CFCAC0]">
                           Change System Role (Superadmin)
                         </h5>
                         <div className="flex gap-2">
                           {(['user', 'staff', 'superadmin'] as const).map((r) => (
                             <button
                               key={r}
+                              type="button"
                               onClick={() => handleChangeRole(r)}
                               className={`flex-1 rounded-md py-1.5 text-xs font-medium capitalize border transition-colors cursor-pointer ${
                                 user.systemRole === r
-                                  ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/40 font-semibold'
-                                  : 'bg-[#0E1117] text-zinc-400 border-zinc-800 hover:text-white'
+                                  ? 'bg-[#D8C3A5]/18 text-[#E9DDCA] border-[#D8C3A5]/45 font-semibold'
+                                  : 'bg-[#091719] text-[#8EA39D] border-[#263D38] hover:text-[#CFCAC0]'
                               }`}
                             >
                               {r}
@@ -272,18 +277,17 @@ export const UserDrawer: React.FC<UserDrawerProps> = ({
                     )}
                   </>
                 ) : (
-                  // Linked Records Tab
                   <div className="space-y-4">
                     {isLoadingDetails ? (
-                      <div className="py-8 text-center text-zinc-500">
+                      <div className="py-8 text-center text-[#BDA98C]">
                         Loading linked activity...
                       </div>
                     ) : (
                       <>
                         {/* Applications */}
                         <div>
-                          <h5 className="text-[11px] font-semibold text-zinc-400 uppercase tracking-wider flex items-center gap-1.5 mb-2">
-                            <FileText className="h-3.5 w-3.5" /> Applications
+                          <h5 className="text-[11px] font-semibold text-[#8EA39D] uppercase tracking-wider flex items-center gap-1.5 mb-2">
+                            <FileText className="h-3.5 w-3.5 text-[#D8C3A5]" /> Applications
                           </h5>
                           {details?.linkedApplications &&
                           (details.linkedApplications.volunteer.length > 0 ||
@@ -292,12 +296,12 @@ export const UserDrawer: React.FC<UserDrawerProps> = ({
                               {details.linkedApplications.volunteer.map((v: any) => (
                                 <div
                                   key={v.id}
-                                  className="rounded-lg border border-zinc-800 bg-[#0E1117] p-3 flex justify-between items-center"
+                                  className="rounded-lg border border-[#263D38] bg-[#091719] p-3 flex justify-between items-center"
                                 >
                                   <div>
-                                    <div className="font-semibold text-white">Volunteer</div>
-                                    <div className="text-[10px] text-zinc-500">
-                                      {new Date(v.created_at).toLocaleDateString()}
+                                    <div className="font-semibold text-[#CFCAC0]">Volunteer</div>
+                                    <div className="text-[10px] text-[#BDA98C]">
+                                      {new Date(v.created_at).toLocaleDateString('en-IN')}
                                     </div>
                                   </div>
                                   <StatusPill status={v.status} size="sm" />
@@ -306,14 +310,14 @@ export const UserDrawer: React.FC<UserDrawerProps> = ({
                               {details.linkedApplications.internship.map((i: any) => (
                                 <div
                                   key={i.id}
-                                  className="rounded-lg border border-zinc-800 bg-[#0E1117] p-3 flex justify-between items-center"
+                                  className="rounded-lg border border-[#263D38] bg-[#091719] p-3 flex justify-between items-center"
                                 >
                                   <div>
-                                    <div className="font-semibold text-white">
+                                    <div className="font-semibold text-[#CFCAC0]">
                                       Internship ({i.area_of_interest || 'General'})
                                     </div>
-                                    <div className="text-[10px] text-zinc-500">
-                                      {new Date(i.created_at).toLocaleDateString()}
+                                    <div className="text-[10px] text-[#BDA98C]">
+                                      {new Date(i.created_at).toLocaleDateString('en-IN')}
                                     </div>
                                   </div>
                                   <StatusPill status={i.status} size="sm" />
@@ -321,29 +325,29 @@ export const UserDrawer: React.FC<UserDrawerProps> = ({
                               ))}
                             </div>
                           ) : (
-                            <p className="text-zinc-500 italic">No applications submitted.</p>
+                            <p className="text-[#BDA98C] italic">No applications submitted.</p>
                           )}
                         </div>
 
                         {/* Donations */}
-                        <div className="pt-3 border-t border-zinc-800">
-                          <h5 className="text-[11px] font-semibold text-zinc-400 uppercase tracking-wider flex items-center gap-1.5 mb-2">
-                            <IndianRupee className="h-3.5 w-3.5" /> Donations
+                        <div className="pt-3 border-t border-[#263D38]">
+                          <h5 className="text-[11px] font-semibold text-[#8EA39D] uppercase tracking-wider flex items-center gap-1.5 mb-2">
+                            <IndianRupee className="h-3.5 w-3.5 text-[#D8C3A5]" /> Donations
                           </h5>
                           {details?.linkedDonations && details.linkedDonations.length > 0 ? (
                             <div className="space-y-2">
                               {details.linkedDonations.map((d: any) => (
                                 <div
                                   key={d.id}
-                                  className="rounded-lg border border-zinc-800 bg-[#0E1117] p-3 flex justify-between items-center"
+                                  className="rounded-lg border border-[#263D38] bg-[#091719] p-3 flex justify-between items-center"
                                 >
                                   <div>
-                                    <div className="font-semibold text-white">
+                                    <div className="font-semibold text-[#E9DDCA]">
                                       ₹{Number(d.amount).toLocaleString('en-IN')}
                                     </div>
-                                    <div className="text-[10px] text-zinc-500">
+                                    <div className="text-[10px] text-[#BDA98C]">
                                       {d.receipt_number || d.id} •{' '}
-                                      {new Date(d.created_at).toLocaleDateString()}
+                                      {new Date(d.created_at).toLocaleDateString('en-IN')}
                                     </div>
                                   </div>
                                   <StatusPill status={d.status} size="sm" />
@@ -351,7 +355,7 @@ export const UserDrawer: React.FC<UserDrawerProps> = ({
                               ))}
                             </div>
                           ) : (
-                            <p className="text-zinc-500 italic">No donations recorded.</p>
+                            <p className="text-[#BDA98C] italic">No donations recorded.</p>
                           )}
                         </div>
                       </>
@@ -361,13 +365,14 @@ export const UserDrawer: React.FC<UserDrawerProps> = ({
               </div>
 
               {/* Footer Actions */}
-              <div className="p-4 border-t border-zinc-800 bg-[#0E1117] flex items-center justify-between gap-3">
+              <div className="p-4 border-t border-[#263D38] bg-[#0B1D1F] flex items-center justify-between gap-3">
                 <button
+                  type="button"
                   onClick={handleToggleSuspend}
                   className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-2 text-xs font-semibold transition-colors cursor-pointer ${
                     isSuspended
-                      ? 'border-emerald-500/30 bg-emerald-500/15 text-emerald-400 hover:bg-emerald-500/25'
-                      : 'border-amber-500/30 bg-amber-500/15 text-amber-300 hover:bg-amber-500/25'
+                      ? 'border-[#D8C3A5]/35 bg-[#36BFA0]/12 text-[#36BFA0] hover:bg-[#D8C3A5]/20'
+                      : 'border-[#E9DDCA]/35 bg-[#E9DDCA]/12 text-[#E9DDCA] hover:bg-[#E9DDCA]/20'
                   }`}
                 >
                   {isSuspended ? (
@@ -383,8 +388,9 @@ export const UserDrawer: React.FC<UserDrawerProps> = ({
 
                 {isSuperadmin && (
                   <button
+                    type="button"
                     onClick={handleDeleteUser}
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-rose-800/50 bg-rose-950/40 px-3 py-2 text-xs font-semibold text-rose-400 hover:bg-rose-900/60 transition-colors"
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-[#D97870]/40 bg-[#D97870]/12 px-3 py-2 text-xs font-semibold text-[#D97870] hover:bg-[#D97870]/20 transition-colors cursor-pointer"
                   >
                     <Trash2 className="h-4 w-4" /> Delete
                   </button>
