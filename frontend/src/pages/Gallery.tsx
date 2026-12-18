@@ -87,8 +87,8 @@ const GALLERY_ITEMS: GalleryItem[] = [
     title: "Preventive Care: Posture & Body Pain Management",
     category: "healthcare",
     categoryLabel: "Healthcare",
-    src: "/images/gallery/body-pain-causes-cures.jpg",
-    alt: "SCNSWF / HOMSO Body Pain Cause & Cure Health Guide by Dr. Pragyan Routray",
+    src: "/images/gallery/body-pain-guide.jpg",
+    alt: "Body Pain: Causes & Cures guide covering bone health, muscle health, nutrition and exercise",
     description: "Health education session by Dr. Pragyan Routray on early symptom identification, ergonomic posture correction, and non-invasive daily care.",
     date: "April 2026",
     source: "SCNSWF / HOMSO Health Guide",
@@ -204,6 +204,11 @@ const GALLERY_ITEMS: GalleryItem[] = [
   },
 ]
 
+const albumCovers: Record<string, string> = {
+  "polio eradication & public awareness": "/images/gallery/polio-awareness.jpg",
+  "health & hygiene field camps 2026": "/images/gallery/health-hygiene-field-camp.jpg",
+}
+
 export default function Gallery() {
   const [filter, setFilter] = useState<string>("all")
   const [activeItemIndex, setActiveItemIndex] = useState<number | null>(null)
@@ -218,14 +223,23 @@ export default function Gallery() {
         title: album.title,
         category: (album.category || 'healthcare') as GalleryItem['category'],
         categoryLabel: album.category || 'Healthcare',
-        src: album.cover_image_url || '/images/gallery/together-rising-womens-health.jpg',
+        src: album.cover_image_url?.trim() || albumCovers[album.title.trim().toLowerCase()],
         alt: album.title,
         description: album.description || album.title,
         date: album.created_at ? new Date(album.created_at).toLocaleDateString('en-IN', { month: 'short', year: 'numeric' }) : '2026',
         source: 'Official SCNSWF Media',
         linkedinUrl: 'https://www.linkedin.com/company/scnswf/',
       }))
-      return [...apiItems, ...GALLERY_ITEMS]
+      // The same local photo can be served from several section folders.
+      const seen = new Set<string>()
+      return [...apiItems, ...GALLERY_ITEMS].filter(({ src }) => {
+        if (!src) return false
+        const path = src.split(/[?#]/)[0]
+        const key = path.startsWith("/images/") ? path.slice(path.lastIndexOf("/") + 1) : src
+        if (seen.has(key)) return false
+        seen.add(key)
+        return true
+      })
     }
     return GALLERY_ITEMS
   }, [apiAlbumsResponse])
@@ -378,7 +392,7 @@ export default function Gallery() {
                         label={item.neededLabel}
                         aspect="4/3"
                         className="w-full bg-slate-100 transition-transform duration-500 group-hover:scale-105"
-                        objectFit="cover"
+                        objectFit={item.src === "/images/gallery/body-pain-guide.jpg" ? "contain" : "cover"}
                       />
                       {item.src && (
                         <div className="absolute inset-0 bg-teal-950/30 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
