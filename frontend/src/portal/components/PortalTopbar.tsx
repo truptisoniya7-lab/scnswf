@@ -1,3 +1,4 @@
+import { getProfileRole } from '../profileRole'
 import { useState, useRef, useEffect } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { NotificationsDropdown } from './NotificationsDropdown'
@@ -32,12 +33,10 @@ export function PortalTopbar({
   }, [])
 
   const initial = user.name ? user.name.charAt(0).toUpperCase() : 'U'
-  const displayRole = user.role
-    ? user.role.charAt(0).toUpperCase() + user.role.slice(1).toLowerCase()
-    : 'Volunteer'
+  const displayRole = getProfileRole(user).label
 
   return (
-    <header className="sticky top-0 z-30 h-16 bg-white/95 backdrop-blur-xs border-b border-[#edf2ee] px-4 sm:px-8 flex items-center justify-between">
+    <header className="sticky top-0 z-30 h-20 bg-[#f8f9f5]/95 backdrop-blur-xs border-b border-[#edf2ee] px-4 sm:px-8 flex items-center justify-between">
       {/* Left side: Mobile menu toggle + Back */}
       <div className="flex items-center gap-2 sm:gap-3">
         <button
@@ -77,18 +76,20 @@ export function PortalTopbar({
           <button
             type="button"
             onClick={() => setIsProfileOpen(!isProfileOpen)}
+            aria-expanded={isProfileOpen}
+            aria-label="Account menu"
             className="flex items-center gap-3 pl-2 pr-3 py-1.5 rounded-full hover:bg-slate-50 border border-transparent hover:border-slate-200 transition-all cursor-pointer"
           >
             {/* Avatar Circle with initial */}
-            <div className="w-9 h-9 rounded-full bg-[#124734] text-white flex items-center justify-center font-bold text-sm shadow-xs">
+            <div className="w-12 h-12 rounded-full bg-[#243c22] text-white flex items-center justify-center font-bold text-sm shadow-xs">
               {initial}
             </div>
 
             <div className="text-left hidden sm:block">
-              <span className="block text-xs font-bold text-slate-900 leading-tight">
+              <span className="block text-sm font-bold text-slate-900 leading-tight">
                 {user.name}
               </span>
-              <span className="block text-[11px] text-slate-500 font-medium">
+              <span className="block text-sm text-slate-500 font-medium">
                 {displayRole}
               </span>
             </div>

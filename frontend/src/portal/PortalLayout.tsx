@@ -107,6 +107,11 @@ export default function PortalLayout() {
 
   // Profile update handler
   const handleProfileUpdated = (updatedUser: PortalUser) => {
+    const currentUser = passwordlessAuthApi.getCurrentUser()
+    if (currentUser) {
+      localStorage.setItem('auth_user', JSON.stringify({ ...currentUser, ...updatedUser }))
+      window.dispatchEvent(new Event('authChange'))
+    }
     if (data) {
       setData({
         ...data,
@@ -118,7 +123,7 @@ export default function PortalLayout() {
   // Loading Screen
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-[#f8faf7] flex flex-col items-center justify-center p-4">
+      <div className="min-h-screen bg-[#f6f7f2] flex flex-col items-center justify-center p-4">
         <div className="w-12 h-12 rounded-full border-4 border-[#14533d]/20 border-t-[#14533d] animate-spin mb-4" />
         <p className="text-xs font-semibold text-[#14533d] tracking-wide">
           Loading your healthcare dashboard…
@@ -130,7 +135,7 @@ export default function PortalLayout() {
   // Error Screen
   if (error || !data) {
     return (
-      <div className="min-h-screen bg-[#f8faf7] flex flex-col items-center justify-center p-6 text-center">
+      <div className="min-h-screen bg-[#f6f7f2] flex flex-col items-center justify-center p-6 text-center">
         <div className="w-14 h-14 rounded-2xl bg-red-50 text-red-600 flex items-center justify-center mb-4">
           <AlertCircle className="w-7 h-7" />
         </div>
@@ -159,7 +164,7 @@ export default function PortalLayout() {
   const { user, stats, upcomingEvents, recentActivities, joinedEventIds } = data
 
   return (
-    <div className="min-h-screen bg-[#f8faf7] text-slate-800 flex">
+    <div className="min-h-screen bg-[#f6f7f2] text-slate-800 flex">
       {/* Toast Alert */}
       {toast && (
         <div className="fixed top-5 right-5 z-60 animate-fadeIn">
@@ -203,7 +208,7 @@ export default function PortalLayout() {
         />
 
         {/* View Page */}
-        <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto">
+        <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-[1600px] w-full mx-auto">
           {activeTab === 'dashboard' && (
             <DashboardView
               user={user}
