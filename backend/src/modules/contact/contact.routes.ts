@@ -11,7 +11,7 @@ const router = Router();
 router.post('/', formLimiter, validateRequest({ body: contactMessageSchema }), contactController.submit);
 
 export const adminContactRouter = Router();
-adminContactRouter.use(authenticate, authorize(['applications_reviewer']));
+adminContactRouter.use(authenticate, authorize(['staff', 'applications_reviewer']));
 
 adminContactRouter.get('/', contactController.listAdmin);
 adminContactRouter.patch('/:id/status', validateRequest({ body: contactStatusSchema }), contactController.updateStatus);

@@ -36,6 +36,7 @@ const AdminLayout      = lazy(() => import('./admin/AdminLayout'))
 const DashboardPage    = lazy(() => import('./admin/pages/Dashboard/DashboardPage'))
 const UsersPage        = lazy(() => import('./admin/pages/Users/UsersPage'))
 const ApplicationsPage = lazy(() => import('./admin/pages/Applications/ApplicationsPage'))
+const ContactMessagesPage = lazy(() => import('./admin/pages/ContactMessages/ContactMessagesPage'))
 const DonationsPage    = lazy(() => import('./admin/pages/Donations/DonationsPage'))
 const ContentPage      = lazy(() => import('./admin/pages/Content/ContentPage'))
 const AuditLogPage     = lazy(() => import('./admin/pages/AuditLog/AuditLogPage'))
@@ -81,6 +82,7 @@ export default function App() {
             <Route index element={<DashboardPage />} />
             <Route path="users" element={<UsersPage />} />
             <Route path="applications" element={<ApplicationsPage />} />
+            <Route path="contact-messages" element={<ContactMessagesPage />} />
             <Route path="donations" element={<DonationsPage />} />
             <Route path="content" element={<ContentPage />} />
             <Route

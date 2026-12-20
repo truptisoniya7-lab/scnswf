@@ -33,6 +33,7 @@ export default function AdminLayout() {
     if (path === '/admin' || path === '/admin/') return 'Dashboard Overview';
     if (path.startsWith('/admin/users')) return 'User Management';
     if (path.startsWith('/admin/applications')) return 'Applications Review';
+    if (path.startsWith('/admin/contact-messages')) return 'Contact Messages';
     if (path.startsWith('/admin/donations')) return 'Donations & Receipts';
     if (path.startsWith('/admin/content')) return 'Website Content Management';
     if (path.startsWith('/admin/audit')) return 'Security Audit Logs';
