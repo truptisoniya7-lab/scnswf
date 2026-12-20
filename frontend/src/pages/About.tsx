@@ -366,33 +366,7 @@ export default function About() {
             ))}
           </div>
 
-          {/* Cultural & Community Roots Spotlight */}
-          <div className="mt-12 max-w-4xl mx-auto rounded-3xl overflow-hidden border border-slate-200 bg-gradient-to-br from-amber-50/50 to-teal-50/40 p-6 md:p-8 grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
-            <div className="md:col-span-6 rounded-2xl overflow-hidden shadow-sm border border-slate-200 bg-white">
-              <ImagePlaceholder
-                src="/images/about/raja-parba-homso.jpg"
-                alt="SCNSWF and HOMSO celebration of Raja Parba festival in Odisha honoring womanhood"
-                label="Cultural Heritage & Wellness"
-                aspect="16/10"
-                className="w-full"
-                objectFit="cover"
-              />
-            </div>
-            <div className="md:col-span-6">
-              <span className="text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full text-amber-900 bg-amber-100 border border-amber-200 inline-block mb-2">
-                Cultural Roots & Community Wellness
-              </span>
-              <h3 className="font-display font-bold text-xl text-slate-900 mb-2">
-                Honoring Odisha's Heritage & Traditions
-              </h3>
-              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-3">
-                With partners like HOMSO, we celebrate traditions like Raja Parba to promote womanhood and community wellness.
-              </p>
-              <div className="text-xs font-semibold text-teal-800">
-                Community Harmony · Dignified Care · Odisha Traditions
-              </div>
-            </div>
-          </div>
+
         </div>
       </section>
 
