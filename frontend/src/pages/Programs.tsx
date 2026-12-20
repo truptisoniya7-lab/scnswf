@@ -26,7 +26,6 @@ interface ProgramDisplayItem {
   bg: string
   image?: string
   placeholderLabel?: string
-  isLive?: boolean
 }
 
 const DEFAULT_PROGRAMS: ProgramDisplayItem[] = [
@@ -185,7 +184,6 @@ export default function Programs() {
           bg: matched?.bg || "#edfafa",
           image: p.cover_image_url || matched?.image || "/images/events/free-skin-health-camp-balashram.jpg",
           placeholderLabel: p.title,
-          isLive: true,
         }
       })
     }
@@ -366,7 +364,7 @@ export default function Programs() {
           )}
 
           <AnimatePresence>
-            {!isLoading && filteredPrograms.map(({ slug, icon: Icon, tag, title, summary, coverage, focus, services, color, bg, image, placeholderLabel, isLive }) => (
+            {!isLoading && filteredPrograms.map(({ slug, icon: Icon, tag, title, summary, coverage, focus, services, color, bg, image, placeholderLabel }) => (
               <motion.div
                 key={slug}
                 id={slug}
@@ -389,11 +387,6 @@ export default function Programs() {
                       >
                         {tag}
                       </span>
-                      {isLive && (
-                        <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200">
-                          Active · Live
-                        </span>
-                      )}
                     </div>
 
                     <h2 className="font-display text-2xl sm:text-3xl font-bold mb-2.5 text-slate-900">
