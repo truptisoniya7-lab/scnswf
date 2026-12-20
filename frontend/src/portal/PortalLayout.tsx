@@ -1,3 +1,4 @@
+import './profile.css'
 import { useState, useEffect, useCallback } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { portalApi, type PortalDashboardData, type PortalEvent, type PortalUser } from './api/portalApi'
@@ -25,6 +26,7 @@ export default function PortalLayout() {
 
   // Navigation & UI state
   const [activeTab, setActiveTab] = useState<string>('dashboard')
+  const [eventSearch, setEventSearch] = useState('')
   const [isMobileSidebarOpen, setIsMobileSidebarOpen] = useState(false)
 
   // Event modal state
@@ -164,7 +166,7 @@ export default function PortalLayout() {
   const { user, stats, upcomingEvents, recentActivities, joinedEventIds } = data
 
   return (
-    <div className="min-h-screen bg-[#f6f7f2] text-slate-800 flex">
+    <div className="profile-shell min-h-screen text-slate-800 flex">
       {/* Toast Alert */}
       {toast && (
         <div className="fixed top-5 right-5 z-60 animate-fadeIn">
@@ -202,13 +204,15 @@ export default function PortalLayout() {
         {/* Topbar */}
         <PortalTopbar
           user={user}
+          activeTab={activeTab}
+          onSearch={(query) => { setEventSearch(query); setActiveTab('events') }}
           onOpenMobileMenu={() => setIsMobileSidebarOpen(true)}
           onSelectTab={setActiveTab}
           onLogout={handleLogout}
         />
 
         {/* View Page */}
-        <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-[1600px] w-full mx-auto">
+        <main className="profile-main flex-1 p-4 sm:p-6 max-w-[1600px] w-full mx-auto">
           {activeTab === 'dashboard' && (
             <DashboardView
               user={user}
@@ -231,6 +235,8 @@ export default function PortalLayout() {
           {activeTab === 'events' && (
             <EventsView
               events={upcomingEvents}
+              initialSearch={eventSearch}
+              key={eventSearch}
               joinedEventIds={joinedEventIds}
               onSelectEvent={handleSelectEvent}
             />

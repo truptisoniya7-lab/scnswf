@@ -2,10 +2,12 @@ import { getProfileRole } from '../profileRole'
 import { useState, useRef, useEffect } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { NotificationsDropdown } from './NotificationsDropdown'
-import { ChevronDown, User, Globe, LogOut, Menu, ArrowLeft } from 'lucide-react'
+import { ChevronDown, User, Globe, LogOut, Menu, ArrowLeft, Search, Plus } from 'lucide-react'
 import type { PortalUser } from '../api/portalApi'
 
 interface PortalTopbarProps {
+  activeTab: string
+  onSearch: (query: string) => void
   user: PortalUser
   onOpenMobileMenu: () => void
   onSelectTab: (tab: string) => void
@@ -14,11 +16,15 @@ interface PortalTopbarProps {
 
 export function PortalTopbar({
   user,
+  activeTab,
+  onSearch,
   onOpenMobileMenu,
   onSelectTab,
   onLogout,
 }: PortalTopbarProps) {
   const navigate = useNavigate()
+  const [query, setQuery] = useState('')
+  const titles: Record<string, string> = { dashboard: 'Dashboard / Overview', activities: 'My Activities', events: 'Events & Camps', programs: 'Health Programs', community: 'Community Impact', resources: 'Resources & Kits', settings: 'Profile Settings', help: 'Help & Support' }
   const [isProfileOpen, setIsProfileOpen] = useState(false)
   const profileRef = useRef<HTMLDivElement>(null)
 
@@ -36,7 +42,7 @@ export function PortalTopbar({
   const displayRole = getProfileRole(user).label
 
   return (
-    <header className="sticky top-0 z-30 h-20 bg-[#f8f9f5]/95 backdrop-blur-xs border-b border-[#edf2ee] px-4 sm:px-8 flex items-center justify-between">
+    <header className="profile-topbar sticky top-0 z-30">
       {/* Left side: Mobile menu toggle + Back */}
       <div className="flex items-center gap-2 sm:gap-3">
         <button
@@ -62,12 +68,20 @@ export function PortalTopbar({
           aria-label="Go back"
         >
           <ArrowLeft className="w-4 h-4 shrink-0" />
-          <span>Back</span>
+          <span className="sr-only">Back</span>
         </button>
+        <h2 className="profile-page-title">{titles[activeTab] || 'My Profile'}</h2>
+        <span className="profile-date">{new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}</span>
       </div>
+      <form className="profile-search" role="search" onSubmit={e => { e.preventDefault(); onSearch(query.trim()) }}>
+        <Search size={16} aria-hidden="true" />
+        <input aria-label="Search events and camps" placeholder="Search camps, events, locations..." value={query} onChange={e => setQuery(e.target.value)} />
+        <button type="submit" aria-label="Search"><ArrowLeft size={15} className="rotate-180" /></button>
+      </form>
+      <button className="profile-button profile-button-orange profile-topbar-cta" onClick={() => onSelectTab('events')}><Plus size={16} />Join a Camp</button>
 
       {/* Right side: Notifications + User Profile */}
-      <div className="flex items-center gap-3 sm:gap-4 ml-auto">
+      <div className="flex items-center gap-2 ml-auto shrink-0">
         {/* Notifications */}
         <NotificationsDropdown />
 
@@ -81,15 +95,15 @@ export function PortalTopbar({
             className="flex items-center gap-3 pl-2 pr-3 py-1.5 rounded-full hover:bg-slate-50 border border-transparent hover:border-slate-200 transition-all cursor-pointer"
           >
             {/* Avatar Circle with initial */}
-            <div className="w-12 h-12 rounded-full bg-[#243c22] text-white flex items-center justify-center font-bold text-sm shadow-xs">
-              {initial}
+            <div className="w-9 h-9 rounded-full bg-[#243c22] text-white flex items-center justify-center font-bold text-sm shadow-xs">
+              {user.avatarUrl ? <img src={user.avatarUrl} alt="" className="w-full h-full object-cover rounded-full" /> : initial}
             </div>
 
             <div className="text-left hidden sm:block">
               <span className="block text-sm font-bold text-slate-900 leading-tight">
                 {user.name}
               </span>
-              <span className="block text-sm text-slate-500 font-medium">
+              <span className="block text-xs text-slate-500 font-medium">
                 {displayRole}
               </span>
             </div>

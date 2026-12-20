@@ -24,8 +24,8 @@ const navItems = [
   { id: 'activities', label: 'My Activities', icon: Calendar },
   { id: 'events', label: 'Events & Camps', icon: Tent },
   { id: 'programs', label: 'Health Programs', icon: HeartPulse },
-  { id: 'community', label: 'Community', icon: Users },
-  { id: 'resources', label: 'Resources', icon: BookOpen },
+  { id: 'community', label: 'Community Impact', icon: Users },
+  { id: 'resources', label: 'Resources & Kits', icon: BookOpen },
   { id: 'settings', label: 'Profile Settings', icon: Settings },
   { id: 'help', label: 'Help & Support', icon: HelpCircle },
 ]
@@ -48,7 +48,7 @@ export function PortalSidebar({
       )}
 
       <aside
-        className={`fixed top-0 bottom-0 left-0 z-50 overflow-y-auto w-64 bg-[#243c22] text-white border-r border-[#314a2c] flex flex-col justify-between transition-transform duration-300 ease-in-out lg:translate-x-0 ${
+        className={`fixed top-0 bottom-0 left-0 z-50 overflow-y-auto profile-sidebar w-64 bg-[#123629] text-white border-r border-[#314a2c] flex flex-col justify-between transition-transform duration-300 ease-in-out lg:translate-x-0 ${
           isMobileOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
       >
@@ -56,30 +56,15 @@ export function PortalSidebar({
         <div>
           <div className="flex items-center justify-between px-6 pt-6 pb-4">
             <div className="flex items-center gap-3">
-              {/* Lotus / Health leaf icon */}
-              <div className="w-10 h-10 flex items-center justify-center text-white">
-                <svg
-                  viewBox="0 0 40 40"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.8"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  className="w-9 h-9"
-                >
-                  <path d="M20 32C20 32 10 26 10 16C10 10.5 14.5 6 20 6C25.5 6 30 10.5 30 16C30 26 20 32 20 32Z" />
-                  <path d="M20 12V24" />
-                  <path d="M14 18C16 20 18 21 20 21C22 21 24 20 26 18" />
-                  <path d="M7 26C11 28 15 28 20 28C25 28 29 28 33 26" />
-                </svg>
-              </div>
+              <div className="profile-brand-mark"><img src="/images/scnswf-lotus-flower.png" alt="" /></div>
               <div>
                 <h1 className="font-heading font-extrabold text-2xl tracking-wide text-white">
                   SCNSWF
                 </h1>
                 <p className="text-xs text-[#e0e8d7] font-medium tracking-tight">
-                  Healthcare for All
+                  HEALTHCARE FOR ALL
                 </p>
+                <p className="profile-brand-subtitle">COMMUNITY PORTAL</p>
               </div>
             </div>
 
@@ -110,14 +95,14 @@ export function PortalSidebar({
                     onSelectTab(item.id)
                     if (onCloseMobile) onCloseMobile()
                   }}
-                  className={`w-full flex items-center gap-3.5 px-4 py-3 rounded-2xl text-sm font-semibold transition-all duration-150 cursor-pointer text-left ${
+                  className={`profile-nav-item ${item.id === 'settings' ? 'profile-nav-divider' : ''} w-full flex items-center gap-3.5 px-3 py-3 rounded-lg text-sm font-medium transition-all duration-150 cursor-pointer text-left ${
                     isActive
-                      ? 'bg-[#d2dfc5] text-[#20391d] shadow-2xs font-bold'
+                      ? 'bg-[#d47a09] text-white shadow-2xs font-bold'
                       : 'text-[#f1f4ed] hover:text-white hover:bg-white/10'
                   }`}
                 >
-                  <Icon className={`w-5 h-5 shrink-0 ${isActive ? 'text-[#14533d]' : 'text-[#e0e8d7]'}`} />
-                  <span>{item.label}</span>
+                  <Icon className={`w-5 h-5 shrink-0 ${isActive ? 'text-white' : 'text-[#e0e8d7]'}`} />
+                  <span>{item.label}</span>{isActive && <span className="profile-nav-dot" aria-hidden="true" />}
                 </button>
               )
             })}
@@ -125,7 +110,7 @@ export function PortalSidebar({
         </div>
 
         {/* Bottom Section with Leaf Watermark & Logout */}
-        <div className="relative p-4 overflow-hidden">
+        <div className="relative p-4 overflow-hidden border-t border-white/15">
           {/* Subtle floral leaf watermark illustration */}
           <div className="absolute -bottom-8 -left-8 w-36 h-36 opacity-10 pointer-events-none text-white">
             <svg viewBox="0 0 100 100" fill="currentColor">

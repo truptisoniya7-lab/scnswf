@@ -117,8 +117,8 @@
       "systemRole": "superadmin",
       "email": "adityahota777@gmail.com",
       "status": "active",
-      "salt": "2bf6b811859b4026af32fda1cfca1cc1",
-      "passwordHash": "2795ff3d9e5a04a08a3a8e91faa084b3da5f82fb0960a9bee9a2b220af1225ae712511c6bbe4dd38c8ad7aa8a752c6da1a73b5f6e0c727b708f74b841bafd3ce"
+      "salt": "475f4c9aefd9821b4c62dc7850d8bbe8",
+      "passwordHash": "05ea35149a2deb6cb62c5c5958bc37921d9ca56a9f8d0b946499bf85f7777acf8630a729fa05a8ae2b1e3b5118398e84c1b313328681f2581f3eee37033ec2ed"
     }
   ],
   "adminProfiles": [
@@ -1580,6 +1580,18 @@
       "timestamp": "2026-12-05T06:36:03.829Z"
     },
     {
+      "id": "7dd5b49a-4503-4c4c-a8db-9271343a2de0",
+      "actor_user_id": "0dbfdf9b-e6e1-4daa-ad43-09ad61814170",
+      "entity_type": "User",
+      "action": "passwordless_login_verified",
+      "actor_email": "truptisoniya7@gmail.com",
+      "details": {
+        "ip": "::1"
+      },
+      "entity_id": "0dbfdf9b-e6e1-4daa-ad43-09ad61814170",
+      "timestamp": "2026-12-18T10:09:24.960Z"
+    },
+    {
       "id": "7ecb5b50-141b-4640-8223-57dc0df655d2",
       "actor_user_id": "0dbfdf9b-e6e1-4daa-ad43-09ad61814170",
       "entity_type": "User",
@@ -2070,6 +2082,18 @@
       "timestamp": "2026-11-23T13:48:37.635Z"
     },
     {
+      "id": "d3ea4d31-5b65-42e2-9969-c19450d281ca",
+      "actor_user_id": "d8f4c4c2-75d1-4682-843a-7ef08c2a11b1",
+      "entity_type": "User",
+      "action": "user_login",
+      "actor_email": "adityahota777@gmail.com",
+      "details": {
+        "ip": "::1"
+      },
+      "entity_id": "d8f4c4c2-75d1-4682-843a-7ef08c2a11b1",
+      "timestamp": "2026-12-18T06:26:08.666Z"
+    },
+    {
       "id": "d43aa061-033c-4a90-a6ed-84d4ed5114ed",
       "actor_user_id": "d8f4c4c2-75d1-4682-843a-7ef08c2a11b1",
       "entity_type": "User",
@@ -2196,6 +2220,18 @@
       "timestamp": "2026-11-27T07:18:47.250Z"
     },
     {
+      "id": "ea1fd070-5dfc-49a6-91c3-700b6e66bf52",
+      "actor_user_id": "d8f4c4c2-75d1-4682-843a-7ef08c2a11b1",
+      "entity_type": "User",
+      "action": "user_login",
+      "actor_email": "adityahota777@gmail.com",
+      "details": {
+        "ip": "::1"
+      },
+      "entity_id": "d8f4c4c2-75d1-4682-843a-7ef08c2a11b1",
+      "timestamp": "2026-12-18T06:57:46.814Z"
+    },
+    {
       "id": "ea4fe262-844e-4706-b583-94ec72a3c1c0",
       "actor_user_id": "anonymous",
       "entity_type": "Auth",
@@ -2284,6 +2320,19 @@
       "timestamp": "2026-11-20T05:52:44.506Z"
     },
     {
+      "id": "fd9408b9-f2f2-4829-81cb-a0f80fed16c4",
+      "actor_user_id": "anonymous",
+      "entity_type": "Auth",
+      "action": "login_start_otp_requested",
+      "actor_email": "truptisoniya7@gmail.com",
+      "details": {
+        "loginId": "b3e13cb9-66a8-4ae8-aaf4-a36b5d3e1258",
+        "ip": "::1"
+      },
+      "entity_id": "b3e13cb9-66a8-4ae8-aaf4-a36b5d3e1258",
+      "timestamp": "2026-12-18T10:09:09.897Z"
+    },
+    {
       "id": "fe18330a-3096-4241-8324-8ea0ea25b385",
       "actor_user_id": "anonymous",
       "entity_type": "Auth",
@@ -2307,128 +2356,6 @@
       },
       "entity_id": "d8f4c4c2-75d1-4682-843a-7ef08c2a11b1",
       "timestamp": "2026-12-03T15:51:04.493Z"
-    },
-    {
-      "actor_user_id": "d8f4c4c2-75d1-4682-843a-7ef08c2a11b1",
-      "actor_email": "adityahota777@gmail.com",
-      "action": "user_login",
-      "entity_type": "User",
-      "entity_id": "d8f4c4c2-75d1-4682-843a-7ef08c2a11b1",
-      "details": {
-        "ip": "::1"
-      },
-      "id": "d3ea4d31-5b65-42e2-9969-c19450d281ca",
-      "timestamp": "2026-12-18T06:26:08.666Z"
-    },
-    {
-      "actor_user_id": "d8f4c4c2-75d1-4682-843a-7ef08c2a11b1",
-      "actor_email": "adityahota777@gmail.com",
-      "action": "user_login",
-      "entity_type": "User",
-      "entity_id": "d8f4c4c2-75d1-4682-843a-7ef08c2a11b1",
-      "details": {
-        "ip": "::1"
-      },
-      "id": "ea1fd070-5dfc-49a6-91c3-700b6e66bf52",
-      "timestamp": "2026-12-18T06:57:46.814Z"
     }
-  ],
-  "userPortalData": {
-    "0dbfdf9b-e6e1-4daa-ad43-09ad61814170": {
-      "eventsJoined": 5,
-      "volunteerHours": 48,
-      "campsSupported": 2,
-      "certificatesEarned": 1,
-      "joinedEventIds": [
-        "e3333333-3333-3333-3333-333333333333",
-        "e1111111-1111-1111-1111-111111111111"
-      ],
-      "activities": [
-        {
-          "id": "act-1",
-          "text": "You joined the Free Health Check-up Camp",
-          "timestamp": "2 days ago"
-        },
-        {
-          "id": "act-2",
-          "text": "You completed your volunteer hours",
-          "timestamp": "5 days ago"
-        },
-        {
-          "id": "act-3",
-          "text": "Certificate for Community Health Drive awarded",
-          "timestamp": "1 week ago"
-        },
-        {
-          "id": "act-4",
-          "text": "Account registered and email verified",
-          "timestamp": "2 weeks ago"
-        }
-      ]
-    },
-    "c49e3f02-3924-40be-a595-5177457ed3f3": {
-      "eventsJoined": 5,
-      "volunteerHours": 48,
-      "campsSupported": 2,
-      "certificatesEarned": 1,
-      "joinedEventIds": [
-        "e3333333-3333-3333-3333-333333333333",
-        "e1111111-1111-1111-1111-111111111111"
-      ],
-      "activities": [
-        {
-          "id": "act-1",
-          "text": "You joined the Free Health Check-up Camp",
-          "timestamp": "2 days ago"
-        },
-        {
-          "id": "act-2",
-          "text": "You completed your volunteer hours",
-          "timestamp": "5 days ago"
-        },
-        {
-          "id": "act-3",
-          "text": "Certificate for Community Health Drive awarded",
-          "timestamp": "1 week ago"
-        },
-        {
-          "id": "act-4",
-          "text": "Account registered and email verified",
-          "timestamp": "2 weeks ago"
-        }
-      ]
-    },
-    "d8f4c4c2-75d1-4682-843a-7ef08c2a11b1": {
-      "eventsJoined": 5,
-      "volunteerHours": 48,
-      "campsSupported": 2,
-      "certificatesEarned": 1,
-      "joinedEventIds": [
-        "e3333333-3333-3333-3333-333333333333",
-        "e1111111-1111-1111-1111-111111111111"
-      ],
-      "activities": [
-        {
-          "id": "act-1",
-          "text": "You joined the Free Health Check-up Camp",
-          "timestamp": "2 days ago"
-        },
-        {
-          "id": "act-2",
-          "text": "You completed your volunteer hours",
-          "timestamp": "5 days ago"
-        },
-        {
-          "id": "act-3",
-          "text": "Certificate for Community Health Drive awarded",
-          "timestamp": "1 week ago"
-        },
-        {
-          "id": "act-4",
-          "text": "Account registered and email verified",
-          "timestamp": "2 weeks ago"
-        }
-      ]
-    }
-  }
+  ]
 }

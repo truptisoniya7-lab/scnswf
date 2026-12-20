@@ -3,13 +3,14 @@ import { Calendar, MapPin, Search, Check } from 'lucide-react'
 import type { PortalEvent } from '../api/portalApi'
 
 interface EventsViewProps {
+  initialSearch?: string
   events: PortalEvent[]
   joinedEventIds: string[]
   onSelectEvent: (event: PortalEvent) => void
 }
 
-export function EventsView({ events, joinedEventIds, onSelectEvent }: EventsViewProps) {
-  const [searchTerm, setSearchTerm] = useState('')
+export function EventsView({ events, joinedEventIds, onSelectEvent, initialSearch = '' }: EventsViewProps) {
+  const [searchTerm, setSearchTerm] = useState(initialSearch)
 
   const filteredEvents = events.filter((e) =>
     e.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
