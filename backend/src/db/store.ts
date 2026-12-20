@@ -1,3 +1,4 @@
+import crypto from 'node:crypto';
 import fs from 'fs';
 import path from 'path';
 import { DatabaseState, getInitialSeedData } from './seedData';
@@ -13,6 +14,26 @@ import {
 
 class UnifiedStore {
   private data: DatabaseState;
+  private authWrites = new Map<string, Promise<unknown>>();
+
+  public async flushAuthWrites(collection: string, id: string): Promise<void> {
+    const key = collection + '/' + id;
+    for (let pending = this.authWrites.get(key); pending; pending = this.authWrites.get(key)) {
+      await pending;
+      if (this.authWrites.get(key) === pending) return;
+    }
+  }
+
+  private queueAuthWrite(collection: string, id: string, operation: () => Promise<unknown>): void {
+    const key = collection + '/' + id;
+    const previous = this.authWrites.get(key);
+    const pending = (previous?.catch(() => undefined) ?? Promise.resolve()).then(operation);
+    this.authWrites.set(key, pending);
+    void pending.then(() => {
+      if (this.authWrites.get(key) === pending) this.authWrites.delete(key);
+    }, () => console.warn('[Store] Could not persist account change:', collection));
+  }
+
   private filePath: string;
   private isFirestoreSynced = false;
 
@@ -30,26 +51,10 @@ class UnifiedStore {
   }
 
   private ensureDefaultAdmin(state: DatabaseState): void {
+    if (env.BOOTSTRAP_ADMIN !== 'true' || (state.users ??= []).length > 0) return;
     const initial = getInitialSeedData();
-    if (state.users && initial.users.length > 0) {
-      const defaultAdmin = initial.users[0];
-      const adminIdx = state.users.findIndex(
-        (u) => u.id === defaultAdmin.id || u.email.toLowerCase() === defaultAdmin.email.toLowerCase() || u.email.toLowerCase() === 'admin@scnswf.org'
-      );
-      if (adminIdx === -1) {
-        state.users.push(defaultAdmin);
-      } else {
-        state.users[adminIdx].email = defaultAdmin.email;
-        state.users[adminIdx].firstName = defaultAdmin.firstName;
-        state.users[adminIdx].lastName = defaultAdmin.lastName;
-        state.users[adminIdx].passwordHash = defaultAdmin.passwordHash;
-        state.users[adminIdx].salt = defaultAdmin.salt;
-        state.users[adminIdx].isActive = true;
-        state.users[adminIdx].role = 'super_admin';
-        state.users[adminIdx].systemRole = 'superadmin';
-        state.users[adminIdx].status = 'active';
-      }
-    }
+    state.users.push(...initial.users);
+    (state.adminProfiles ??= []).push(...initial.adminProfiles);
   }
 
   private isTestFixtureEmail(email?: string | null): boolean {
@@ -194,7 +199,18 @@ class UnifiedStore {
   }
 
   public update(updater: (state: DatabaseState) => void): DatabaseState {
+    const collections = ['users', 'volunteerApplications'] as const;
+    const signature = (item: any) => JSON.stringify([item.role, item.systemRole, item.isStaff, item.isActive, item.status, item.is_deleted, item.passwordHash, item.salt]);
+    const before = new Map(collections.flatMap(key => this.data[key].map(item => [key + '/' + item.id, signature(item)] as const)));
     updater(this.data);
+    for (const key of collections) {
+      for (const item of this.data[key] as any[]) {
+        const previous = before.get(key + '/' + item.id);
+        if (previous !== undefined && previous !== signature(item)) {
+          item.authVersion = crypto.randomUUID();
+        }
+      }
+    }
     this.saveData(this.data);
     return this.data;
   }
@@ -227,20 +243,20 @@ class UnifiedStore {
         if (!this.data.campaigns || this.data.campaigns.length === 0) {
           this.data.campaigns = getInitialSeedData().campaigns;
         }
+        const hadUsers = this.data.users.length > 0;
         this.ensureDefaultAdmin(this.data);
+        if (!hadUsers && this.data.users[0]) {
+          const account = this.data.users[0];
+          await db.collection('users').doc(account.id).create(account);
+          for (const profile of this.data.adminProfiles.filter(item => item.userId === account.id)) {
+            await db.collection('adminProfiles').doc(profile.id).set(profile, { merge: true });
+          }
+        }
         this.isFirestoreSynced = true;
         this.purgeTestFixtures(this.data, true);
         this.saveData(this.data);
         console.log('✅ Local state synchronized with Cloud Firestore.');
 
-        const defaultAdmin = this.data.users.find(
-          (u) => u.email.toLowerCase() === env.DEFAULT_ADMIN_EMAIL.toLowerCase()
-        );
-        if (defaultAdmin) {
-          syncDocToFirestore('users', defaultAdmin.id, defaultAdmin).catch((err) => {
-            console.warn('[Store] Could not sync default admin to Firestore:', err);
-          });
-        }
       }
 
       this.isFirestoreSynced = true;
@@ -254,6 +270,15 @@ class UnifiedStore {
    */
   public syncDocument(collectionName: string, docId: string, data: Record<string, any>): void {
     if (env.NODE_ENV === 'test') return;
+    if (env.DATA_STORE === 'firebase' && (collectionName === 'users' || collectionName === 'volunteerApplications')) {
+      const snapshot = structuredClone(data);
+      this.queueAuthWrite(collectionName, docId, async () => {
+        const db = getFirestoreDb();
+        if (!db) throw new Error('Authentication store unavailable');
+        await db.collection(collectionName).doc(docId).set(snapshot, { merge: true });
+      });
+      return;
+    }
     if (env.DATA_STORE === 'firebase' || isFirestoreActive()) {
       syncDocToFirestore(collectionName, docId, data).catch((err) => {
         console.warn(`[Store] Firestore sync error for ${collectionName}/${docId}:`, err);
@@ -266,6 +291,15 @@ class UnifiedStore {
    */
   public deleteDocument(collectionName: string, docId: string): void {
     if (env.NODE_ENV === 'test') return;
+    if (env.DATA_STORE === 'firebase' && (collectionName === 'users' || collectionName === 'volunteerApplications')) {
+
+      this.queueAuthWrite(collectionName, docId, async () => {
+        const db = getFirestoreDb();
+        if (!db) throw new Error('Authentication store unavailable');
+        await db.collection(collectionName).doc(docId).delete();
+      });
+      return;
+    }
     if (env.DATA_STORE === 'firebase' || isFirestoreActive()) {
       deleteDocFromFirestore(collectionName, docId).catch((err) => {
         console.warn(`[Store] Firestore delete error for ${collectionName}/${docId}:`, err);

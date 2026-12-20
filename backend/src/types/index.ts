@@ -4,6 +4,7 @@ export type SystemRole = 'user' | 'staff' | 'superadmin';
 export type RegistrationRole = 'internship' | 'donor' | 'volunteer';
 
 export interface User {
+  authVersion?: string;
   id: string;
   email: string;
   passwordHash: string;
@@ -143,6 +144,7 @@ export interface TeamMember {
 }
 
 export interface VolunteerApplication {
+  authVersion?: string;
   id: string;
   name: string;
   email: string;

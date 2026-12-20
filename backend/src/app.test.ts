@@ -1,9 +1,14 @@
-import { describe, it, expect } from 'vitest';
+import { afterEach, describe, it, expect, vi } from 'vitest';
+import { createHmac } from 'node:crypto';
+import { emailService } from './services/email.service';
+import { usersRepo } from './db';
+import { hashPassword } from './utils/security';
 import request from 'supertest';
 import { createApp } from './app';
 import { env } from './config/env';
 
 const app = createApp();
+afterEach(() => { vi.unstubAllGlobals(); vi.restoreAllMocks(); });
 
 describe('SCNSWF API Health & Documentation', () => {
   it('GET /health returns healthy status', async () => {
@@ -156,6 +161,9 @@ describe('Form Submissions & Validation', () => {
 
 describe('Donations API', () => {
   it('POST /api/v1/donations/ creates payment session order', async () => {
+    vi.stubGlobal('fetch', vi.fn()
+      .mockResolvedValueOnce(Response.json({ id: 'order_testfixture', amount: 150000, currency: 'INR' }))
+      .mockResolvedValueOnce(Response.json({ order_id: 'order_testfixture', amount: 150000, currency: 'INR', status: 'captured', captured: true })));
     const payload = {
       amount: 1500,
       currency: 'INR',
@@ -177,7 +185,11 @@ describe('Donations API', () => {
     // Test verifying payment
     const verifyRes = await request(app)
       .post(`/api/v1/donations/${donationId}/verify/`)
-      .send({ razorpay_payment_id: 'pay_test123' });
+      .send({
+        razorpay_payment_id: 'pay_test123',
+        razorpay_order_id: 'order_testfixture',
+        razorpay_signature: createHmac('sha256', env.RAZORPAY_KEY_SECRET!).update('order_testfixture|pay_test123').digest('hex'),
+      });
     expect(verifyRes.status).toBe(200);
     expect(verifyRes.body.data.status).toBe('succeeded');
     expect(verifyRes.body.data.receipt_number).toBeDefined();
@@ -245,6 +257,7 @@ describe('Authentication & Admin API', () => {
   });
 
   it('POST /api/v1/auth/forgot-password sends password reset code', async () => {
+    const email = vi.spyOn(emailService, 'sendPasswordResetOtp').mockResolvedValue({ success: true });
     const res = await request(app).post('/api/v1/auth/forgot-password').send({
       email: env.DEFAULT_ADMIN_EMAIL,
     });
@@ -252,11 +265,76 @@ describe('Authentication & Admin API', () => {
     expect(res.status).toBe(200);
     expect(res.body.data.message).toBeDefined();
 
+    expect(email).toHaveBeenCalledTimes(1);
+
     // Verify invalid OTP code returns 400
     const verifyRes = await request(app).post('/api/v1/auth/verify-reset-otp').send({
       email: env.DEFAULT_ADMIN_EMAIL,
       otp: '000000',
     });
     expect(verifyRes.status).toBe(400);
+  });
+});
+
+describe('Session lifecycle', () => {
+  const credentials = { email: env.DEFAULT_ADMIN_EMAIL, password: env.DEFAULT_ADMIN_PASSWORD };
+  const profile = '/api/v1/auth/me/';
+  const loginAdmin = async () => {
+    const result = await request(app).post('/api/v1/accounts/auth/login/').send(credentials);
+    expect(result.status).toBe(200);
+    return result.body.data;
+  };
+  it('refreshes an active session and revokes both credentials on logout', async () => {
+    const { access, refresh } = await loginAdmin();
+    const renewed = await request(app).post('/api/v1/auth/refresh').send({ refresh });
+    expect(renewed.status).toBe(200);
+    const live = await request(app).get(profile).set('Authorization', 'Bearer ' + renewed.body.data.access);
+    expect(live.status).toBe(200);
+    const logout = await request(app).post('/api/v1/auth/logout').set('Authorization', 'Bearer ' + access);
+    expect(logout.status).toBe(200);
+    expect((await request(app).get(profile).set('Authorization', 'Bearer ' + access)).status).toBe(401);
+    expect((await request(app).post('/api/v1/auth/refresh').send({ refresh })).status).toBe(401);
+  });
+
+  it('does not expose password hashes through the admin user list', async () => {
+    const { access } = await loginAdmin();
+    const result = await request(app).get('/api/v1/admin/users').set('Authorization', 'Bearer ' + access);
+    expect(result.status).toBe(200);
+    expect(result.body.data.length).toBeGreaterThan(0);
+    for (const user of result.body.data) {
+      expect(user).not.toHaveProperty('passwordHash');
+      expect(user).not.toHaveProperty('salt');
+      expect(user).not.toHaveProperty('authVersion');
+    }
+  });
+
+  it('invalidates older sessions after a password change', async () => {
+    const email = 'password-lifecycle@example.invalid';
+    const result = await request(app).post('/api/v1/auth/register').send({ email, password: 'SyntheticPassword123!', name: 'Password Tester' });
+    expect(result.status).toBe(201);
+    const { access, refresh } = result.body.data;
+    const { hash, salt } = hashPassword('DifferentSyntheticPassword123!');
+    usersRepo.updatePassword(usersRepo.findByEmail(email)!.id, hash, salt);
+    expect((await request(app).get(profile).set('Authorization', 'Bearer ' + access)).status).toBe(401);
+    expect((await request(app).post('/api/v1/auth/refresh').send({ refresh })).status).toBe(401);
+  });
+
+  it('does not reactivate older sessions after permission or account changes', async () => {
+    const email = 'lifecycle@example.invalid';
+    const password = 'SyntheticPassword123!';
+    const registered = await request(app).post('/api/v1/auth/register').send({ email, password, name: 'Lifecycle Tester' });
+    expect(registered.status).toBe(201);
+    const { access, refresh } = registered.body.data;
+    const account = usersRepo.findByEmail(email)!;
+    usersRepo.changeSystemRole(account.id, 'staff');
+    usersRepo.changeSystemRole(account.id, 'user');
+    expect((await request(app).get(profile).set('Authorization', 'Bearer ' + access)).status).toBe(401);
+    const next = await request(app).post('/api/v1/auth/login').send({ email, password });
+    expect(next.status).toBe(200);
+    usersRepo.suspend(account.id);
+    expect((await request(app).post('/api/v1/auth/refresh').send({ refresh: next.body.data.refresh })).status).toBe(401);
+    usersRepo.reactivate(account.id);
+    expect((await request(app).post('/api/v1/auth/refresh').send({ refresh })).status).toBe(401);
+    expect((await request(app).post('/api/v1/auth/refresh').send({ refresh: next.body.data.refresh })).status).toBe(401);
   });
 });

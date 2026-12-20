@@ -110,7 +110,12 @@ service cloud.firestore {
 
     // System & Auth (Admin only, mostly backend Admin SDK)
     match /users/{userId} {
-      allow read, write: if isAdmin() || (isAuthenticated() && request.auth.uid == userId);
+      // User profile changes go through the server API.
+      allow read, write: if false;
+    }
+
+    match /authSessions/{sessionId} {
+      allow read, write: if false;
     }
 
     match /adminProfiles/{profileId} {

@@ -1,3 +1,4 @@
+import type { AuthSession } from '../services/session.service';
 import crypto from 'crypto';
 import {
   User,
@@ -24,6 +25,7 @@ import { hashPassword } from '../utils/security';
 import { env } from '../config/env';
 
 export interface DatabaseState {
+  authSessions?: Record<string, AuthSession>;
   users: User[];
   adminProfiles: AdminProfile[];
   programs: Program[];
@@ -52,7 +54,8 @@ export interface DatabaseState {
 export const getInitialSeedData = (): DatabaseState => {
   const adminId = 'd8f4c4c2-75d1-4682-843a-7ef08c2a11b1';
   const profileId = 'e23b6b19-c6e3-4f93-b6d3-2bcf0d367fa3';
-  const { hash, salt } = hashPassword(env.DEFAULT_ADMIN_PASSWORD);
+  const bootstrap = env.BOOTSTRAP_ADMIN === 'true' && Boolean(env.DEFAULT_ADMIN_EMAIL && env.DEFAULT_ADMIN_PASSWORD);
+  const { hash, salt } = bootstrap ? hashPassword(env.DEFAULT_ADMIN_PASSWORD) : { hash: '', salt: '' };
 
   const programs: Program[] = [
     {
@@ -415,7 +418,7 @@ export const getInitialSeedData = (): DatabaseState => {
   ];
 
   return {
-    users: [
+    users: bootstrap ? [
       {
         id: adminId,
         email: env.DEFAULT_ADMIN_EMAIL,
@@ -431,8 +434,8 @@ export const getInitialSeedData = (): DatabaseState => {
         createdAt: new Date().toISOString(),
         updatedAt: new Date().toISOString(),
       },
-    ],
-    adminProfiles: [
+    ] : [],
+    adminProfiles: bootstrap ? [
       {
         id: profileId,
         userId: adminId,
@@ -441,7 +444,7 @@ export const getInitialSeedData = (): DatabaseState => {
         createdAt: new Date().toISOString(),
         updatedAt: new Date().toISOString(),
       },
-    ],
+    ] : [],
     programs,
     programServices,
     impactMetrics,

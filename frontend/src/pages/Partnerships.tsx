@@ -675,7 +675,7 @@ export default function Partnerships() {
                 What tax deduction certificates are issued?
               </h3>
               <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                All donations are eligible for a 50% tax deduction under Section 80G of the Indian Income Tax Act. We provide immediate 80G receipts and Form 10BD filings.
+                Tax benefits depend on applicable approvals and your circumstances. Contact us for current documentation.
               </p>
             </div>
 

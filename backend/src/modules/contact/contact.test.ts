@@ -1,12 +1,17 @@
 import { describe, expect, it } from 'vitest';
 import request from 'supertest';
 import { createApp } from '../../app';
-import { generateAccessToken, type TokenPayload } from '../../utils/security';
+import { type TokenPayload } from '../../utils/security';
+import { issueTokens } from '../../services/session.service';
+import { usersRepo } from '../../db';
 
 const app = createApp();
 const inbox = '/api/v1/admin/contact/';
-const bearer = (role: TokenPayload['role'], systemRole?: TokenPayload['systemRole']) =>
-  'Bearer ' + generateAccessToken({ userId: 'test-' + role, email: role + '@example.invalid', role, systemRole });
+const bearer = async (role: TokenPayload['role'], systemRole?: TokenPayload['systemRole']) => {
+  const email = role + '@example.invalid';
+  const user = usersRepo.create({ email, firstName: 'Local', lastName: 'Tester', role, systemRole, isActive: true });
+  return 'Bearer ' + (await issueTokens({ userId: user.id, email, role, systemRole })).access;
+};
 
 describe('Contact Messages inbox', () => {
   it('puts a public submission in the shared Super Admin and staff inbox', async () => {
@@ -20,9 +25,9 @@ describe('Contact Messages inbox', () => {
     expect(submitted.status).toBe(201);
     expect(submitted.body.data).toMatchObject({ status: 'new' });
     const { id } = submitted.body.data;
-    const staff = bearer('admin', 'staff');
-    const superAdmin = bearer('super_admin', 'superadmin');
-    for (const token of [staff, superAdmin, bearer('applications_reviewer')]) {
+    const staff = await bearer('admin', 'staff');
+    const superAdmin = await bearer('super_admin', 'superadmin');
+    for (const token of [staff, superAdmin, await bearer('applications_reviewer')]) {
       const result = await request(app).get(inbox).set('Authorization', token);
       expect(result.status).toBe(200);
       expect(result.body.data.find((entry: { id: string }) => entry.id === id))
@@ -37,7 +42,7 @@ describe('Contact Messages inbox', () => {
 
   it('keeps contact details out of anonymous and regular user sessions', async () => {
     expect((await request(app).get(inbox)).status).toBe(401);
-    const regularUser = bearer('volunteer', 'user');
+    const regularUser = await bearer('volunteer', 'user');
     expect((await request(app).get(inbox).set('Authorization', regularUser)).status).toBe(403);
     const update = await request(app).patch(inbox + 'test/status')
       .set('Authorization', regularUser).send({ status: 'responded' });

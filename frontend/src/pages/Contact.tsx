@@ -20,7 +20,7 @@ export default function Contact() {
     phone: "",
     subject: "General Inquiry",
     message: "",
-    newsletter_subscription: true,
+    newsletter_subscription: false,
   })
 
   const [loading, setLoading] = useState(false)
@@ -88,7 +88,7 @@ export default function Contact() {
       phone: "",
       subject: "General Inquiry",
       message: "",
-      newsletter_subscription: true,
+      newsletter_subscription: false,
     })
     setSubmittedRef(null)
     setServerError(null)

@@ -251,7 +251,7 @@ export default function Donate() {
               }}
             >
               <Heart size={14} className="text-amber-300" fill="currentColor" />
-              <span>100% Tax Deductible (Section 80G) · Official Foundation Rebuild</span>
+              <span>Tax Benefits Subject to Eligibility · Official Foundation Rebuild</span>
             </span>
 
             <h1 className="font-display text-4xl sm:text-5xl font-extrabold leading-tight mb-4">
@@ -429,7 +429,7 @@ export default function Donate() {
                     <label className="text-xs font-bold uppercase tracking-wider text-slate-500">
                       Choose Donation Amount (INR)
                     </label>
-                    <span className="text-xs text-teal-700 font-semibold">50% Tax Exemption (80G)</span>
+                    <span className="text-xs text-teal-700 font-semibold">Tax benefits subject to eligibility</span>
                   </div>
 
                   <div className="grid grid-cols-2 min-[400px]:grid-cols-3 gap-2.5 sm:gap-3 mb-3">
@@ -683,7 +683,7 @@ export default function Donate() {
                     </div>
                     <div className="flex justify-between text-slate-600">
                       <span>Tax Exemption (80G):</span>
-                      <span className="font-semibold text-emerald-700">Eligible (50%)</span>
+                      <span className="font-semibold text-emerald-700">Subject to eligibility</span>
                     </div>
                     <div className="flex justify-between text-slate-600">
                       <span>Gateway & Processing:</span>
@@ -779,7 +779,7 @@ export default function Donate() {
             {[
               {
                 q: "Is my donation eligible for tax exemption in India?",
-                a: "Yes. Suresh Chandra Nayak Social Welfare Foundation (SCNSWF) is registered under Section 80G of the Indian Income Tax Act. Indian resident donors can claim 50% tax deduction on their total donation amount.",
+                a: "Tax benefits depend on the applicable approval, donation type, and your tax circumstances. Contact us for current documentation before claiming a deduction.",
               },
               {
                 q: "How will I receive my donation receipt?",

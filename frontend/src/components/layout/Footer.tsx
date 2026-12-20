@@ -54,7 +54,7 @@ export default function Footer() {
             </span>
             <span className="inline-flex items-center gap-2 text-xs sm:text-sm text-slate-200 font-medium">
               <Award className="w-5 h-5 text-[#55d5b3]" />
-              <span>100% Tax Exemption Eligible (80G & 12A)</span>
+              <span>Donation Receipts Available</span>
             </span>
             <span className="inline-flex items-center gap-2 text-xs sm:text-sm text-slate-200 font-medium">
               <FileText className="w-5 h-5 text-[#55d5b3]" />

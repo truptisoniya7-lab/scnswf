@@ -14,6 +14,13 @@ import {
 } from '../../db';
 import { sendSuccess, sendPaginated, sendError } from '../../utils/response';
 import { emailService } from '../../services/email.service';
+import type { User } from '../../types';
+
+function publicUser(user: User | null) {
+  if (!user) return null;
+  const { passwordHash: _hash, salt: _salt, authVersion: _version, ...profile } = user;
+  return profile;
+}
 
 export const adminController = {
   // ==========================================
@@ -160,7 +167,7 @@ export const adminController = {
       pageSize: parsedPageSize,
     });
 
-    sendPaginated(res, result.data, result.meta);
+    sendPaginated(res, result.data.map(publicUser), result.meta);
   },
 
   getUser: async (req: Request, res: Response): Promise<void> => {
@@ -182,7 +189,7 @@ export const adminController = {
     );
 
     sendSuccess(res, {
-      user,
+      user: publicUser(user),
       linkedApplications: {
         volunteer: volApps,
         internship: internApps,
@@ -201,13 +208,17 @@ export const adminController = {
       return;
     }
 
+    if (status === 'suspended' && (existing.role === 'super_admin' || existing.systemRole === 'superadmin')) {
+      sendError(res, 403, 'forbidden', 'Cannot suspend a superadmin account.');
+      return;
+    }
     const updated = usersRepo.update(id, {
-      name,
-      phone,
-      registrationRole,
-      status,
-      isActive: status !== 'suspended',
+      ...(name !== undefined ? { name } : {}),
+      ...(phone !== undefined ? { phone } : {}),
+      ...(registrationRole !== undefined ? { registrationRole } : {}),
+      ...(status !== undefined ? { status, isActive: status === 'active' } : {}),
     });
+    await dbStore.flushAuthWrites('users', id);
 
     auditRepo.log({
       actor_user_id: req.user?.userId || 'admin',
@@ -215,10 +226,10 @@ export const adminController = {
       action: 'user.update',
       entity_type: 'User',
       entity_id: id,
-      details: { before: existing, after: updated },
+      details: { before: publicUser(existing), after: publicUser(updated) },
     });
 
-    sendSuccess(res, updated);
+    sendSuccess(res, publicUser(updated));
   },
 
   suspendUser: async (req: Request, res: Response): Promise<void> => {
@@ -235,6 +246,7 @@ export const adminController = {
     }
 
     const updated = usersRepo.suspend(id);
+    await dbStore.flushAuthWrites('users', id);
     auditRepo.log({
       actor_user_id: req.user?.userId || 'admin',
       actor_email: req.user?.email || env.DEFAULT_ADMIN_EMAIL,
@@ -244,7 +256,7 @@ export const adminController = {
       details: { targetEmail: target.email },
     });
 
-    sendSuccess(res, { message: 'User suspended successfully.', user: updated });
+    sendSuccess(res, { message: 'User suspended successfully.', user: publicUser(updated) });
   },
 
   reactivateUser: async (req: Request, res: Response): Promise<void> => {
@@ -256,6 +268,7 @@ export const adminController = {
     }
 
     const updated = usersRepo.reactivate(id);
+    await dbStore.flushAuthWrites('users', id);
     auditRepo.log({
       actor_user_id: req.user?.userId || 'admin',
       actor_email: req.user?.email || env.DEFAULT_ADMIN_EMAIL,
@@ -265,7 +278,7 @@ export const adminController = {
       details: { targetEmail: target.email },
     });
 
-    sendSuccess(res, { message: 'User reactivated successfully.', user: updated });
+    sendSuccess(res, { message: 'User reactivated successfully.', user: publicUser(updated) });
   },
 
   deleteUser: async (req: Request, res: Response): Promise<void> => {
@@ -282,6 +295,7 @@ export const adminController = {
     }
 
     usersRepo.delete(id);
+    await dbStore.flushAuthWrites('users', id);
     auditRepo.log({
       actor_user_id: req.user?.userId || 'admin',
       actor_email: req.user?.email || env.DEFAULT_ADMIN_EMAIL,
@@ -305,6 +319,7 @@ export const adminController = {
     }
 
     const updated = usersRepo.changeSystemRole(id, systemRole);
+    await dbStore.flushAuthWrites('users', id);
     auditRepo.log({
       actor_user_id: req.user?.userId || 'admin',
       actor_email: req.user?.email || env.DEFAULT_ADMIN_EMAIL,
@@ -314,7 +329,7 @@ export const adminController = {
       details: { targetEmail: target.email, previousRole: target.systemRole, newRole: systemRole },
     });
 
-    sendSuccess(res, { message: `System role changed to ${systemRole}.`, user: updated });
+    sendSuccess(res, { message: `System role changed to ${systemRole}.`, user: publicUser(updated) });
   },
 
   // ==========================================

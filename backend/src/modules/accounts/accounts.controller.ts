@@ -1,10 +1,10 @@
+import { issueTokens, validateSession, revokeSession } from '../../services/session.service';
 import { Request, Response } from 'express';
 import { usersRepo, auditRepo, applicationsRepo, dbStore } from '../../db';
 import {
   hashPassword,
   verifyPassword,
   generateAccessToken,
-  generateRefreshToken,
   verifyRefreshToken,
 } from '../../utils/security';
 import { sendSuccess, sendError } from '../../utils/response';
@@ -42,8 +42,7 @@ export const accountsController = {
       role: user.role,
       name: `${user.firstName} ${user.lastName}`.trim(),
     };
-    const access = generateAccessToken(payload);
-    const refresh = generateRefreshToken(payload);
+    const { access, refresh } = await issueTokens(payload);
 
     auditRepo.log({
       actor_user_id: user.id,
@@ -122,8 +121,7 @@ export const accountsController = {
       role: 'volunteer' as const,
       name: result.volunteer.name,
     };
-    const access = generateAccessToken(payload);
-    const refresh = generateRefreshToken(payload);
+    const { access, refresh } = await issueTokens(payload);
 
     auditRepo.log({
       actor_user_id: result.volunteer.id,
@@ -149,63 +147,18 @@ export const accountsController = {
   refresh: async (req: Request, res: Response): Promise<void> => {
     const { refresh } = req.body;
     try {
-      const payload = verifyRefreshToken(refresh);
+      const payload = await validateSession(verifyRefreshToken(refresh));
 
-      // Check users collection first (covers super_admin, staff, volunteer, donor, internship)
-      const user =
-        usersRepo.findById(payload.userId) ||
-        (payload.email ? usersRepo.findByEmail(payload.email) : null);
-
-      if (user) {
-        if (!user.isActive) {
-          sendError(res, 401, 'token_invalid', 'User inactive or no longer exists.');
-          return;
-        }
-
-        const fullName = user.name || `${user.firstName || ''} ${user.lastName || ''}`.trim() || 'Supporter';
-        const computedSystemRole =
-          user.systemRole ||
-          (user.role === 'super_admin' ? 'superadmin' : user.role === 'admin' || user.isStaff ? 'staff' : 'user');
-
-        const access = generateAccessToken({
-          userId: user.id,
-          email: user.email,
-          role: user.role,
-          systemRole: computedSystemRole,
-          name: fullName,
-        });
-
-        sendSuccess(res, { access, accessToken: access });
-        return;
-      }
-
-      // Fallback for approved volunteer applications without a user row
-      if (payload.role === 'volunteer') {
-        const volunteer = otpService.findApprovedVolunteer(payload.email);
-        if (!volunteer || !volunteer.isApproved) {
-          sendError(res, 401, 'token_invalid', 'Volunteer account no longer approved or active.');
-          return;
-        }
-
-        const access = generateAccessToken({
-          userId: volunteer.id,
-          email: volunteer.email,
-          role: 'volunteer',
-          systemRole: 'user',
-          name: volunteer.name,
-        });
-        sendSuccess(res, { access, accessToken: access });
-        return;
-      }
-
-      sendError(res, 401, 'token_invalid', 'User inactive or no longer exists.');
+      const { sid, userId, email, role, systemRole, name } = payload;
+      const access = generateAccessToken({ sid, userId, email, role, systemRole, name });
+      sendSuccess(res, { access, accessToken: access });
     } catch (err) {
       sendError(res, 401, 'token_invalid', 'Token is invalid or expired.');
     }
   },
 
-  logout: async (_req: Request, res: Response): Promise<void> => {
-    // Stateless JWT: client discards access/refresh token
+  logout: async (req: Request, res: Response): Promise<void> => {
+    if (req.user?.sid) await revokeSession(req.user.sid);
     sendSuccess(res, { message: 'Successfully logged out.' });
   },
 
@@ -290,8 +243,7 @@ export const accountsController = {
       role: user.role,
       name: fullName,
     };
-    const access = generateAccessToken(payload);
-    const refresh = generateRefreshToken(payload);
+    const { access, refresh } = await issueTokens(payload);
 
     auditRepo.log({
       actor_user_id: user.id,
@@ -352,8 +304,7 @@ export const accountsController = {
       role: newUser.role,
       name: fullName,
     };
-    const access = generateAccessToken(payload);
-    const refresh = generateRefreshToken(payload);
+    const { access, refresh } = await issueTokens(payload);
 
     auditRepo.log({
       actor_user_id: newUser.id,
@@ -441,6 +392,7 @@ export const accountsController = {
 
     const { hash, salt } = hashPassword(newPassword);
     usersRepo.updatePassword(user.id, hash, salt);
+    await dbStore.flushAuthWrites('users', user.id);
 
     auditRepo.log({
       actor_user_id: user.id,
@@ -528,8 +480,7 @@ export const accountsController = {
       systemRole: computedSystemRole,
       name: fullName,
     };
-    const access = generateAccessToken(payload);
-    const refresh = generateRefreshToken(payload);
+    const { access, refresh } = await issueTokens(payload);
 
     auditRepo.log({
       actor_user_id: user.id,
@@ -634,8 +585,7 @@ export const accountsController = {
       systemRole: computedSystemRole,
       name: fullName,
     };
-    const access = generateAccessToken(payload);
-    const refresh = generateRefreshToken(payload);
+    const { access, refresh } = await issueTokens(payload);
 
     auditRepo.log({
       actor_user_id: user.id,
@@ -743,8 +693,7 @@ export const accountsController = {
       role: newUser.role,
       name: newUser.name,
     };
-    const access = generateAccessToken(payload);
-    const refresh = generateRefreshToken(payload);
+    const { access, refresh } = await issueTokens(payload);
 
     auditRepo.log({
       actor_user_id: newUser.id,
