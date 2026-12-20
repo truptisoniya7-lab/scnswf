@@ -362,6 +362,8 @@ export default function Home() {
                     alt="SCNSWF Project Care health and hygiene medical team in Odisha"
                     className="w-full h-full object-cover"
                     loading="eager"
+                    fetchPriority="high"
+                    decoding="async"
                   />
 
                   {/* Gradient Overlay for Caption */}
@@ -572,6 +574,7 @@ export default function Home() {
                     alt={prog.alt}
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                     loading="lazy"
+                    decoding="async"
                   />
                 </div>
 
@@ -626,6 +629,7 @@ export default function Home() {
                   alt="SCNSWF Founder and medical team with rural community members in Odisha"
                   className="rounded-2xl w-full aspect-[4/3] object-cover"
                   loading="lazy"
+                  decoding="async"
                 />
                 <div className="p-4 text-center">
                   <div className="text-xs font-bold text-emerald-300 uppercase tracking-wider">Ground Operations</div>
@@ -987,6 +991,7 @@ export default function Home() {
                     src={partner.logo}
                     alt={`${partner.name} logo`}
                     loading="lazy"
+                    decoding="async"
                     className="max-h-14 sm:max-h-16 max-w-full w-auto object-contain transition-transform duration-200 group-hover:scale-105"
                   />
                 </div>
