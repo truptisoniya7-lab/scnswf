@@ -26,7 +26,6 @@ export default function PortalLayout() {
 
   // Navigation & UI state
   const [activeTab, setActiveTab] = useState<string>('dashboard')
-  const [eventSearch, setEventSearch] = useState('')
   const [isMobileSidebarOpen, setIsMobileSidebarOpen] = useState(false)
 
   // Event modal state
@@ -205,7 +204,6 @@ export default function PortalLayout() {
         <PortalTopbar
           user={user}
           activeTab={activeTab}
-          onSearch={(query) => { setEventSearch(query); setActiveTab('events') }}
           onOpenMobileMenu={() => setIsMobileSidebarOpen(true)}
           onSelectTab={setActiveTab}
           onLogout={handleLogout}
@@ -235,8 +233,6 @@ export default function PortalLayout() {
           {activeTab === 'events' && (
             <EventsView
               events={upcomingEvents}
-              initialSearch={eventSearch}
-              key={eventSearch}
               joinedEventIds={joinedEventIds}
               onSelectEvent={handleSelectEvent}
             />

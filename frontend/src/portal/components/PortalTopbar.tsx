@@ -2,12 +2,11 @@ import { getProfileRole } from '../profileRole'
 import { useState, useRef, useEffect } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { NotificationsDropdown } from './NotificationsDropdown'
-import { ChevronDown, User, Globe, LogOut, Menu, ArrowLeft, Search, Plus } from 'lucide-react'
+import { ChevronDown, User, Globe, LogOut, Menu, ArrowLeft, Plus } from 'lucide-react'
 import type { PortalUser } from '../api/portalApi'
 
 interface PortalTopbarProps {
   activeTab: string
-  onSearch: (query: string) => void
   user: PortalUser
   onOpenMobileMenu: () => void
   onSelectTab: (tab: string) => void
@@ -17,14 +16,12 @@ interface PortalTopbarProps {
 export function PortalTopbar({
   user,
   activeTab,
-  onSearch,
   onOpenMobileMenu,
   onSelectTab,
   onLogout,
 }: PortalTopbarProps) {
   const navigate = useNavigate()
-  const [query, setQuery] = useState('')
-  const titles: Record<string, string> = { dashboard: 'Dashboard / Overview', activities: 'My Activities', events: 'Events & Camps', programs: 'Health Programs', community: 'Community Impact', resources: 'Resources & Kits', settings: 'Profile Settings', help: 'Help & Support' }
+  const titles: Record<string, string> = { dashboard: 'Dashboard', activities: 'My Activities', events: 'Events & Camps', programs: 'Health Programs', community: 'Community Impact', resources: 'Resources & Kits', settings: 'Profile Settings', help: 'Help & Support' }
   const [isProfileOpen, setIsProfileOpen] = useState(false)
   const profileRef = useRef<HTMLDivElement>(null)
 
@@ -73,15 +70,9 @@ export function PortalTopbar({
         <h2 className="profile-page-title">{titles[activeTab] || 'My Profile'}</h2>
         <span className="profile-date">{new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}</span>
       </div>
-      <form className="profile-search" role="search" onSubmit={e => { e.preventDefault(); onSearch(query.trim()) }}>
-        <Search size={16} aria-hidden="true" />
-        <input aria-label="Search events and camps" placeholder="Search camps, events, locations..." value={query} onChange={e => setQuery(e.target.value)} />
-        <button type="submit" aria-label="Search"><ArrowLeft size={15} className="rotate-180" /></button>
-      </form>
-      <button className="profile-button profile-button-orange profile-topbar-cta" onClick={() => onSelectTab('events')}><Plus size={16} />Join a Camp</button>
-
       {/* Right side: Notifications + User Profile */}
       <div className="flex items-center gap-2 ml-auto shrink-0">
+        <button type="button" className="profile-button profile-button-orange profile-topbar-cta" onClick={() => onSelectTab('events')}><Plus size={16} />Join a Camp</button>
         {/* Notifications */}
         <NotificationsDropdown />
 
