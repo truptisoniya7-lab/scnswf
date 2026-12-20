@@ -9,7 +9,7 @@ import {
 import {
   PieChart, Pie, Cell, ResponsiveContainer, Tooltip, Legend
 } from "recharts"
-import { ImagePlaceholder, PlaceholderBanner } from "../components/ui/ImagePlaceholder"
+import { ImagePlaceholder } from "../components/ui/ImagePlaceholder"
 import { useImpactMetrics, useImpactStories } from "../hooks/useImpact"
 import type { ImpactMetric, ImpactStory } from "../types"
 
@@ -205,14 +205,10 @@ export default function Impact() {
         </div>
       </section>
 
-      {/* ── Honest Framework & Disclaimer ── */}
+      {/* ── Community Care & Accountability ── */}
       <section className="py-12 md:py-16 bg-white">
         <div className="container-custom max-w-4xl">
-          <PlaceholderBanner
-            message="Data Transparency Commitment: SCNSWF strictly avoids inflating beneficiary figures. Verified, audited operational metrics and financial disclosures are compiled annually and published openly."
-          />
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-center mt-8">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
             <div className="p-6 rounded-2xl border border-slate-200 bg-slate-50/50 shadow-sm">
               <div className="w-12 h-12 rounded-xl flex items-center justify-center mx-auto mb-3 bg-teal-50 text-teal-700">
                 <Stethoscope size={24} />
