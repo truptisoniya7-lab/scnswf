@@ -13,8 +13,8 @@ export const getImpactMetrics = async (programId?: string): Promise<ImpactMetric
   return response.data.data
 }
 
-export const getImpactStories = async (params?: GetStoriesParams): Promise<PaginatedResponse<ImpactStory>> => {
-  const response = await apiClient.get<PaginatedResponse<ImpactStory>>('/impact/stories/', { params })
+export const getImpactStories = async (params?: GetStoriesParams, signal?: AbortSignal): Promise<PaginatedResponse<ImpactStory>> => {
+  const response = await apiClient.get<PaginatedResponse<ImpactStory>>('/impact/stories/', { params, signal })
   return response.data
 }
 

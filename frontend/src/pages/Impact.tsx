@@ -3,15 +3,15 @@ import { motion } from "framer-motion"
 import { Link } from "react-router-dom"
 import {
   Heart, Users, MapPin, ArrowRight,
-  TrendingUp, FileText, ChevronRight,
+  TrendingUp, FileText,
   Stethoscope, ShieldCheck, CheckCircle2
 } from "lucide-react"
 import {
   PieChart, Pie, Cell, ResponsiveContainer, Tooltip, Legend
 } from "recharts"
 import { ImagePlaceholder } from "../components/ui/ImagePlaceholder"
-import { useImpactMetrics, useImpactStories } from "../hooks/useImpact"
-import type { ImpactMetric, ImpactStory } from "../types"
+import { useImpactMetrics } from "../hooks/useImpact"
+import type { ImpactMetric } from "../types"
 
 /* ── Official Targeted Reach ── */
 const DISTRICT_FOCUS = [
@@ -20,31 +20,6 @@ const DISTRICT_FOCUS = [
   { name: "Puri Coastal Areas", focus: "Community healthcare across coastal areas" },
   { name: "Cuttack Region", focus: "Healthcare camps and urban and peri-urban outreach" },
   { name: "Tribal Hamlets", focus: "Remote-community medical outreach and health support" },
-]
-
-/* ── Official Stories ── */
-const DEFAULT_STORIES = [
-  {
-    title: "Elderly Diabetes Care",
-    summary: "“Before the health camp, I had no access to a doctor. SCNSWF’s free consultation helped me detect and manage my diabetes early. They gave me hope and guidance for elderly diabetes care in India.”",
-    program: "Healthcare",
-    district: "Bhubaneswar",
-    slug: "elderly-diabetes-care",
-  },
-  {
-    title: "Menstrual Health Awareness",
-    summary: "A college student shared that the menstrual hygiene session changed how she viewed her health and gave her confidence to discuss and adopt sustainable practices.",
-    program: "Health Awareness",
-    district: "KIIT University",
-    slug: "menstrual-health-awareness",
-  },
-  {
-    title: "Maternal Healthcare",
-    summary: "A young mother received prenatal care and nutrition guidance that supported a healthy pregnancy and birth in a rural village.",
-    program: "Maternal Care",
-    district: "Rural Odisha",
-    slug: "maternal-healthcare",
-  },
 ]
 
 const OFFICIAL_RESOURCE_BREAKDOWN = [
@@ -58,7 +33,6 @@ const OFFICIAL_RESOURCE_BREAKDOWN = [
 export default function Impact() {
   // Live API hooks
   const { data: apiMetrics, isLoading: loadingMetrics } = useImpactMetrics()
-  const { data: apiStoriesResponse, isLoading: loadingStories } = useImpactStories()
 
   // Format metrics
   const displayMetrics = useMemo(() => {
@@ -78,21 +52,6 @@ export default function Impact() {
       { id: "m4", label: "Districts Reached", value: "5", unit: "district areas" },
     ]
   }, [apiMetrics])
-
-  // Format stories
-  const displayStories = useMemo(() => {
-    if (apiStoriesResponse && apiStoriesResponse.data && apiStoriesResponse.data.length > 0) {
-      return apiStoriesResponse.data.map((s: ImpactStory) => ({
-        id: s.id,
-        title: s.title,
-        summary: s.summary,
-        program: "Field Program",
-        district: "Odisha Block",
-        slug: s.slug,
-      }))
-    }
-    return DEFAULT_STORIES
-  }, [apiStoriesResponse])
 
   return (
     <>
@@ -345,60 +304,17 @@ export default function Impact() {
         </div>
       </section>
 
-      {/* ── Stories of Change Preview (Live API Integrated) ── */}
-      <section className="py-14 md:py-20 bg-white border-t border-slate-200">
-        <div className="container-custom">
-          <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
-            <div>
-              <div className="flex items-center gap-2 mb-2">
-                <span className="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full text-teal-800 bg-teal-50 inline-block">
-                  Field Narratives
-                </span>
-                {apiStoriesResponse?.data && apiStoriesResponse.data.length > 0 && (
-                  <span className="text-xs text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200 font-mono">
-                    Live Data
-                  </span>
-                )}
-              </div>
-              <h2 className="font-display text-3xl font-bold text-slate-900">Stories of Impact</h2>
-            </div>
-            <Link to="/stories" className="inline-flex items-center gap-1.5 text-xs font-bold text-teal-700 hover:text-teal-900">
-              All Stories of Change <ArrowRight size={14} />
-            </Link>
+      <section className="py-12 md:py-16 bg-white border-t border-slate-200" aria-labelledby="impact-stories-link">
+        <div className="container-custom flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <h2 id="impact-stories-link" className="font-display text-2xl font-bold text-slate-900">Stories &amp; Health Insights</h2>
+            <p className="mt-2 text-sm text-slate-600">Read stories from our community programs and explore health insights.</p>
           </div>
-
-          {loadingStories ? (
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 animate-pulse">
-              {[1, 2, 3].map((n) => (
-                <div key={n} className="p-6 rounded-2xl border border-slate-200 bg-slate-50 h-48" />
-              ))}
-            </div>
-          ) : (
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {displayStories.map((s) => (
-                <div key={s.slug} className="p-6 rounded-2xl border border-slate-200 bg-white shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow">
-                  <div>
-                    <div className="flex items-center justify-between mb-3 text-xs">
-                      <span className="font-semibold text-teal-700 px-2.5 py-0.5 rounded-full bg-teal-50 border border-teal-100">
-                        {s.program}
-                      </span>
-                      <span className="text-slate-400 flex items-center gap-1">
-                        <MapPin size={12} /> {s.district}
-                      </span>
-                    </div>
-                    <h3 className="font-display font-bold text-base text-slate-900 mb-2">{s.title}</h3>
-                    <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">{s.summary}</p>
-                  </div>
-                  <Link to={`/stories/${s.slug}`} className="inline-flex items-center gap-1 text-xs font-bold text-teal-700 hover:text-teal-900">
-                    Read narrative <ChevronRight size={14} />
-                  </Link>
-                </div>
-              ))}
-            </div>
-          )}
+          <Link to="/stories" className="inline-flex items-center gap-2 rounded-xl bg-[#134a48] px-4 py-3 text-sm font-semibold text-white hover:bg-[#0d3634] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#134a48]">
+            Browse all stories <ArrowRight size={16} aria-hidden="true" />
+          </Link>
         </div>
       </section>
-
       {/* ── Statutory Filings & Annual Reports ── */}
       <section className="py-14 bg-slate-50 border-t border-slate-200">
         <div className="container-custom max-w-4xl text-center">

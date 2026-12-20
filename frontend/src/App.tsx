@@ -19,7 +19,6 @@ const Partnerships   = lazy(() => import('./pages/Partnerships'))
 const Donate         = lazy(() => import('./pages/Donate'))
 const Gallery        = lazy(() => import('./pages/Gallery'))
 const Stories        = lazy(() => import('./pages/Stories'))
-const StoryDetail    = lazy(() => import('./pages/StoryDetail'))
 const Contact        = lazy(() => import('./pages/Contact'))
 const PrivacyPolicy  = lazy(() => import('./pages/legal/PrivacyPolicy'))
 const Terms          = lazy(() => import('./pages/legal/Terms'))
@@ -120,7 +119,7 @@ export default function App() {
             <Route path="/donate"                 element={<Donate />} />
             <Route path="/gallery"                element={<Gallery />} />
             <Route path="/stories"                element={<Stories />} />
-            <Route path="/stories/:slug"          element={<StoryDetail />} />
+            <Route path="/stories/:slug"          element={<Navigate to="/stories" replace />} />
             <Route path="/contact"                element={<Contact />} />
             <Route path="/privacy-policy"         element={<PrivacyPolicy />} />
             <Route path="/terms"                  element={<Terms />} />
