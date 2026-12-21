@@ -1,5 +1,5 @@
 import './profile.css'
-import { useState, useEffect, useCallback } from 'react'
+import { useState, useEffect, useCallback, useRef } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { portalApi, type PortalDashboardData, type PortalEvent, type PortalUser } from './api/portalApi'
 import { passwordlessAuthApi } from '../lib/api/auth'
@@ -43,14 +43,22 @@ export default function PortalLayout() {
     }, 4000)
   }
 
-  // Load dashboard data
-  const loadDashboard = useCallback(async () => {
-    setIsLoading(true)
-    setError(null)
+  // Keep the most recent request from being overwritten by an older response.
+  const dashboardRequest = useRef(0)
+  const loadDashboard = useCallback(async (background = false) => {
+    const request = ++dashboardRequest.current
+    if (!background) {
+      setIsLoading(true)
+      setError(null)
+    }
     try {
       const res = await portalApi.getDashboard()
-      setData(res)
+      if (request === dashboardRequest.current) {
+        setData(res)
+        setError(null)
+      }
     } catch (err: any) {
+      if (request !== dashboardRequest.current || background) return
       console.error('Failed to load portal data:', err)
       const msg =
         err?.response?.data?.message ||
@@ -58,13 +66,27 @@ export default function PortalLayout() {
         'Unable to load your dashboard. Please make sure you are logged in.'
       setError(msg)
     } finally {
-      setIsLoading(false)
+      if (request === dashboardRequest.current) setIsLoading(false)
     }
   }, [])
 
   useEffect(() => {
     loadDashboard()
   }, [loadDashboard])
+
+  const hasDashboard = data !== null
+  useEffect(() => {
+    if (!hasDashboard) return
+    const refresh = () => {
+      if (document.visibilityState === 'visible') void loadDashboard(true)
+    }
+    window.addEventListener('focus', refresh)
+    const timer = window.setInterval(refresh, 30_000)
+    return () => {
+      window.removeEventListener('focus', refresh)
+      window.clearInterval(timer)
+    }
+  }, [hasDashboard, loadDashboard])
 
   // Logout handler
   const handleLogout = async () => {
@@ -85,15 +107,7 @@ export default function PortalLayout() {
     setIsJoining(true)
     try {
       const res = await portalApi.joinEvent(eventId)
-      if (data) {
-        setData({
-          ...data,
-          stats: res.stats,
-          joinedEventIds: res.joinedEventIds,
-          pendingEventIds: res.pendingEventIds,
-          recentActivities: res.recentActivities,
-        })
-      }
+      await loadDashboard(true)
       showToast('success', res.message || 'You have successfully joined the event!')
       // Brief delay before closing modal
       setTimeout(() => {
@@ -146,7 +160,7 @@ export default function PortalLayout() {
         <div className="flex items-center gap-3">
           <button
             type="button"
-            onClick={loadDashboard}
+            onClick={() => void loadDashboard()}
             className="px-5 py-2.5 rounded-xl bg-[#124734] text-white text-xs font-bold hover:bg-[#0c3325] transition-colors cursor-pointer"
           >
             Retry Loading

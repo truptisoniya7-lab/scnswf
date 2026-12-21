@@ -447,6 +447,7 @@ export const applicationsRepo = {
   },
 
   findAllUnified: (options?: {
+    applicationId?: string;
     type?: string;
     status?: string;
     q?: string;
@@ -556,6 +557,10 @@ export const applicationsRepo = {
 
     let unified: any[] = allCombined;
 
+    if (options?.applicationId) {
+      unified = unified.filter((application) => application.id === options.applicationId);
+    }
+
     if (options?.type && options.type !== 'all') {
       unified = unified.filter((a) => a.type === options.type);
     }
@@ -619,8 +624,7 @@ export const applicationsRepo = {
   },
 
   findUnifiedById: (id: string) => {
-    const res = applicationsRepo.findAllUnified({ page: 1, pageSize: 50000 });
-    return res.data.find((a: any) => a.id === id) || null;
+    return applicationsRepo.findAllUnified({ applicationId: id, pageSize: 1 }).data[0] || null;
   },
 
   updateUnifiedStatus: (
