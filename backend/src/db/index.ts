@@ -485,6 +485,7 @@ export const applicationsRepo = {
         phone: a.phone,
         status: normalizeStatus(a.status),
         submittedAt: a.created_at,
+        startDate: (a as any).start_date || ((a as any).status === 'accepted' ? [...((a as any).status_history || [])].reverse().find((entry: any) => entry.status === 'approved')?.at?.slice(0, 10) : null),
         reviewerId: rev.reviewerId,
         reviewerName: rev.reviewerName,
         rejectionReason: (a as any).rejection_reason,
@@ -510,6 +511,7 @@ export const applicationsRepo = {
         phone: a.phone,
         status: normalizeStatus(a.status),
         submittedAt: a.created_at,
+        startDate: (a as any).start_date || ((a as any).status === 'accepted' ? [...((a as any).status_history || [])].reverse().find((entry: any) => entry.status === 'approved')?.at?.slice(0, 10) : null),
         reviewerId: rev.reviewerId,
         reviewerName: rev.reviewerName,
         rejectionReason: (a as any).rejection_reason,
@@ -625,7 +627,8 @@ export const applicationsRepo = {
     id: string,
     status: 'pending' | 'under_review' | 'approved' | 'rejected',
     changedBy: string,
-    reason?: string
+    reason?: string,
+    startDate?: string
   ) => {
     let updated: any = null;
     const historyEntry = {
@@ -642,6 +645,8 @@ export const applicationsRepo = {
         const item = state.volunteerApplications[vIdx] as any;
         item.status = status === 'approved' ? 'accepted' : status === 'pending' ? 'new' : status === 'under_review' ? 'in_review' : status;
         item.rejection_reason = reason || null;
+        if (status === 'approved') item.start_date = startDate || new Date().toISOString().slice(0, 10);
+        else if (status === 'rejected') item.start_date = null;
         item.reviewer_id = item.reviewer_id || changedBy;
         item.status_history = item.status_history || [];
         item.status_history.push(historyEntry);
@@ -656,6 +661,8 @@ export const applicationsRepo = {
         const item = state.internshipApplications[iIdx] as any;
         item.status = status === 'approved' ? 'accepted' : status === 'pending' ? 'new' : status === 'under_review' ? 'in_review' : status;
         item.rejection_reason = reason || null;
+        if (status === 'approved') item.start_date = startDate || new Date().toISOString().slice(0, 10);
+        else if (status === 'rejected') item.start_date = null;
         item.reviewer_id = item.reviewer_id || changedBy;
         item.status_history = item.status_history || [];
         item.status_history.push(historyEntry);

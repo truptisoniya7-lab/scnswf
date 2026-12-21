@@ -9,6 +9,7 @@ interface DashboardViewProps {
   upcomingEvents: PortalEvent[]
   recentActivities: PortalActivity[]
   joinedEventIds: string[]
+  pendingEventIds?: string[]
   onSelectEvent: (event: PortalEvent) => void
   onNavigateTab: (tab: string) => void
 }
@@ -25,10 +26,11 @@ function activityStyle(text: string) {
   return { icon: CheckCircle2, label: 'Account', tone: 'sage' }
 }
 
-export function DashboardView({ user, stats, upcomingEvents, recentActivities, joinedEventIds, onSelectEvent, onNavigateTab }: DashboardViewProps) {
+export function DashboardView({ user, stats, upcomingEvents, recentActivities, joinedEventIds, pendingEventIds = [], onSelectEvent, onNavigateTab }: DashboardViewProps) {
   const role = getProfileRole(user)
   const event = upcomingEvents[0]
   const isJoined = event ? joinedEventIds.includes(event.id) : false
+  const isPending = event ? pendingEventIds.includes(event.id) : false
   const hoursGoal = Math.max(50, Math.ceil(stats.volunteerHours / 50) * 50)
   const hoursPercent = Math.min(100, Math.max(0, stats.volunteerHours / hoursGoal * 100))
 
@@ -73,6 +75,14 @@ export function DashboardView({ user, stats, upcomingEvents, recentActivities, j
       </div>
 
       <div className="profile-details-grid">
+        {(user.applications?.length || user.applicationStatus) && <section className="profile-card profile-activity-card">
+          <div className="profile-section-heading"><h2>Volunteer & Internship Applications</h2></div>
+          {(user.applications?.length ? user.applications : [{ type: user.applicationType || 'Participation', status: user.applicationStatus || '', startDate: user.applicationStartDate }]).map((application, index) => {
+            const start = application.startDate ? new Date(`${application.startDate}T00:00:00`) : null
+            const active = !!start && start.getTime() <= new Date().setHours(0, 0, 0, 0)
+            return <div key={`${application.type}-${index}`} className="mt-3 border-t border-[#eee8de] pt-3 first:border-0 first:pt-0"><p className="text-sm font-semibold text-[#143d2e]">{application.type}</p><p className="mt-1 text-sm capitalize text-[#526058]">{application.status.replace('_', ' ')}</p>{application.status === 'approved' && start && <p className="mt-1 text-sm text-[#526058]">{active ? 'Active since' : 'Starts on'} {start.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}</p>}</div>
+          })}
+        </section>}
         <section className="profile-card profile-event-card">
           <div className="profile-section-heading"><h2>Upcoming Events</h2><button onClick={() => onNavigateTab('events')}>View All <ArrowRight size={16} /></button></div>
           {event ? <div className="profile-event-layout">
@@ -85,7 +95,7 @@ export function DashboardView({ user, stats, upcomingEvents, recentActivities, j
             </div>
             <div className="profile-event-preview">
               <img src={event.cover_image_url || '/images/gallery/urban-clinic.jpg'} alt={event.title} onError={e => { e.currentTarget.onerror = null; e.currentTarget.src = '/images/gallery/urban-clinic.jpg' }} />
-              <div className="profile-button-row"><button className="profile-button profile-button-outline" onClick={() => onSelectEvent(event)}>View Details</button><button className="profile-button profile-button-green" onClick={() => onSelectEvent(event)}>{isJoined ? 'Attending' : 'Join Camp'}</button></div>
+              <div className="profile-button-row"><button className="profile-button profile-button-outline" onClick={() => onSelectEvent(event)}>View Details</button><button className="profile-button profile-button-green" onClick={() => onSelectEvent(event)}>{isJoined ? 'Attending' : isPending ? 'Awaiting Approval' : 'Join Camp'}</button></div>
             </div>
           </div> : <div className="profile-empty"><Calendar size={30} /><h3>More opportunities are on the way</h3><p>New events and camps will appear here when announced.</p><button className="profile-text-link" onClick={() => onNavigateTab('programs')}>Explore our programs <ArrowRight size={16} /></button></div>}
         </section>

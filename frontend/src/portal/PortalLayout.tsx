@@ -90,6 +90,7 @@ export default function PortalLayout() {
           ...data,
           stats: res.stats,
           joinedEventIds: res.joinedEventIds,
+          pendingEventIds: res.pendingEventIds,
           recentActivities: res.recentActivities,
         })
       }
@@ -162,7 +163,7 @@ export default function PortalLayout() {
     )
   }
 
-  const { user, stats, upcomingEvents, recentActivities, joinedEventIds } = data
+  const { user, stats, upcomingEvents, recentActivities, joinedEventIds, pendingEventIds = [] } = data
 
   return (
     <div className="profile-shell min-h-screen text-slate-800 flex">
@@ -218,6 +219,7 @@ export default function PortalLayout() {
               upcomingEvents={upcomingEvents}
               recentActivities={recentActivities}
               joinedEventIds={joinedEventIds}
+              pendingEventIds={pendingEventIds}
               onSelectEvent={handleSelectEvent}
               onNavigateTab={(tab) => {
                 setActiveTab(tab)
@@ -227,13 +229,14 @@ export default function PortalLayout() {
           )}
 
           {activeTab === 'activities' && (
-            <ActivitiesView stats={stats} activities={recentActivities} />
+            <ActivitiesView stats={stats} activities={recentActivities} applicationType={user.applicationType} applicationStatus={user.applicationStatus} applicationStartDate={user.applicationStartDate} applications={user.applications} />
           )}
 
           {activeTab === 'events' && (
             <EventsView
               events={upcomingEvents}
               joinedEventIds={joinedEventIds}
+              pendingEventIds={pendingEventIds}
               onSelectEvent={handleSelectEvent}
             />
           )}
@@ -265,6 +268,7 @@ export default function PortalLayout() {
         isOpen={isEventModalOpen}
         onClose={() => setIsEventModalOpen(false)}
         isJoined={selectedEvent ? joinedEventIds.includes(selectedEvent.id) : false}
+        isPending={selectedEvent ? pendingEventIds.includes(selectedEvent.id) : false}
         onJoin={handleJoinEvent}
         isJoining={isJoining}
       />

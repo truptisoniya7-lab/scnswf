@@ -39,6 +39,7 @@ export const ApplicationDetailModal: React.FC<ApplicationDetailModalProps> = ({
   const [isAssigning, setIsAssigning] = useState(false);
   const [rejectReason, setRejectReason] = useState('');
   const [showRejectInput, setShowRejectInput] = useState(false);
+  const [startDate, setStartDate] = useState(() => new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10));
 
   const [confirmDialog, setConfirmDialog] = useState<{
     isOpen: boolean;
@@ -127,7 +128,8 @@ export const ApplicationDetailModal: React.FC<ApplicationDetailModalProps> = ({
         await adminApi.updateApplicationStatus(
           liveApp.id,
           status,
-          status === 'rejected' && rejectReason.trim() ? rejectReason.trim() : undefined
+          status === 'rejected' && rejectReason.trim() ? rejectReason.trim() : undefined,
+          status === 'approved' ? startDate : undefined
         );
         setConfirmDialog((prev) => ({ ...prev, isOpen: false }));
         setShowRejectInput(false);
@@ -409,7 +411,11 @@ export const ApplicationDetailModal: React.FC<ApplicationDetailModalProps> = ({
 
               {/* Sticky Footer Action Buttons */}
               {!showRejectInput && (
-                <div className="p-4 border-t border-[#263D38] bg-[#0B1D1F] flex items-center justify-between gap-2">
+                <div className="p-4 border-t border-[#263D38] bg-[#0B1D1F] flex flex-wrap items-center justify-between gap-2">
+                  <label className="flex items-center gap-2 text-[11px] text-[#8EA39D]">
+                    Start date
+                    <input type="date" value={startDate} onChange={(e) => setStartDate(e.target.value)} className="rounded-lg border border-[#263D38] bg-[#122526] px-2 py-1.5 text-xs text-[#CFCAC0]" />
+                  </label>
                   <button
                     type="button"
                     onClick={() => handleStatusChange('under_review')}

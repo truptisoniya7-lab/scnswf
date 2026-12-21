@@ -41,6 +41,7 @@ service cloud.firestore {
     match /adminProfiles/{id} { allow read, write: if false; }
     match /auditLogs/{id} { allow read, write: if false; }
     match /authSessions/{id} { allow read, write: if false; }
+    match /userPortalData/{id} { allow read, write: if false; }
     match /{document=**} { allow read, write: if false; }
   }
 }

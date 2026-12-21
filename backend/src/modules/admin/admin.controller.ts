@@ -371,7 +371,7 @@ export const adminController = {
 
   updateApplicationStatus: async (req: Request, res: Response): Promise<void> => {
     const { id } = req.params;
-    const { status, reason } = req.body;
+    const { status, reason, startDate } = req.body;
 
     const app = applicationsRepo.findUnifiedById(id);
     if (!app) {
@@ -380,7 +380,7 @@ export const adminController = {
     }
 
     const actor = req.user?.email || 'Admin';
-    const updated = applicationsRepo.updateUnifiedStatus(id, status, actor, reason?.trim() || undefined);
+    const updated = applicationsRepo.updateUnifiedStatus(id, status, actor, reason?.trim() || undefined, startDate);
 
     auditRepo.log({
       actor_user_id: req.user?.userId || 'admin',
@@ -388,7 +388,7 @@ export const adminController = {
       action: `application.${status}`,
       entity_type: 'Application',
       entity_id: id,
-      details: { previousStatus: app.status, newStatus: status, reason: reason || null },
+      details: { previousStatus: app.status, newStatus: status, reason: reason || null, startDate: status === 'approved' ? startDate || null : null },
     });
 
     // Fire email notification to applicant
@@ -396,7 +396,7 @@ export const adminController = {
       emailService.sendGenericEmail({
         toEmail: app.email,
         subject: `Your ${app.type === 'internship' ? 'Internship' : 'Volunteer'} Application has been Approved!`,
-        bodyText: `Dear ${app.applicantName},\n\nWe are pleased to inform you that your application for the ${app.type} program at Suresh Chandra Nayak Social Welfare Foundation has been approved!\n\nOur team will contact you soon with next steps.\n\nWarm regards,\nSCNSWF Team`,
+        bodyText: `Dear ${app.applicantName},\n\nWe are pleased to inform you that your application for the ${app.type} program at Suresh Chandra Nayak Social Welfare Foundation has been approved!\n\nYour start date is ${updated?.start_date || startDate || new Date().toISOString().slice(0, 10)}.\n\nOur team will contact you with next steps.\n\nWarm regards,\nSCNSWF Team`,
       }).catch((e: any) => console.warn('[Email] App approved email warning:', e));
     } else if (status === 'rejected') {
       const reasonLine = reason?.trim() ? `\n\nReason: ${reason.trim()}` : '';
@@ -408,6 +408,45 @@ export const adminController = {
     }
 
     sendSuccess(res, { message: `Application marked as ${status}.`, application: updated });
+  },
+
+  listPendingEventRegistrations: async (_req: Request, res: Response): Promise<void> => {
+    const state = dbStore.getState();
+    const events = new Map((state.events || []).map((event: any) => [event.id, event]));
+    const registrations = Object.entries(state.userPortalData || {}).flatMap(([userId, data]: [string, any]) =>
+      (data.eventRegistrations || []).filter((registration: any) => registration.status === 'pending').map((registration: any) => ({
+        userId,
+        eventId: registration.eventId,
+        registeredAt: registration.registeredAt,
+        event: events.get(registration.eventId) || null,
+        user: usersRepo.findById(userId) || null,
+      }))
+    );
+    sendSuccess(res, registrations);
+  },
+
+  updateEventRegistrationStatus: async (req: Request, res: Response): Promise<void> => {
+    const { userId, eventId } = req.params;
+    const { status } = req.body;
+    const state = dbStore.getState();
+    const data = state.userPortalData?.[userId];
+    const registration = data?.eventRegistrations?.find((item: any) => item.eventId === eventId);
+    if (!registration) {
+      sendError(res, 404, 'not_found', 'Event registration not found.');
+      return;
+    }
+    registration.status = status;
+    registration.reviewedAt = new Date().toISOString();
+    registration.reviewedBy = req.user?.email || 'Staff';
+    data.joinedEventIds = data.joinedEventIds || [];
+    if (status === 'confirmed' && !data.joinedEventIds.includes(eventId)) data.joinedEventIds.push(eventId);
+    if (status === 'rejected') data.joinedEventIds = data.joinedEventIds.filter((id: string) => id !== eventId);
+    const event = (state.events || []).find((item: any) => item.id === eventId);
+    data.activities = [{ id: `act-${Date.now()}`, text: `Event registration ${status}: ${event?.title || eventId}`, timestamp: new Date().toLocaleDateString('en-IN') }, ...(data.activities || [])];
+    dbStore.update(() => { });
+    dbStore.syncDocument('userPortalData', userId, data);
+    auditRepo.log({ actor_user_id: req.user?.userId || 'staff', actor_email: req.user?.email || 'Staff', action: `event_registration.${status}`, entity_type: 'Event', entity_id: eventId, details: { userId } });
+    sendSuccess(res, { message: `Event registration ${status}.`, registration });
   },
 
   assignApplicationReviewer: async (req: Request, res: Response): Promise<void> => {

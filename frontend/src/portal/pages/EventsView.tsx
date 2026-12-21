@@ -6,10 +6,11 @@ interface EventsViewProps {
   initialSearch?: string
   events: PortalEvent[]
   joinedEventIds: string[]
+  pendingEventIds?: string[]
   onSelectEvent: (event: PortalEvent) => void
 }
 
-export function EventsView({ events, joinedEventIds, onSelectEvent, initialSearch = '' }: EventsViewProps) {
+export function EventsView({ events, joinedEventIds, pendingEventIds = [], onSelectEvent, initialSearch = '' }: EventsViewProps) {
   const [searchTerm, setSearchTerm] = useState(initialSearch)
 
   const filteredEvents = events.filter((e) =>
@@ -56,6 +57,7 @@ export function EventsView({ events, joinedEventIds, onSelectEvent, initialSearc
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {filteredEvents.map((evt) => {
           const isJoined = joinedEventIds.includes(evt.id)
+          const isPending = pendingEventIds.includes(evt.id)
           return (
             <div
               key={evt.id}
@@ -77,6 +79,7 @@ export function EventsView({ events, joinedEventIds, onSelectEvent, initialSearc
                       <span>Attending</span>
                     </span>
                   )}
+                  {isPending && <span className="absolute top-3 right-3 px-3 py-1 rounded-full bg-amber-500 text-white text-[11px] font-bold shadow-md">Awaiting approval</span>}
                 </div>
 
                 <div className="p-5 space-y-2">
@@ -105,12 +108,12 @@ export function EventsView({ events, joinedEventIds, onSelectEvent, initialSearc
                   type="button"
                   onClick={() => onSelectEvent(evt)}
                   className={`w-full py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-                    isJoined
+                    isJoined || isPending
                       ? 'bg-[#edf7f0] text-[#14533d] hover:bg-[#d8eedf]'
                       : 'bg-[#124734] hover:bg-[#0c3325] text-white shadow-xs'
                   }`}
                 >
-                  {isJoined ? 'View Registration Details' : 'View Details & Join \u2192'}
+                  {isJoined || isPending ? 'View Registration Details' : 'View Details & Join \u2192'}
                 </button>
               </div>
             </div>

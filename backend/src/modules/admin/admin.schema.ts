@@ -17,7 +17,10 @@ export const systemRoleUpdateSchema = z.object({
 export const applicationStatusSchema = z.object({
   status: z.enum(['pending', 'under_review', 'approved', 'rejected']),
   reason: z.string().optional(),
+  startDate: z.string().date().optional(),
 });
+
+export const eventRegistrationStatusSchema = z.object({ status: z.enum(['confirmed', 'rejected']) });
 
 export const applicationNoteSchema = z.object({
   text: z.string().min(1, 'Note content cannot be empty'),

@@ -8,4 +8,5 @@ export const createEventSchema = z.object({
   start_datetime: z.string().datetime(),
   end_datetime: z.string().datetime(),
   status: z.enum(['draft', 'published', 'cancelled']).default('published'),
+  requires_approval: z.boolean().optional().default(false),
 });

@@ -6,6 +6,7 @@ import {
   userUpdateSchema,
   systemRoleUpdateSchema,
   applicationStatusSchema,
+  eventRegistrationStatusSchema,
   applicationNoteSchema,
   bulkApplicationsSchema,
   assignReviewerSchema,
@@ -83,6 +84,8 @@ router.patch(
   asyncRoute(adminController.assignApplicationReviewer)
 );
 router.delete('/applications/:id', authorize(applicationRoles), asyncRoute(adminController.deleteApplication));
+router.get('/event-registrations/pending', authorize(staffRoles), asyncRoute(adminController.listPendingEventRegistrations));
+router.patch('/event-registrations/:userId/:eventId', authorize(staffRoles), validateRequest({ body: eventRegistrationStatusSchema }), asyncRoute(adminController.updateEventRegistrationStatus));
 
 // ==========================================
 // 4. DONATIONS (staff+)

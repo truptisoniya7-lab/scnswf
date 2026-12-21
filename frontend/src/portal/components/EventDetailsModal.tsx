@@ -6,6 +6,7 @@ interface EventDetailsModalProps {
   isOpen: boolean
   onClose: () => void
   isJoined: boolean
+  isPending: boolean
   onJoin: (eventId: string) => Promise<void>
   isJoining: boolean
 }
@@ -15,6 +16,7 @@ export function EventDetailsModal({
   isOpen,
   onClose,
   isJoined,
+  isPending,
   onJoin,
   isJoining,
 }: EventDetailsModalProps) {
@@ -100,10 +102,10 @@ export function EventDetailsModal({
               Close
             </button>
 
-            {isJoined ? (
+            {isJoined || isPending ? (
               <div className="flex-1 py-2.5 rounded-xl bg-[#edf7f0] text-[#14533d] text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 shadow-xs">
                 <Check className="w-4 h-4" />
-                <span>You're Attending</span>
+                <span>{isPending ? 'Awaiting Staff Approval' : "You're Confirmed"}</span>
               </div>
             ) : (
               <button

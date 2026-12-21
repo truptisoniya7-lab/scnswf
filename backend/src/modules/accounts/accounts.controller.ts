@@ -765,38 +765,49 @@ export const accountsController = {
     state.userPortalData = state.userPortalData || {};
     if (!state.userPortalData[user.id]) {
       state.userPortalData[user.id] = {
-        eventsJoined: 5,
-        volunteerHours: 48,
-        campsSupported: 2,
-        certificatesEarned: 1,
-        joinedEventIds: ['e3333333-3333-3333-3333-333333333333', 'e1111111-1111-1111-1111-111111111111'],
-        activities: [
-          {
-            id: 'act-1',
-            text: 'You joined the Free Health Check-up Camp',
-            timestamp: '2 days ago',
-          },
-          {
-            id: 'act-2',
-            text: 'You completed your volunteer hours',
-            timestamp: '5 days ago',
-          },
-          {
-            id: 'act-3',
-            text: 'Certificate for Community Health Drive awarded',
-            timestamp: '1 week ago',
-          },
-          {
-            id: 'act-4',
-            text: 'Account registered and email verified',
-            timestamp: '2 weeks ago',
-          },
-        ],
+        eventsJoined: 0,
+        volunteerHours: 0,
+        campsSupported: 0,
+        certificatesEarned: 0,
+        joinedEventIds: [],
+        activities: [],
       };
       dbStore.update(() => { });
+      dbStore.syncDocument('userPortalData', user.id, state.userPortalData[user.id]);
     }
 
     const portalData = state.userPortalData[user.id];
+    // Remove IDs and timeline entries that came from the old demo profile fixture.
+    const demoEventIds = new Set(['e3333333-3333-3333-3333-333333333333', 'e1111111-1111-1111-1111-111111111111']);
+    const joinedEventIds = [...new Set((portalData.joinedEventIds || []).filter((id: string) => !demoEventIds.has(id)))];
+    const registrationCount = joinedEventIds.length;
+    const volunteerHours = Number(portalData.verifiedVolunteerHours || 0);
+    const campsSupported = Number(portalData.attendedCampCount || 0);
+    const certificatesEarned = Array.isArray(portalData.certificateIds) ? portalData.certificateIds.length : 0;
+    const emailKey = String(user.email || req.user.email || '').toLowerCase().trim();
+    const matchingApplications = [
+      ...(state.volunteerApplications || []).filter((a: any) => a.email?.toLowerCase().trim() === emailKey).map((a: any) => ({ ...a, applicationType: 'Volunteer' })),
+      ...(state.internshipApplications || []).filter((a: any) => a.email?.toLowerCase().trim() === emailKey).map((a: any) => ({ ...a, applicationType: 'Internship' })),
+    ].sort((a: any, b: any) => new Date(b.updated_at || b.created_at).getTime() - new Date(a.updated_at || a.created_at).getTime());
+    const applications = matchingApplications.map((item: any) => ({
+      type: item.applicationType,
+      status: item.status === 'accepted' ? 'approved' : item.status === 'new' ? 'pending' : item.status === 'in_review' ? 'under_review' : item.status,
+      startDate: item.start_date || (item.status === 'accepted' ? [...(item.status_history || [])].reverse().find((entry: any) => entry.status === 'approved')?.at?.slice(0, 10) : null),
+      updatedAt: item.updated_at || item.created_at,
+    }));
+    const appActivities = matchingApplications.map((item: any) => {
+      const status = item.status === 'accepted' ? 'approved' : item.status === 'new' ? 'pending' : item.status === 'in_review' ? 'under_review' : item.status;
+      return {
+        id: `application-${item.id}-${status}`,
+        text: `${item.applicationType} application ${status === 'approved' ? 'approved' : status === 'rejected' ? 'declined' : status === 'under_review' ? 'under review' : 'received'}`,
+        timestamp: status === 'approved' && item.start_date ? `Starts ${item.start_date}` : new Date(item.updated_at || item.created_at).toLocaleDateString('en-IN'),
+      };
+    });
+    const application = matchingApplications[0];
+    const appStatus = applications[0]?.status || null;
+    const appStartDate = applications[0]?.startDate || null;
+    const realActivities = (portalData.activities || []).filter((a: any) => !['act-1', 'act-2', 'act-3', 'act-4'].includes(a.id));
+    const recentActivities = [...appActivities, ...realActivities].slice(0, 20);
     const upcomingEvents = (state.events || []).filter((e: any) => e.status === 'published');
     const computedSystemRole =
       user.systemRole || (user.role === 'super_admin' ? 'superadmin' : user.role === 'admin' || user.isStaff ? 'staff' : 'user');
@@ -813,16 +824,21 @@ export const accountsController = {
         systemRole: computedSystemRole,
         status: user.status || (user.isActive ? 'active' : 'suspended'),
         createdAt: user.createdAt,
+        applicationType: application?.applicationType || null,
+        applicationStatus: appStatus || null,
+        applicationStartDate: appStartDate,
+        applications,
       },
       stats: {
-        eventsJoined: portalData.eventsJoined,
-        volunteerHours: portalData.volunteerHours,
-        campsSupported: portalData.campsSupported,
-        certificatesEarned: portalData.certificatesEarned,
+        eventsJoined: registrationCount,
+        volunteerHours,
+        campsSupported,
+        certificatesEarned,
       },
-      joinedEventIds: portalData.joinedEventIds || [],
+      joinedEventIds,
+      pendingEventIds: (portalData.eventRegistrations || []).filter((r: any) => r.status === 'pending').map((r: any) => r.eventId),
       upcomingEvents,
-      recentActivities: portalData.activities || [],
+      recentActivities,
     });
   },
 
@@ -856,21 +872,22 @@ export const accountsController = {
 
     const data = state.userPortalData[userId];
     data.joinedEventIds = data.joinedEventIds || [];
-    if (!data.joinedEventIds.includes(event.id)) {
-      data.joinedEventIds.push(event.id);
-      data.eventsJoined = (data.eventsJoined || 0) + 1;
-      if (event.title.toLowerCase().includes('camp')) {
-        data.campsSupported = (data.campsSupported || 0) + 1;
-      }
+    data.eventRegistrations = data.eventRegistrations || [];
+    const existingRegistration = data.eventRegistrations.find((r: any) => r.eventId === event.id);
+    if (!existingRegistration) {
+      const registrationStatus = event.requires_approval ? 'pending' : 'confirmed';
+      data.eventRegistrations.push({ eventId: event.id, status: registrationStatus, registeredAt: new Date().toISOString() });
+      if (registrationStatus === 'confirmed' && !data.joinedEventIds.includes(event.id)) data.joinedEventIds.push(event.id);
       data.activities = [
         {
           id: `act-${Date.now()}`,
-          text: `You joined the ${event.title}`,
-          timestamp: 'Just now',
+          text: registrationStatus === 'confirmed' ? `Registration confirmed: ${event.title}` : `Registration requested: ${event.title}`,
+          timestamp: new Date().toLocaleDateString('en-IN'),
         },
         ...(data.activities || []),
       ];
       dbStore.update(() => { });
+      dbStore.syncDocument('userPortalData', userId, data);
     }
 
     auditRepo.log({
@@ -883,14 +900,21 @@ export const accountsController = {
     });
 
     sendSuccess(res, {
-      message: `Successfully registered for ${event.title}!`,
+      message: existingRegistration?.status === 'confirmed'
+        ? `You are already registered for ${event.title}.`
+        : existingRegistration?.status === 'pending'
+          ? `Your registration for ${event.title} is awaiting staff approval.`
+          : event.requires_approval
+            ? `Your registration for ${event.title} is awaiting staff approval.`
+            : `Successfully registered for ${event.title}!`,
       stats: {
-        eventsJoined: data.eventsJoined,
-        volunteerHours: data.volunteerHours,
-        campsSupported: data.campsSupported,
-        certificatesEarned: data.certificatesEarned,
+        eventsJoined: (data.joinedEventIds || []).length,
+        volunteerHours: Number(data.verifiedVolunteerHours || 0),
+        campsSupported: Number(data.attendedCampCount || 0),
+        certificatesEarned: Array.isArray(data.certificateIds) ? data.certificateIds.length : 0,
       },
-      joinedEventIds: data.joinedEventIds,
+      joinedEventIds: data.joinedEventIds || [],
+      pendingEventIds: data.eventRegistrations.filter((r: any) => r.status === 'pending').map((r: any) => r.eventId),
       recentActivities: data.activities,
     });
   },

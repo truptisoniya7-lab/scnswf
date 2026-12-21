@@ -113,6 +113,7 @@ export interface Event {
   start_datetime: string;
   end_datetime: string;
   cover_image_url?: string | null;
+  requires_approval?: boolean;
   status: 'draft' | 'published' | 'cancelled';
   created_at: string;
   updated_at: string;

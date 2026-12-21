@@ -12,6 +12,10 @@ export interface PortalUser {
   status?: string
   createdAt?: string
   avatarUrl?: string | null
+  applicationType?: string | null
+  applicationStatus?: string | null
+  applicationStartDate?: string | null
+  applications?: { type: string; status: string; startDate?: string | null; updatedAt?: string }[]
 }
 
 export interface PortalStats {
@@ -31,6 +35,7 @@ export interface PortalEvent {
   end_datetime: string
   cover_image_url?: string | null
   status: string
+  requires_approval?: boolean
 }
 
 export interface PortalActivity {
@@ -43,6 +48,7 @@ export interface PortalDashboardData {
   user: PortalUser
   stats: PortalStats
   joinedEventIds: string[]
+  pendingEventIds?: string[]
   upcomingEvents: PortalEvent[]
   recentActivities: PortalActivity[]
 }
@@ -71,6 +77,7 @@ export const portalApi = {
     message: string
     stats: PortalStats
     joinedEventIds: string[]
+    pendingEventIds: string[]
     recentActivities: PortalActivity[]
   }> => {
     try {
