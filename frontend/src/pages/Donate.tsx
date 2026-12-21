@@ -89,7 +89,7 @@ export default function Donate() {
   const [donorPhone, setDonorPhone] = useState<string>("")
   const [panNumber, setPanNumber] = useState<string>("")
   const [isAnonymous, setIsAnonymous] = useState<boolean>(false)
-  const [want80G, setWant80G] = useState<boolean>(true)
+  const [want80G, setWant80G] = useState<boolean>(false)
 
   // Validation & UI State
   const [formErrors, setFormErrors] = useState<Record<string, string>>({})
@@ -263,7 +263,7 @@ export default function Donate() {
 
             <div className="inline-flex items-center gap-6 text-xs text-teal-200 justify-center">
               <span className="flex items-center gap-1.5">
-                <ShieldCheck size={16} className="text-emerald-400" /> 80G Tax Exemption
+                <ShieldCheck size={16} className="text-emerald-400" /> Tax documentation
               </span>
               <span className="flex items-center gap-1.5">
                 <Lock size={16} className="text-amber-400" /> 256-Bit SSL Encrypted
@@ -355,7 +355,7 @@ export default function Donate() {
                   </span>
                 </div>
 
-                {/* 80G Tax Exemption Note */}
+                {/* Donation documentation notice */}
                 <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-[11px] text-slate-600 space-y-1">
                   <div className="font-bold text-slate-800 flex items-center gap-1.5">
                     <ShieldCheck size={14} className="text-teal-700" />
@@ -598,7 +598,7 @@ export default function Donate() {
                     </div>
                   </div>
 
-                  {/* 80G Tax Exemption & PAN Field */}
+                  {/* Optional donation tax documentation request */}
                   <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
                     <label className="flex items-center gap-2 cursor-pointer text-xs font-semibold text-slate-800">
                       <input
@@ -607,7 +607,7 @@ export default function Donate() {
                         onChange={(e) => setWant80G(e.target.checked)}
                         className="rounded text-teal-600 focus:ring-teal-500 h-4 w-4"
                       />
-                      <span>I wish to claim 80G Tax Exemption (Indian Residents)</span>
+                      <span>I would like to request applicable donation tax documentation</span>
                     </label>
 
                     {want80G && (
@@ -621,7 +621,7 @@ export default function Donate() {
                           className="w-full p-2.5 bg-white border border-slate-300 rounded-xl text-xs font-mono uppercase text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-500/20 focus:border-teal-600"
                         />
                         <span className="text-[11px] text-slate-500 mt-1 block">
-                          Required by Indian Income Tax Department to issue the official Form 10BE certificate.
+                          Any tax benefit depends on current approval and your eligibility. Contact us to confirm documentation requirements.
                         </span>
                         {formErrors.pan && (
                           <p className="text-rose-600 text-xs mt-1 flex items-center gap-1 font-medium">
@@ -682,7 +682,7 @@ export default function Donate() {
                       </span>
                     </div>
                     <div className="flex justify-between text-slate-600">
-                      <span>Tax Exemption (80G):</span>
+                      <span>Tax documentation:</span>
                       <span className="font-semibold text-emerald-700">Subject to eligibility</span>
                     </div>
                     <div className="flex justify-between text-slate-600">

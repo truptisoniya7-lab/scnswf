@@ -27,7 +27,7 @@ const ORG_LINKS = [
 ]
 
 const GET_INVOLVED_LINKS = [
-  { label: 'Make a Tax-Deductible Donation', to: '/donate' },
+  { label: 'Make a Donation', to: '/donate' },
   { label: 'Volunteer in Odisha', to: '/get-involved/volunteer' },
   { label: 'Medical & Social Internships', to: '/get-involved/internship' },
   { label: 'Institutional & CSR Partners', to: '/partnerships' },

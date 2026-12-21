@@ -1,129 +1,46 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function superAdmin() { return signedIn() && request.auth.token.systemRole == 'superadmin'; }
+    function staff() { return signedIn() && request.auth.token.systemRole == 'staff'; }
+    function contentEditor() { return signedIn() && request.auth.token.role == 'content_editor'; }
+    function applicationReviewer() { return signedIn() && request.auth.token.role == 'applications_reviewer'; }
+    function contentManager() { return superAdmin() || staff() || contentEditor(); }
+    function applicationManager() { return superAdmin() || staff() || applicationReviewer(); }
+    function financeManager() { return superAdmin() || staff(); }
 
-    // Helper functions
-    function isAuthenticated() {
-      return request.auth != null;
-    }
+    // Public pages read published program and organization content. The API's
+    // Firebase Admin SDK performs all writes and bypasses client rules.
+    match /programs/{id} { allow read: if true; allow write: if false; }
+    match /programServices/{id} { allow read: if true; allow write: if false; }
+    match /impactMetrics/{id} { allow read: if true; allow write: if false; }
+    match /impactStories/{id} { allow read: if true; allow write: if false; }
+    match /galleryAlbums/{id} { allow read: if true; allow write: if false; }
+    match /galleryImages/{id} { allow read: if true; allow write: if false; }
+    match /events/{id} { allow read: if true; allow write: if false; }
+    match /partners/{id} { allow read: if true; allow write: if false; }
+    match /teamMembers/{id} { allow read: if true; allow write: if false; }
+    match /documents/{id} { allow read: if true; allow write: if false; }
+    match /annualReports/{id} { allow read: if true; allow write: if false; }
 
-    function isAdmin() {
-      return isAuthenticated() && 
-        (request.auth.token.role == 'super_admin' || request.auth.token.role == 'program_manager');
-    }
+    // Public form submissions contain personal data. Clients may submit only;
+    // all reads, updates, and deletions go through authenticated backend APIs.
+    match /contactMessages/{id} { allow create: if request.resource.data.name is string && request.resource.data.email is string; allow read, update, delete: if false; }
+    match /volunteerApplications/{id} { allow create: if request.resource.data.full_name is string && request.resource.data.email is string; allow read, update, delete: if false; }
+    match /internshipApplications/{id} { allow create: if request.resource.data.full_name is string && request.resource.data.email is string; allow read, update, delete: if false; }
+    match /partnershipRequests/{id} { allow create: if request.resource.data.organization_name is string && request.resource.data.email is string; allow read, update, delete: if false; }
+    match /newsletterSubscribers/{id} { allow create: if request.resource.data.email is string; allow read, update, delete: if false; }
 
-    // Public readable content: Programs & Services
-    match /programs/{programId} {
-      allow read: if true;
-      allow write: if isAdmin();
-    }
-
-    match /programServices/{serviceId} {
-      allow read: if true;
-      allow write: if isAdmin();
-    }
-
-    // Impact & Stories
-    match /impactMetrics/{metricId} {
-      allow read: if true;
-      allow write: if isAdmin();
-    }
-
-    match /impactStories/{storyId} {
-      allow read: if true;
-      allow write: if isAdmin();
-    }
-
-    // Media & Gallery
-    match /galleryAlbums/{albumId} {
-      allow read: if true;
-      allow write: if isAdmin();
-    }
-
-    match /galleryImages/{imageId} {
-      allow read: if true;
-      allow write: if isAdmin();
-    }
-
-    // Events, Partners, Team
-    match /events/{eventId} {
-      allow read: if true;
-      allow write: if isAdmin();
-    }
-
-    match /partners/{partnerId} {
-      allow read: if true;
-      allow write: if isAdmin();
-    }
-
-    match /teamMembers/{memberId} {
-      allow read: if true;
-      allow write: if isAdmin();
-    }
-
-    // Governance & Documents
-    match /documents/{docId} {
-      allow read: if true;
-      allow write: if isAdmin();
-    }
-
-    match /annualReports/{reportId} {
-      allow read: if true;
-      allow write: if isAdmin();
-    }
-
-    // Inquiries & Applications (Public Create, Admin Read/Manage)
-    match /contactMessages/{messageId} {
-      allow create: if request.resource.data.name is string && request.resource.data.email is string;
-      allow read, update, delete: if isAdmin();
-    }
-
-    match /volunteerApplications/{appId} {
-      allow create: if request.resource.data.full_name is string && request.resource.data.email is string;
-      allow read, update, delete: if isAdmin();
-    }
-
-    match /internshipApplications/{appId} {
-      allow create: if request.resource.data.full_name is string && request.resource.data.email is string;
-      allow read, update, delete: if isAdmin();
-    }
-
-    match /partnershipRequests/{reqId} {
-      allow create: if request.resource.data.organization_name is string && request.resource.data.email is string;
-      allow read, update, delete: if isAdmin();
-    }
-
-    match /newsletterSubscribers/{subId} {
-      allow create: if request.resource.data.email is string;
-      allow read, update, delete: if isAdmin();
-    }
-
-    // Donations (Public Create, Admin Manage)
-    match /donations/{donationId} {
-      allow create: if request.resource.data.amount is number && request.resource.data.amount > 0;
-      allow read, update, delete: if isAdmin();
-    }
-
-    match /donationTransactions/{txnId} {
-      allow read, write: if isAdmin();
-    }
-
-    // System & Auth (Admin only, mostly backend Admin SDK)
-    match /users/{userId} {
-      // User profile changes go through the server API.
-      allow read, write: if false;
-    }
-
-    match /authSessions/{sessionId} {
-      allow read, write: if false;
-    }
-
-    match /adminProfiles/{profileId} {
-      allow read, write: if isAdmin();
-    }
-
-    match /auditLogs/{logId} {
-      allow read, write: if isAdmin();
-    }
+    // Donation and finance records are server-only; never expose them to direct
+    // browser reads or writes. The API validates payments and uses Admin SDK.
+    match /donations/{id} { allow read, write: if false; }
+    match /donationTransactions/{id} { allow read, write: if false; }
+    match /campaigns/{id} { allow read: if true; allow write: if false; }
+    match /users/{id} { allow read, write: if false; }
+    match /adminProfiles/{id} { allow read, write: if false; }
+    match /auditLogs/{id} { allow read, write: if false; }
+    match /authSessions/{id} { allow read, write: if false; }
+    match /{document=**} { allow read, write: if false; }
   }
 }

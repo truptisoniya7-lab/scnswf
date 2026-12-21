@@ -192,7 +192,7 @@ export default function Partnerships() {
             <div className="flex flex-wrap items-center gap-6 pt-2 text-xs sm:text-sm text-teal-200/90">
               <div className="flex items-center gap-2">
                 <CheckCircle2 size={16} className="text-emerald-400" />
-                <span>Section 80G Tax Exemption (50%)</span>
+                <span>Applicable tax documentation</span>
               </div>
               <div className="flex items-center gap-2">
                 <CheckCircle2 size={16} className="text-emerald-400" />
@@ -224,7 +224,7 @@ export default function Partnerships() {
               </div>
               <div>
                 <p className="font-display font-bold text-slate-900 text-sm">80G & 12A Certified</p>
-                <p className="text-[11px] text-slate-500">Income Tax Exemption</p>
+                <p className="text-[11px] text-slate-500">Donation tax documentation</p>
               </div>
             </div>
 

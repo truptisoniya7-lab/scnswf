@@ -41,6 +41,9 @@ export const envSchema = z.object({
   if (config.JWT_SECRET === config.JWT_REFRESH_SECRET || config.JWT_SECRET.startsWith('scnswf-jwt-') || config.JWT_REFRESH_SECRET.startsWith('scnswf-jwt-')) {
     ctx.addIssue({ code: z.ZodIssueCode.custom, path: ['JWT_SECRET'], message: 'Configure independent, randomly generated signing secrets; built-in legacy values are not allowed.' });
   }
+  if (config.NODE_ENV === 'production' && config.DATA_STORE !== 'firebase') {
+    ctx.addIssue({ code: z.ZodIssueCode.custom, path: ['DATA_STORE'], message: 'Production must use Firebase so sessions and account revocations are shared across instances.' });
+  }
   if (config.BOOTSTRAP_ADMIN === 'true' && (!config.DEFAULT_ADMIN_EMAIL || !config.DEFAULT_ADMIN_PASSWORD)) {
     ctx.addIssue({ code: z.ZodIssueCode.custom, path: ['BOOTSTRAP_ADMIN'], message: 'Explicit admin email and a unique password of at least 16 characters are required.' });
   }

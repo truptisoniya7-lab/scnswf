@@ -21,7 +21,9 @@ const asyncRoute = (handler: (req: Request, res: Response) => Promise<void>): Re
   (req, res, next) => { void handler(req, res).catch(next); };
 
 // Staff+ roles can access general admin panel
-const staffRoles = ['staff', 'superadmin', 'super_admin', 'admin', 'content_editor', 'applications_reviewer'];
+const staffRoles = ['staff', 'superadmin', 'super_admin', 'admin'];
+const contentRoles = [...staffRoles, 'content_editor'];
+const applicationRoles = [...staffRoles, 'applications_reviewer'];
 const superadminRoles = ['superadmin', 'super_admin'];
 
 // Require authentication for all admin routes
@@ -54,33 +56,33 @@ router.patch(
 // ==========================================
 // 3. APPLICATIONS (staff+)
 // ==========================================
-router.get('/applications', authorize(staffRoles), asyncRoute(adminController.listApplications));
-router.get('/applications/:id', authorize(staffRoles), asyncRoute(adminController.getApplication));
+router.get('/applications', authorize(applicationRoles), asyncRoute(adminController.listApplications));
+router.get('/applications/:id', authorize(applicationRoles), asyncRoute(adminController.getApplication));
 router.patch(
   '/applications/:id/status',
-  authorize(staffRoles),
+  authorize(applicationRoles),
   validateRequest({ body: applicationStatusSchema }),
   asyncRoute(adminController.updateApplicationStatus)
 );
 router.post(
   '/applications/:id/notes',
-  authorize(staffRoles),
+  authorize(applicationRoles),
   validateRequest({ body: applicationNoteSchema }),
   asyncRoute(adminController.addApplicationNote)
 );
 router.post(
   '/applications/bulk',
-  authorize(staffRoles),
+  authorize(applicationRoles),
   validateRequest({ body: bulkApplicationsSchema }),
   asyncRoute(adminController.bulkApplications)
 );
 router.patch(
   '/applications/:id/assign',
-  authorize(staffRoles),
+  authorize(applicationRoles),
   validateRequest({ body: assignReviewerSchema }),
   asyncRoute(adminController.assignApplicationReviewer)
 );
-router.delete('/applications/:id', authorize(staffRoles), asyncRoute(adminController.deleteApplication));
+router.delete('/applications/:id', authorize(applicationRoles), asyncRoute(adminController.deleteApplication));
 
 // ==========================================
 // 4. DONATIONS (staff+)
@@ -123,8 +125,8 @@ router.post('/campaigns/:id/toggle-status', authorize(staffRoles), asyncRoute(ad
 // ==========================================
 // 5. CONTENT (staff+ read/create, superadmin delete)
 // ==========================================
-router.get('/content/:type', authorize(staffRoles), asyncRoute(adminController.listContent));
-router.post('/content/:type', authorize(staffRoles), asyncRoute(adminController.createContent));
+router.get('/content/:type', authorize(contentRoles), asyncRoute(adminController.listContent));
+router.post('/content/:type', authorize(contentRoles), asyncRoute(adminController.createContent));
 router.delete('/content/:type/:id', authorize(superadminRoles), asyncRoute(adminController.deleteContent));
 
 // ==========================================

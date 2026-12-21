@@ -868,7 +868,7 @@ export default function Home() {
         </Container>
       </section>
 
-      {/* ── Section: Transparency, 80G Tax Exemption & Governance ── */}
+      {/* ── Section: Donation Documentation & Governance ── */}
       <section className="py-14 md:py-20 bg-slate-50 border-t border-slate-200">
         <Container size="xl">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
