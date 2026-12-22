@@ -2,13 +2,14 @@ import { useMemo } from "react"
 import { motion } from "framer-motion"
 import { Link } from "react-router-dom"
 import {
-  Heart, Users, MapPin, ArrowRight,
+  Heart, Users, MapPin,
   TrendingUp, FileText,
   Stethoscope, ShieldCheck, CheckCircle2
 } from "lucide-react"
 import {
   PieChart, Pie, Cell, ResponsiveContainer, Tooltip, Legend
 } from "recharts"
+import BeneficiaryStories from "../components/BeneficiaryStories"
 import { ImagePlaceholder } from "../components/ui/ImagePlaceholder"
 import { useImpactMetrics } from "../hooks/useImpact"
 import type { ImpactMetric } from "../types"
@@ -304,17 +305,7 @@ export default function Impact() {
         </div>
       </section>
 
-      <section className="py-12 md:py-16 bg-white border-t border-slate-200" aria-labelledby="impact-stories-link">
-        <div className="container-custom flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <h2 id="impact-stories-link" className="font-display text-2xl font-bold text-slate-900">Stories &amp; Health Insights</h2>
-            <p className="mt-2 text-sm text-slate-600">Read stories from our community programs and explore health insights.</p>
-          </div>
-          <Link to="/stories" className="inline-flex items-center gap-2 rounded-xl bg-[#134a48] px-4 py-3 text-sm font-semibold text-white hover:bg-[#0d3634] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#134a48]">
-            Browse all stories <ArrowRight size={16} aria-hidden="true" />
-          </Link>
-        </div>
-      </section>
+      <BeneficiaryStories showArchiveLink />
       {/* ── Statutory Filings & Annual Reports ── */}
       <section className="py-14 bg-slate-50 border-t border-slate-200">
         <div className="container-custom max-w-4xl text-center">

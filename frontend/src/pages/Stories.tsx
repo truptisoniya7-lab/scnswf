@@ -2,6 +2,7 @@ import { Link } from "react-router-dom"
 import { useInfiniteQuery } from "@tanstack/react-query"
 import { getImpactStories } from "../api/impact"
 import { BookOpen, Calendar, ArrowRight, ShieldCheck, Heart } from "lucide-react"
+import BeneficiaryStories from "../components/BeneficiaryStories"
 import { ImagePlaceholder } from "../components/ui/ImagePlaceholder"
 
 const STORY_DATE = new Intl.DateTimeFormat("en-IN", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Kolkata" })
@@ -170,6 +171,8 @@ export default function Stories() {
           </div>
         </div>
       </section>
+
+      <BeneficiaryStories />
 
       {/* ── Stories List ── */}
       <section className="py-14 md:py-20 bg-white">

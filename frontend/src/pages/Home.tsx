@@ -11,16 +11,11 @@ import {
   Stethoscope,
   ShieldCheck,
   Eye,
-  Calendar,
   ChevronDown,
-  Mail,
-  Loader2,
-  Check,
   Quote,
 } from "lucide-react"
 import { Button, Container, SectionHeading } from "../components"
 import { ImagePlaceholder } from "../components/ui/ImagePlaceholder"
-import { subscribeNewsletter } from "../api/forms"
 
 const fadeUp: Variants = {
   hidden: { opacity: 0, y: 20 },
@@ -37,28 +32,24 @@ const PROBLEMS = [
     icon: Stethoscope,
     title: "Limited Healthcare Access",
     desc: "Rural families often travel 25+ km for basic primary care.",
-    link: "/about",
   },
   {
     num: "02",
     icon: MapPin,
     title: "Rural & Tribal Communities",
     desc: "Remote blocks in Kalahandi and Koraput lack resident doctors.",
-    link: "/about",
   },
   {
     num: "03",
     icon: Users,
     title: "Urban Underserved Settlements",
     desc: "Informal settlements face sanitation gaps and high clinic costs.",
-    link: "/about",
   },
   {
     num: "04",
     icon: Baby,
     title: "Maternal & Child Vulnerability",
     desc: "Maternal anemia and infant nutrition gaps remain widespread.",
-    link: "/about",
   },
 ]
 
@@ -93,57 +84,6 @@ const CORE_PROGRAMS = [
   },
 ]
 
-const UPCOMING_CAMPS = [
-  {
-    title: "Multi-Specialty & Pediatric Screening Camp",
-    date: "November 28, 2026", startsAt: "2026-11-28T09:00:00+05:30",
-    location: "Ramakrusna Balashram, Cuttack",
-    badge: "Upcoming Camp",
-    services: ["Pediatric Wellness", "Skin & Dermatology", "Free Medicine Dispensation"],
-  },
-  {
-    title: "Maternal Nutrition & Prenatal Health Clinic",
-    date: "December 05, 2026", startsAt: "2026-12-05T09:00:00+05:30",
-    location: "Rayagada Rural Block, Odisha",
-    badge: "Maternal Health",
-    services: ["Prenatal Checkups", "Iron Supplementation", "Hygiene Kits"],
-  },
-  {
-    title: "Geriatric & Chronic Disease Screening",
-    date: "December 14, 2026", startsAt: "2026-12-14T09:00:00+05:30",
-    location: "Jatni & Khurda District, Odisha",
-    badge: "Chronic Care",
-    services: ["Hypertension Checks", "Diabetes Screening", "Senior Mobility Support"],
-  },
-]
-
-const BENEFICIARY_STORIES = [
-  {
-    quote:
-      "The mobile medical team reached our cut-off village during monsoon and saved my child.",
-    author: "Mamata Nayak",
-    role: "Mother & Beneficiary",
-    location: "Nayagarh District",
-    tag: "Mobile Health Unit",
-  },
-  {
-    quote:
-      "SCNSWF’s monthly village camp checks my blood pressure for free right near home.",
-    author: "Ramesh Majhi",
-    role: "Senior Resident",
-    location: "Koraput Block",
-    tag: "Geriatric Care",
-  },
-  {
-    quote:
-      "Their campus hygiene sessions helped young women talk openly about menstrual health.",
-    author: "Sunita Sahoo",
-    role: "Student & Volunteer",
-    location: "Bhubaneswar",
-    tag: "Hygiene Outreach",
-  },
-]
-
 const FAQS = [
   {
     q: "Are donations to SCNSWF tax-exempt in India?",
@@ -173,31 +113,8 @@ const PARTNERS = [
 ]
 
 export default function Home() {
-  // Newsletter Form State
-  const [newsletterEmail, setNewsletterEmail] = useState("")
-  const [newsletterLoading, setNewsletterLoading] = useState(false)
-  const [newsletterSuccess, setNewsletterSuccess] = useState(false)
-  const [newsletterError, setNewsletterError] = useState("")
-
   // FAQ Active State
   const [activeFaq, setActiveFaq] = useState<number | null>(0)
-
-  const handleNewsletterSubmit = async (e: React.FormEvent) => {
-    e.preventDefault()
-    setNewsletterError("")
-    if (!newsletterEmail.trim()) return
-
-    setNewsletterLoading(true)
-    try {
-      await subscribeNewsletter(newsletterEmail.trim().toLowerCase())
-      setNewsletterSuccess(true)
-      setNewsletterEmail("")
-    } catch (err: any) {
-      setNewsletterError(err?.response?.data?.message || "Failed to subscribe. Please try again.")
-    } finally {
-      setNewsletterLoading(false)
-    }
-  }
 
   return (
     <>
@@ -506,34 +423,26 @@ export default function Home() {
               return (
                 <div
                   key={item.num}
-                  className="group rounded-2xl border border-[#e3eae4] bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:border-[#cbd8cf] flex flex-col justify-between"
+                  className="rounded-2xl border border-[#e3eae4] bg-white p-6"
                 >
                   <div>
                     <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
                       <span className="font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-[#f0fbf7] text-[#105e49] border border-[#d1f4eb]">
                         {item.num}
                       </span>
-                      <div className="w-10 h-10 rounded-xl bg-[#f4f6f3] text-[#105e49] flex items-center justify-center group-hover:bg-[#f0fbf7] transition-colors">
+                      <div className="w-10 h-10 rounded-xl bg-[#f4f6f3] text-[#105e49] flex items-center justify-center">
                         <Icon className="w-5 h-5" />
                       </div>
                     </div>
 
-                    <h3 className="font-heading font-bold text-base sm:text-lg text-slate-900 group-hover:text-[#105e49] transition-colors mb-2.5">
+                    <h3 className="font-heading font-bold text-base sm:text-lg text-slate-900 mb-2.5">
                       {item.title}
                     </h3>
 
-                    <p className="text-sm text-slate-600 leading-relaxed mb-6 font-sans">
+                    <p className="text-sm text-slate-600 leading-relaxed font-sans">
                       {item.desc}
                     </p>
                   </div>
-
-                  <Link
-                    to={item.link}
-                    className="inline-flex items-center gap-1.5 text-xs font-bold text-[#105e49] hover:text-[#082e23] transition-colors mt-auto"
-                  >
-                    <span>Learn more</span>
-                    <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-1" />
-                  </Link>
                 </div>
               )
             })}
@@ -641,76 +550,6 @@ export default function Home() {
         </Container>
       </section>
 
-      {/* ── Section: Upcoming Health Camps Calendar ── */}
-      <section className="py-16 md:py-24 bg-white border-t border-[#e3eae4]">
-        <Container size="xl">
-          <SectionHeading
-            align="center"
-            badge="Field Calendar"
-            badgeVariant="medical"
-            title="Upcoming Community Health Camps"
-            description="Join our upcoming village diagnostic clinics and medical camps."
-          />
-
-          {UPCOMING_CAMPS.every(camp => new Date(camp.startsAt).getTime() <= Date.now()) && <p className="text-center text-slate-600 mb-8">New camp dates will be announced here. Contact us for upcoming opportunities.</p>}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-            {UPCOMING_CAMPS.filter(camp => new Date(camp.startsAt).getTime() > Date.now()).map((camp, idx) => (
-              <div
-                key={idx}
-                className="rounded-2xl border border-slate-200 bg-[#fbfdfc] p-6 hover:shadow-lg transition-all duration-300 flex flex-col justify-between"
-              >
-                <div>
-                  <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
-                    <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800">
-                      {camp.badge}
-                    </span>
-                    <span className="text-xs font-semibold text-slate-500 flex items-center gap-1.5">
-                      <Calendar className="w-3.5 h-3.5 text-emerald-600" />
-                      <span>{camp.date}</span>
-                    </span>
-                  </div>
-
-                  <h3 className="font-heading font-bold text-lg text-slate-900 mb-2">
-                    {camp.title}
-                  </h3>
-
-                  <div className="flex items-center gap-1.5 text-xs text-slate-600 mb-4">
-                    <MapPin className="w-4 h-4 text-emerald-600 shrink-0" />
-                    <span>{camp.location}</span>
-                  </div>
-
-                  <div className="space-y-1.5 mb-6">
-                    {camp.services.map((svc, sIdx) => (
-                      <div key={sIdx} className="flex items-center gap-2 text-xs text-slate-700">
-                        <Check className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                        <span>{svc}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                <Link
-                  to="/get-involved/volunteer"
-                  className="w-full py-2.5 px-4 rounded-xl border border-emerald-600 text-emerald-700 hover:bg-emerald-50 text-xs font-bold text-center transition-colors"
-                >
-                  Volunteer for this Camp
-                </Link>
-              </div>
-            ))}
-          </div>
-
-          <div className="text-center">
-            <Link
-              to="/contact"
-              className="inline-flex items-center gap-2 text-sm font-bold text-[#105e49] hover:underline"
-            >
-              <span>Request a health camp in your village / district</span>
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-          </div>
-        </Container>
-      </section>
-
       {/* ── Section: Field Documentation Gallery Showcase ── */}
       <section className="py-16 md:py-24 bg-slate-50 border-t border-slate-200/60">
         <Container size="xl">
@@ -811,58 +650,6 @@ export default function Home() {
             >
               <Eye className="w-4 h-4 text-emerald-700" />
               <span>Explore Complete Field Gallery</span>
-            </Link>
-          </div>
-        </Container>
-      </section>
-
-      {/* ── Section: Beneficiary Testimonials / Real Voices ── */}
-      <section className="py-16 md:py-24 bg-white border-t border-slate-200">
-        <Container size="xl">
-          <SectionHeading
-            align="center"
-            badge="Voices from the Ground"
-            badgeVariant="medical"
-            title="Real Stories of Impact"
-            description="Voices from rural mothers, elders, and youth we serve."
-          />
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {BENEFICIARY_STORIES.map((story, i) => (
-              <div
-                key={i}
-                className="p-6 sm:p-7 rounded-2xl border border-slate-200 bg-[#fcfefd] flex flex-col justify-between shadow-xs hover:shadow-md transition-shadow"
-              >
-                <div>
-                  <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
-                    <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">
-                      {story.tag}
-                    </span>
-                    <Quote className="w-5 h-5 text-emerald-300" />
-                  </div>
-                  <p className="text-sm text-slate-700 leading-relaxed font-sans italic mb-6">
-                    "{story.quote}"
-                  </p>
-                </div>
-
-                <div className="pt-4 border-t border-slate-100 flex items-center justify-between">
-                  <div>
-                    <h4 className="font-heading font-bold text-sm text-slate-900">{story.author}</h4>
-                    <p className="text-xs text-slate-500">{story.role}</p>
-                  </div>
-                  <span className="text-xs font-semibold text-emerald-700">{story.location}</span>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          <div className="text-center mt-8">
-            <Link
-              to="/stories"
-              className="inline-flex items-center gap-2 text-sm font-bold text-[#105e49] hover:underline"
-            >
-              <span>Read all verified impact case stories</span>
-              <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
         </Container>
@@ -1057,57 +844,6 @@ export default function Home() {
                 </div>
               )
             })}
-          </div>
-        </Container>
-      </section>
-
-      {/* ── Section: Community Newsletter Subscription ── */}
-      <section className="py-14 md:py-18 bg-[#f0fbf7] border-t border-[#d1f4eb]">
-        <Container size="md">
-          <div className="text-center max-w-xl mx-auto">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-semibold mb-3">
-              <Mail className="w-3.5 h-3.5 text-emerald-700" />
-              <span>Stay Informed</span>
-            </span>
-            <h2 className="font-heading text-2xl sm:text-3xl font-extrabold text-[#082e23] mb-3">
-              Subscribe to Field Updates
-            </h2>
-            <p className="text-slate-600 text-sm leading-relaxed mb-6 font-sans">
-              Monthly impact reports and village camp schedules.
-            </p>
-
-            {newsletterSuccess ? (
-              <div className="p-4 rounded-2xl bg-white border border-emerald-300 text-emerald-800 text-sm flex items-center justify-center gap-2 shadow-xs">
-                <Check className="w-5 h-5 text-emerald-600 shrink-0" />
-                <span className="font-semibold">Thank you for subscribing to SCNSWF community updates!</span>
-              </div>
-            ) : (
-              <form onSubmit={handleNewsletterSubmit} className="flex flex-col sm:flex-row gap-2.5 max-w-md mx-auto">
-                <label htmlFor="newsletter-email-input" className="sr-only">
-                  Email Address
-                </label>
-                <input
-                  id="newsletter-email-input"
-                  type="email"
-                  required
-                  value={newsletterEmail}
-                  onChange={(e) => setNewsletterEmail(e.target.value)}
-                  placeholder="Enter your email address"
-                  className="flex-1 px-4 py-3 bg-white text-slate-900 rounded-xl border border-slate-300 focus:outline-hidden focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 text-sm min-h-[48px]"
-                />
-                <button
-                  type="submit"
-                  disabled={newsletterLoading}
-                  className="py-3 px-6 rounded-xl bg-[#082e23] hover:bg-[#105e49] text-white font-semibold text-sm transition-colors flex items-center justify-center gap-2 cursor-pointer min-h-[48px]"
-                >
-                  {newsletterLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : <span>Subscribe</span>}
-                </button>
-              </form>
-            )}
-
-            {newsletterError && (
-              <p className="text-xs text-red-600 mt-2 font-medium">{newsletterError}</p>
-            )}
           </div>
         </Container>
       </section>
