@@ -21,6 +21,13 @@ import { queryClient } from '../../../lib/queryClient';
 
 type ContentType = 'programs' | 'events' | 'gallery' | 'stories';
 
+const contentTypeSingular: Record<ContentType, string> = {
+  programs: 'Program',
+  events: 'Event',
+  gallery: 'Gallery',
+  stories: 'Story',
+};
+
 export default function ContentPage() {
   const { isSuperadmin } = usePermissions();
   const [activeType, setActiveType] = useState<ContentType>('programs');
@@ -308,7 +315,7 @@ export default function ContentPage() {
             className="inline-flex items-center gap-1.5 rounded-lg bg-[#D8C3A5] px-3.5 py-2 text-xs font-bold text-[#091719] hover:bg-[#E9DDCA] transition-colors cursor-pointer"
           >
             <Plus className="h-4 w-4" />
-            <span>New {activeType === 'stories' ? 'Story' : activeType.slice(0, -1)}</span>
+            <span>New {contentTypeSingular[activeType]}</span>
           </button>
         }
       />
@@ -412,7 +419,7 @@ export default function ContentPage() {
                 className="text-base font-bold text-[#E9DDCA] capitalize"
                 style={{ fontFamily: 'var(--font-serif)' }}
               >
-                {editingProgram ? 'Edit Program' : 'Add New ' + (activeType === 'stories' ? 'Story' : activeType.slice(0, -1))}
+                {editingProgram ? 'Edit Program' : `Add New ${contentTypeSingular[activeType]}`}
               </h3>
               <button
                 type="button"
