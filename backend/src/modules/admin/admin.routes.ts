@@ -1,6 +1,8 @@
 import { Router, type RequestHandler, type Request, type Response } from 'express';
 import { adminController } from './admin.controller';
 import { applicationsController } from '../applications/applications.controller';
+import { programsController } from '../programs/programs.controller';
+import { createProgramSchema, updateProgramSchema } from '../programs/programs.schema';
 import { authenticate, authorize } from '../../middleware/auth';
 import { validateRequest } from '../../middleware/validate';
 import {
@@ -132,6 +134,8 @@ router.post('/campaigns/:id/toggle-status', authorize(staffRoles), asyncRoute(ad
 // 5. CONTENT (staff+ read/create, superadmin delete)
 // ==========================================
 router.get('/content/:type', authorize(contentRoles), asyncRoute(adminController.listContent));
+router.post('/content/programs', authorize(contentRoles), validateRequest({ body: createProgramSchema }), asyncRoute(programsController.create));
+router.patch('/content/programs/:id', authorize(contentRoles), validateRequest({ body: updateProgramSchema }), asyncRoute(programsController.update));
 router.post('/content/:type', authorize(contentRoles), asyncRoute(adminController.createContent));
 router.delete('/content/:type/:id', authorize(superadminRoles), asyncRoute(adminController.deleteContent));
 

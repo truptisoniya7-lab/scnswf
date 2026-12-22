@@ -17,6 +17,7 @@ import { ConfirmDialog } from '../../components/ConfirmDialog';
 import { AdminPageHeader, AdminErrorBanner, AdminToast } from '../../components/AdminUi';
 import { usePermissions } from '../../hooks/usePermissions';
 import { adminApi } from '../../api/adminApi';
+import { queryClient } from '../../../lib/queryClient';
 
 type ContentType = 'programs' | 'events' | 'gallery' | 'stories';
 
@@ -41,8 +42,31 @@ export default function ContentPage() {
   const [description, setDescription] = useState('');
   const [slug, setSlug] = useState('');
   const [coverImageUrl, setCoverImageUrl] = useState('');
-  const [status, setStatus] = useState<'draft' | 'published'>('published');
+  const [status, setStatus] = useState<'draft' | 'published' | 'archived'>('published');
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [editingProgram, setEditingProgram] = useState<any | null>(null);
+  const [keyServices, setKeyServices] = useState('');
+  const [coverage, setCoverage] = useState('');
+  const [focus, setFocus] = useState('');
+  const [approach, setApproach] = useState('');
+  const [operationalStatus, setOperationalStatus] = useState('');
+  const [formError, setFormError] = useState<string | null>(null);
+
+  const openEditor = (program?: any) => {
+    setEditingProgram(program || null);
+    setTitle(program?.title || '');
+    setDescription(program?.description || '');
+    setSlug(program?.slug || '');
+    setCoverImageUrl(program?.cover_image_url || '');
+    setStatus(program?.status || 'published');
+    setCoverage(program?.geographical_coverage || '');
+    setFocus(program?.problem_addressed || '');
+    setApproach(program?.operational_approach || '');
+    setOperationalStatus(program?.operational_status || '');
+    setKeyServices((program?.key_services || []).join('\n'));
+    setFormError(null);
+    setIsAddModalOpen(true);
+  };
 
   // Delete confirm dialog
   const [confirmDialog, setConfirmDialog] = useState<{
@@ -91,6 +115,12 @@ export default function ContentPage() {
   const handleCreate = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!title.trim()) return;
+    setFormError(null);
+    const services = Array.from(new Set(keyServices.split(/\r?\n/).map(s => s.trim()).filter(Boolean)));
+    if (activeType === 'programs' && (services.length > 30 || services.some(s => s.length > 200))) {
+      setFormError('Enter up to 30 services, each at most 200 characters.');
+      return;
+    }
 
     try {
       setIsSubmitting(true);
@@ -110,12 +140,15 @@ export default function ContentPage() {
         payload = {
           ...payload,
           slug: autoSlug,
-          summary: description.slice(0, 150),
+          summary: editingProgram && editingProgram.description === description ? editingProgram.summary : description.slice(0, 150),
           description,
-          problem_addressed: 'Health disparities in underserved communities.',
-          geographical_coverage: 'Odisha and eastern districts',
-          cover_image_url: resolvedImage,
-          display_order: items.length + 1,
+          problem_addressed: focus.trim(),
+          geographical_coverage: coverage.trim(),
+          key_services: services,
+          operational_approach: approach.trim(),
+          operational_status: operationalStatus,
+          cover_image_url: coverImageUrl.trim() || null,
+          display_order: editingProgram?.display_order ?? items.length + 1,
         };
       } else if (activeType === 'events') {
         payload = {
@@ -144,17 +177,27 @@ export default function ContentPage() {
         };
       }
 
-      await adminApi.createContent(activeType, payload);
+      if (activeType === 'programs' && editingProgram) {
+        await adminApi.updateProgram(editingProgram.id, payload);
+      } else {
+        await adminApi.createContent(activeType, payload);
+      }
       setIsAddModalOpen(false);
       setTitle('');
       setDescription('');
       setSlug('');
       setCoverImageUrl('');
-      setToast('Content item published.');
+      if (activeType === 'programs') {
+        void queryClient.invalidateQueries({ queryKey: ['programs'] });
+        void queryClient.invalidateQueries({ queryKey: ['program'] });
+        void queryClient.invalidateQueries({ queryKey: ['program-services'] });
+      }
+      setToast(editingProgram ? 'Program updated.' : 'Content item saved.');
       fetchContent();
-    } catch (err) {
-      console.error('Failed to create content item:', err);
-      alert('Failed to create content item.');
+    } catch (err: any) {
+      const details = err?.response?.data?.error?.details;
+      const fieldErrors = details && Object.entries(details).map(([field, messages]) => field.replace(/_/g, ' ') + ': ' + (Array.isArray(messages) ? messages.join(', ') : messages)).join('; ');
+      setFormError(fieldErrors || err?.response?.data?.error?.message || 'Failed to save content item. Please try again.');
     } finally {
       setIsSubmitting(false);
     }
@@ -225,6 +268,13 @@ export default function ContentPage() {
           >
             <Eye className="h-4 w-4" />
           </button>
+          {activeType === 'programs' && (
+            <button type="button" aria-label="Edit program" title="Edit program"
+              onClick={() => openEditor(row)}
+              className="rounded-md p-1.5 text-[#8EA39D] hover:text-[#E9DDCA] hover:bg-[#1B3633] transition-colors cursor-pointer">
+              <FileEdit className="h-4 w-4" />
+            </button>
+          )}
           {isSuperadmin && (
             <button
               type="button"
@@ -254,7 +304,7 @@ export default function ContentPage() {
         actions={
           <button
             type="button"
-            onClick={() => setIsAddModalOpen(true)}
+            onClick={() => openEditor()}
             className="inline-flex items-center gap-1.5 rounded-lg bg-[#D8C3A5] px-3.5 py-2 text-xs font-bold text-[#091719] hover:bg-[#E9DDCA] transition-colors cursor-pointer"
           >
             <Plus className="h-4 w-4" />
@@ -362,7 +412,7 @@ export default function ContentPage() {
                 className="text-base font-bold text-[#E9DDCA] capitalize"
                 style={{ fontFamily: 'var(--font-serif)' }}
               >
-                Add New {activeType === 'stories' ? 'Story' : activeType.slice(0, -1)}
+                {editingProgram ? 'Edit Program' : 'Add New ' + (activeType === 'stories' ? 'Story' : activeType.slice(0, -1))}
               </h3>
               <button
                 type="button"
@@ -374,6 +424,7 @@ export default function ContentPage() {
             </div>
 
             <form onSubmit={handleCreate} className="space-y-3">
+              {formError && <p role="alert" className="rounded-lg border border-[#D97870] p-3 text-[#D97870]">{formError}</p>}
               <div>
                 <label className="block text-[#CFCAC0] font-medium mb-1">
                   Title *
@@ -406,7 +457,8 @@ export default function ContentPage() {
                   Cover Image URL (Optional)
                 </label>
                 <input
-                  type="url"
+                  type={activeType === "programs" ? "text" : "url"}
+                  inputMode="url"
                   value={coverImageUrl}
                   onChange={(e) => setCoverImageUrl(e.target.value)}
                   placeholder="https://images.unsplash.com/..."
@@ -434,6 +486,49 @@ export default function ContentPage() {
                 />
               </div>
 
+              {activeType === 'programs' && (
+                <div className="space-y-3 border-t border-[#263D38] pt-3">
+                  <h4 className="font-bold text-[#E9DDCA]">Program Snapshot & Key Services</h4>
+                  <div>
+                    <label htmlFor="program-services" className="block font-medium mb-1">Key Services (one per line)</label>
+                    <textarea id="program-services" rows={4} value={keyServices}
+                      onChange={e => setKeyServices(e.target.value)}
+                      placeholder={'Add one service per line'}
+                      className="w-full rounded-lg border border-[#263D38] bg-[#091719] p-2.5 text-[#CFCAC0] placeholder-[#BDA98C] focus:border-[#D8C3A5] focus:outline-none" />
+                    <p className="mt-1 text-[#8EA39D]">These appear on the program card and details page. Leave empty to hide services.</p>
+                  </div>
+                  <div>
+                    <label htmlFor="program-coverage" className="block font-medium mb-1">Geographic Coverage</label>
+                    <input id="program-coverage" value={coverage} onChange={e => setCoverage(e.target.value)}
+                      maxLength={500} placeholder="Locations this program covers"
+                      className="w-full rounded-lg border border-[#263D38] bg-[#091719] p-2.5 text-[#CFCAC0] placeholder-[#BDA98C] focus:border-[#D8C3A5] focus:outline-none" />
+                  </div>
+                  <div>
+                    <label htmlFor="program-focus" className="block font-medium mb-1">Focus / Problem Addressed</label>
+                    <textarea id="program-focus" rows={2} value={focus} onChange={e => setFocus(e.target.value)}
+                      maxLength={2000} placeholder="The specific problem this program addresses"
+                      className="w-full rounded-lg border border-[#263D38] bg-[#091719] p-2.5 text-[#CFCAC0] placeholder-[#BDA98C] focus:border-[#D8C3A5] focus:outline-none" />
+                  </div>
+                  <div>
+                    <label htmlFor="program-approach" className="block font-medium mb-1">Operational Approach</label>
+                    <textarea id="program-approach" rows={2} value={approach} onChange={e => setApproach(e.target.value)}
+                      maxLength={2000} placeholder="How the program is delivered"
+                      className="w-full rounded-lg border border-[#263D38] bg-[#091719] p-2.5 text-[#CFCAC0] placeholder-[#BDA98C] focus:border-[#D8C3A5] focus:outline-none" />
+                  </div>
+                  <div>
+                    <label htmlFor="program-operational-status" className="block font-medium mb-1">Program Status</label>
+                    <select id="program-operational-status" value={operationalStatus} onChange={e => setOperationalStatus(e.target.value)}
+                      className="w-full rounded-lg border border-[#263D38] bg-[#091719] p-2.5 text-[#CFCAC0] focus:border-[#D8C3A5] focus:outline-none">
+                      <option value="">Not specified</option>
+                      <option value="planned">Planned</option>
+                      <option value="active">Active</option>
+                      <option value="completed">Completed</option>
+                      <option value="on_hold">On hold</option>
+                    </select>
+                  </div>
+                </div>
+              )}
+
               <div>
                 <label className="block text-[#CFCAC0] font-medium mb-1">
                   Publishing Status
@@ -445,6 +540,7 @@ export default function ContentPage() {
                 >
                   <option value="published">Published (Visible on site)</option>
                   <option value="draft">Draft (Hidden)</option>
+                  {activeType === "programs" && <option value="archived">Archived (Hidden)</option>}
                 </select>
               </div>
 
@@ -461,7 +557,7 @@ export default function ContentPage() {
                   disabled={isSubmitting}
                   className="px-4 py-2 rounded-lg bg-[#D8C3A5] text-[#091719] font-bold hover:bg-[#E9DDCA] disabled:opacity-50 cursor-pointer"
                 >
-                  {isSubmitting ? 'Saving...' : 'Create Item'}
+                  {isSubmitting ? 'Saving...' : editingProgram ? 'Save Changes' : 'Create Item'}
                 </button>
               </div>
             </form>

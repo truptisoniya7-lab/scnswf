@@ -1,6 +1,18 @@
 import { Request, Response } from 'express';
 import { programsRepo, auditRepo } from '../../db';
 import { sendSuccess, sendPaginated, sendError } from '../../utils/response';
+import type { Program } from '../../types';
+
+export const programDetails = (program: Program): Program => ({
+  ...program,
+  // The old content form inserted these placeholders for every custom program.
+  // Suppress them only for records that have not yet been edited with the new form.
+  geographical_coverage: program.operational_approach === undefined &&
+    program.geographical_coverage === 'Odisha and eastern districts' ? '' : program.geographical_coverage,
+  problem_addressed: program.operational_approach === undefined &&
+    program.problem_addressed === 'Health disparities in underserved communities.' ? '' : program.problem_addressed,
+  key_services: program.key_services ?? programsRepo.findServicesByProgramId(program.id).map(service => service.title),
+});
 
 export const programsController = {
   // Public list (only published)
@@ -16,7 +28,7 @@ export const programsController = {
       pageSize,
     });
 
-    sendPaginated(res, result.data, result.meta);
+    sendPaginated(res, result.data.map(programDetails), result.meta);
   },
 
   // Public detail by slug
@@ -29,7 +41,7 @@ export const programsController = {
       return;
     }
 
-    sendSuccess(res, program);
+    sendSuccess(res, programDetails(program));
   },
 
   // Public program services
@@ -60,7 +72,7 @@ export const programsController = {
       pageSize,
     });
 
-    sendPaginated(res, result.data, result.meta);
+    sendPaginated(res, result.data.map(programDetails), result.meta);
   },
 
   // Admin create
@@ -87,7 +99,7 @@ export const programsController = {
       });
     }
 
-    sendSuccess(res, created, 201);
+    sendSuccess(res, programDetails(created), 201);
   },
 
   // Admin update
@@ -120,7 +132,7 @@ export const programsController = {
       });
     }
 
-    sendSuccess(res, updated);
+    sendSuccess(res, updated ? programDetails(updated) : updated);
   },
 
   // Admin delete

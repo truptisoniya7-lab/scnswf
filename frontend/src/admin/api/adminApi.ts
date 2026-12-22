@@ -374,6 +374,11 @@ export const adminApi = {
     return res.data.data;
   },
 
+  updateProgram: async (id: string, data: any) => {
+    const res = await apiClient.patch(`/admin/content/programs/${id}`, data);
+    return res.data.data;
+  },
+
   deleteContent: async (type: string, id: string) => {
     const res = await apiClient.delete(`/admin/content/${type}/${id}`);
     return res.data;

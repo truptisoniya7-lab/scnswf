@@ -41,6 +41,9 @@ export interface Program {
   description: string;
   problem_addressed: string;
   geographical_coverage: string;
+  key_services?: string[];
+  operational_approach?: string;
+  operational_status?: "" | "planned" | "active" | "completed" | "on_hold";
   cover_image_url: string | null;
   status: 'draft' | 'published' | 'archived';
   display_order: number;

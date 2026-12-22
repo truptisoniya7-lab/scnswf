@@ -15,6 +15,7 @@ import {
 import { sendSuccess, sendPaginated, sendError } from '../../utils/response';
 import { emailService } from '../../services/email.service';
 import type { User } from '../../types';
+import { programDetails } from '../programs/programs.controller';
 
 function publicUser(user: User | null) {
   if (!user) return null;
@@ -1141,7 +1142,7 @@ export const adminController = {
 
     switch (type) {
       case 'programs':
-        sendSuccess(res, state.programs || []);
+        sendSuccess(res, (state.programs || []).map(programDetails));
         break;
       case 'events':
         sendSuccess(res, state.events || []);
@@ -1162,9 +1163,7 @@ export const adminController = {
     const { type } = req.params;
     let created: any = null;
 
-    if (type === 'programs') {
-      created = programsRepo.create(req.body);
-    } else if (type === 'events') {
+    if (type === 'events') {
       created = eventsRepo.create(req.body);
     } else if (type === 'gallery') {
       created = galleryRepo.createAlbum(req.body);
