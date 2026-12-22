@@ -3,7 +3,7 @@ import { motion } from "framer-motion"
 import {
   Heart, MapPin, ArrowLeft, Activity,
   Baby, GraduationCap, HandHeart,
-  Stethoscope, CheckCircle2, ShieldCheck
+  Stethoscope, CheckCircle2
 } from "lucide-react"
 import { ImagePlaceholder } from "../components/ui/ImagePlaceholder"
 import { useProgramDetail, useProgramServices } from "../hooks/usePrograms"
@@ -133,27 +133,36 @@ export default function ProgramDetail() {
   const safeSlug = slug || ""
 
   // Live API queries
-  const { data: apiProgram, isLoading } = useProgramDetail(safeSlug)
+  const { data: apiProgram, isLoading, error } = useProgramDetail(safeSlug)
   const { data: apiServices } = useProgramServices(safeSlug)
 
-  const fallback = FALLBACK_PROGRAMS[safeSlug] || FALLBACK_PROGRAMS["healthcare-medical-relief"]
+  const fallback = FALLBACK_PROGRAMS[safeSlug]
+  const notFound = (error as { response?: { status?: number } } | null)?.response?.status === 404
+  const offline = !apiProgram && !isLoading && !notFound && Boolean(fallback)
+  if (!apiProgram && !offline) {
+    return <section className="container-custom py-20 space-y-4">
+      <Link to="/programs" className="inline-flex items-center gap-2 text-teal-700 font-semibold"><ArrowLeft size={16} /> Back to All Programs</Link>
+      <h1 className="font-display text-2xl font-bold text-slate-900">{isLoading ? "Loading program details..." : notFound ? "Program not found" : "Program details are unavailable"}</h1>
+    </section>
+  }
 
-  const title = apiProgram?.title || fallback.title
-  const summary = apiProgram?.summary || fallback.summary
-  const description = apiProgram?.description || fallback.description
-  const problem = apiProgram?.problem_addressed || fallback.problem
-  const coverage = apiProgram?.geographical_coverage || fallback.coverage
-  const focus = fallback.focus
-  const color = fallback.color
-  const Icon = fallback.icon
-  const tag = fallback.tag
-  const image = apiProgram?.cover_image_url || fallback.image
-  const placeholderLabel = fallback.placeholderLabel
+  const title = apiProgram?.title ?? fallback?.title ?? ""
+  const summary = apiProgram?.summary ?? fallback?.summary ?? ""
+  const description = apiProgram?.description ?? fallback?.description ?? ""
+  const problem = apiProgram ? apiProgram.problem_addressed : fallback?.problem
+  const coverage = (apiProgram ? apiProgram.geographical_coverage : fallback?.coverage) || "Not specified"
+  const focus = (apiProgram ? apiProgram.operational_approach : fallback?.focus) || "Not specified"
+  const statusLabel = { planned: "Planned", active: "Active", completed: "Completed", on_hold: "On hold", "": "Not specified" }[apiProgram?.operational_status ?? ""]
+  const color = fallback?.color ?? "#1b6b68"
+  const Icon = fallback?.icon ?? Activity
+  const tag = fallback?.tag ?? "Program"
+  const image = apiProgram?.cover_image_url || fallback?.image
+  const placeholderLabel = fallback?.placeholderLabel ?? title
 
-  // Services from live API if present, otherwise fallback
-  const servicesList = (apiServices && apiServices.length > 0)
-    ? apiServices.map(s => s.title)
-    : fallback.services
+  // Explicitly empty services are valid. Do not borrow another program's information.
+  const servicesList = apiProgram
+    ? apiProgram.key_services ?? apiServices?.map(s => s.title) ?? []
+    : fallback?.services ?? []
 
   return (
     <>
@@ -183,11 +192,12 @@ export default function ProgramDetail() {
           </div>
 
           <h1 className="font-display text-3xl sm:text-4xl md:text-5xl font-extrabold text-white mb-4">
-            {isLoading ? "Loading program details…" : title}
+            {title}
           </h1>
           <p className="text-base sm:text-lg max-w-3xl leading-relaxed text-teal-50/90 font-normal">
             {summary}
           </p>
+          {offline && <p className="text-teal-100 mt-2 text-xs">Offline information; current details may differ.</p>}
         </div>
 
         <div className="absolute bottom-0 left-0 right-0 leading-none">
@@ -216,7 +226,7 @@ export default function ProgramDetail() {
               </div>
 
               {/* The Problem */}
-              <motion.div initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
+              {problem && <motion.div initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
                 <h2 className="font-display text-2xl font-bold mb-3 text-slate-900">
                   The Grassroots Challenge Addressed
                 </h2>
@@ -226,27 +236,20 @@ export default function ProgramDetail() {
                 >
                   {problem}
                 </div>
-              </motion.div>
+              </motion.div>}
 
               {/* Implementation Strategy */}
               <div>
                 <h2 className="font-display text-2xl font-bold mb-3 text-slate-900">
-                  How SCNSWF Implements This Program
+                  About This Program
                 </h2>
                 <p className="text-slate-600 leading-relaxed text-sm mb-4">
                   {description}
                 </p>
-                <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200 text-xs sm:text-sm text-slate-700 flex items-start gap-3">
-                  <ShieldCheck size={20} className="text-teal-700 shrink-0 mt-0.5" />
-                  <div>
-                    <span className="font-bold text-slate-900 block mb-1">Collaborative Delivery Model</span>
-                    We collaborate actively with local village panchayats, district health offices, and existing public infrastructure to guarantee continuity and avoid redundant service overlaps.
-                  </div>
-                </div>
               </div>
 
               {/* Field Services */}
-              <div>
+              {servicesList.length > 0 && <div>
                 <h2 className="font-display text-2xl font-bold mb-4 text-slate-900">
                   Key Services & Interventions
                 </h2>
@@ -258,7 +261,7 @@ export default function ProgramDetail() {
                     </div>
                   ))}
                 </div>
-              </div>
+              </div>}
             </div>
 
             {/* Right Column: Operational Summary & Donation Widget */}
@@ -287,8 +290,8 @@ export default function ProgramDetail() {
                     <span className="text-slate-500 block mb-1 flex items-center gap-1.5 font-medium">
                       <Heart size={14} className="text-teal-600" /> Status
                     </span>
-                    <span className="font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200 inline-block">
-                      Active Field Operations
+                    <span className={`font-semibold px-2.5 py-0.5 rounded-full border inline-block ${apiProgram?.operational_status === "active" ? "text-emerald-700 bg-emerald-50 border-emerald-200" : "text-slate-700 bg-white border-slate-200"}`}>
+                      {statusLabel}
                     </span>
                   </div>
                 </div>

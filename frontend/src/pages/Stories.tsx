@@ -1,6 +1,10 @@
 import { Link } from "react-router-dom"
+import { useInfiniteQuery } from "@tanstack/react-query"
+import { getImpactStories } from "../api/impact"
 import { BookOpen, Calendar, ArrowRight, ShieldCheck, Heart } from "lucide-react"
 import { ImagePlaceholder } from "../components/ui/ImagePlaceholder"
+
+const STORY_DATE = new Intl.DateTimeFormat("en-IN", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Kolkata" })
 
 const STORIES = [
   {
@@ -74,6 +78,18 @@ const STORIES = [
 ]
 
 export default function Stories() {
+  const fieldStories = useInfiniteQuery({
+    queryKey: ["impact-stories", "archive"],
+    initialPageParam: 1,
+    queryFn: ({ pageParam, signal }) => getImpactStories({ page: pageParam }, signal),
+    getNextPageParam: (page, _pages, pageNumber) => page.meta.next ? pageNumber + 1 : undefined,
+    retry: 1,
+  })
+  const publishedStories = Array.from(new Map(
+    fieldStories.data?.pages.flatMap(page => page.data)
+      .filter(story => story.status === "published")
+      .map(story => [story.id, story]) ?? [],
+  ).values())
   return (
     <>
       {/* ── Hero ── */}
@@ -108,10 +124,58 @@ export default function Stories() {
         </div>
       </section>
 
+      <section aria-labelledby="field-stories" className="bg-white pt-12 md:pt-16">
+        <div className="container-custom">
+          <div className="mx-auto max-w-5xl">
+            <h2 id="field-stories" className="font-display text-2xl font-bold text-slate-900 sm:text-3xl">Stories of Impact</h2>
+            <p className="mt-2 text-sm text-slate-600">Read stories from our community programs right here.</p>
+            {fieldStories.isPending && <p role="status" className="mt-6 text-sm text-slate-600">Loading impact stories…</p>}
+            {fieldStories.isError && (
+              <div className="mt-6 rounded-2xl border border-slate-200 p-5 text-sm text-slate-700">
+                <p role="status">Could not load {fieldStories.isFetchNextPageError ? "more impact stories" : "impact stories"}.</p>
+                {!fieldStories.isFetchNextPageError && (
+                  <button type="button" className="mt-2 font-semibold text-teal-800 underline"
+                    onClick={() => void fieldStories.refetch()}>Try again</button>
+                )}
+              </div>
+            )}
+            {fieldStories.isSuccess && publishedStories.length === 0 && (
+              <p className="mt-6 text-sm text-slate-600">No impact stories have been published yet.</p>
+            )}
+            <div className="mt-6 space-y-5">
+              {publishedStories.map(story => {
+                const published = story.published_at ? new Date(story.published_at) : null
+                const summary = story.summary?.trim()
+                const body = story.body?.trim()
+                return (
+                  <article key={story.id} className="rounded-3xl border border-slate-200 bg-slate-50/60 p-5 sm:p-7">
+                    {published && !Number.isNaN(published.getTime()) && (
+                      <time dateTime={published.toISOString()} className="mb-2 flex items-center gap-1.5 text-xs font-medium text-slate-600">
+                        <Calendar size={14} aria-hidden="true" /> {STORY_DATE.format(published)}
+                      </time>
+                    )}
+                    <h3 className="font-display text-xl font-bold leading-snug text-slate-900 sm:text-2xl">{story.title}</h3>
+                    {summary && <p className="mt-3 text-sm leading-relaxed text-slate-700 sm:text-base">{summary}</p>}
+                    {body && body !== summary && <p className="mt-3 whitespace-pre-line text-sm leading-relaxed text-slate-700 sm:text-base">{body}</p>}
+                  </article>
+                )
+              })}
+            </div>
+            {fieldStories.hasNextPage && (
+              <button type="button" onClick={() => void fieldStories.fetchNextPage()} disabled={fieldStories.isFetchingNextPage}
+                className="mt-5 rounded-xl border border-teal-800 px-4 py-2.5 text-sm font-semibold text-teal-800 hover:bg-teal-50 disabled:opacity-60">
+                {fieldStories.isFetchingNextPage ? "Loading…" : "Load more impact stories"}
+              </button>
+            )}
+          </div>
+        </div>
+      </section>
+
       {/* ── Stories List ── */}
       <section className="py-14 md:py-20 bg-white">
         <div className="container-custom">
           <div className="space-y-12 max-w-5xl mx-auto">
+            <h2 className="font-display text-2xl font-bold text-slate-900 sm:text-3xl">Health Insights</h2>
             {STORIES.map((story, i) => (
               <article
                 key={story.id}
@@ -142,9 +206,9 @@ export default function Stories() {
                     </span>
                   </div>
 
-                  <h2 className="font-display font-bold text-xl sm:text-2xl text-slate-900 mb-2 leading-snug">
+                  <h3 className="font-display font-bold text-xl sm:text-2xl text-slate-900 mb-2 leading-snug">
                     {story.title}
-                  </h2>
+                  </h3>
 
                   <p className="text-xs font-semibold text-teal-800 mb-3">
                     {story.author}
@@ -184,7 +248,7 @@ export default function Stories() {
               Documented & Authentic Publications
             </h3>
             <p className="text-xs text-teal-800 leading-relaxed max-w-xl mx-auto mb-4">
-              All stories and health insights are derived from official educational posters and clinical advisories published by SCNSWF on LinkedIn.
+              These health insights are based on official educational posters and clinical advisories published by SCNSWF on LinkedIn.
             </p>
             <Link to="/donate" className="btn btn-accent inline-flex items-center gap-2 text-xs">
               <Heart size={14} fill="currentColor" /> Support Rural Healthcare

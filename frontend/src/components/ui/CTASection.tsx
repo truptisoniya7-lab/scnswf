@@ -41,7 +41,7 @@ export const CTASection: React.FC<CTASectionProps> = ({
   },
   trustBadges = [
     'Section 8 Non-Profit (Govt. of India)',
-    '100% Tax Deductible under 80G',
+    'Donation Receipts Available',
     'Audited Financial Reports',
     'Serving Odisha Since Inception',
   ],

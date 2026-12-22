@@ -1,0 +1,54 @@
+# Staging only. Do not use this Blueprint for production.
+services:
+  - type: web
+    name: scnswf-security-stage
+    runtime: node
+    plan: free
+    region: oregon
+    branch: release/scnswf-security-hardening
+    rootDir: backend
+    autoDeployTrigger: off
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATA_STORE
+        value: firebase
+      - key: FIREBASE_PROJECT_ID
+        value: scnswf-stage-261220
+      - key: FIREBASE_CLIENT_EMAIL
+        sync: false
+      - key: FIREBASE_PRIVATE_KEY
+        sync: false
+      - key: CORS_ALLOWED_ORIGINS
+        value: https://scnswf-security-stage-ui.onrender.com
+      - key: PAYMENT_MODE
+        value: test
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_REFRESH_SECRET
+        generateValue: true
+      - key: BOOTSTRAP_ADMIN
+        value: "true"
+      - key: DEFAULT_ADMIN_EMAIL
+        value: scnswf-stage-admin@example.invalid
+      - key: DEFAULT_ADMIN_PASSWORD
+        generateValue: true
+
+  - type: web
+    name: scnswf-security-stage-ui
+    runtime: static
+    branch: release/scnswf-security-hardening
+    rootDir: frontend
+    autoDeployTrigger: off
+    buildCommand: npm ci --include=dev && npm run build
+    staticPublishPath: ./dist
+    envVars:
+      - key: VITE_API_BASE_URL
+        value: https://scnswf-security-stage.onrender.com/api/v1
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html

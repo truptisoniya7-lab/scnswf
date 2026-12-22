@@ -192,7 +192,7 @@ export default function Partnerships() {
             <div className="flex flex-wrap items-center gap-6 pt-2 text-xs sm:text-sm text-teal-200/90">
               <div className="flex items-center gap-2">
                 <CheckCircle2 size={16} className="text-emerald-400" />
-                <span>Section 80G Tax Exemption (50%)</span>
+                <span>Applicable tax documentation</span>
               </div>
               <div className="flex items-center gap-2">
                 <CheckCircle2 size={16} className="text-emerald-400" />
@@ -224,7 +224,7 @@ export default function Partnerships() {
               </div>
               <div>
                 <p className="font-display font-bold text-slate-900 text-sm">80G & 12A Certified</p>
-                <p className="text-[11px] text-slate-500">Income Tax Exemption</p>
+                <p className="text-[11px] text-slate-500">Donation tax documentation</p>
               </div>
             </div>
 
@@ -675,7 +675,7 @@ export default function Partnerships() {
                 What tax deduction certificates are issued?
               </h3>
               <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                All donations are eligible for a 50% tax deduction under Section 80G of the Indian Income Tax Act. We provide immediate 80G receipts and Form 10BD filings.
+                Tax benefits depend on applicable approvals and your circumstances. Contact us for current documentation.
               </p>
             </div>
 

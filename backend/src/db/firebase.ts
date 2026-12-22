@@ -8,6 +8,7 @@ let isFirebaseInitialized = false;
 let initError: Error | null = null;
 
 export const initFirebase = (): { isInitialized: boolean; db: admin.firestore.Firestore | null; error?: Error } => {
+  if (env.NODE_ENV === 'test') return { isInitialized: false, db: null };
   if (isFirebaseInitialized) {
     return { isInitialized: true, db: firestore };
   }

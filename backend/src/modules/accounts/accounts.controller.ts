@@ -1,10 +1,10 @@
+import { issueTokens, validateSession, revokeSession } from '../../services/session.service';
 import { Request, Response } from 'express';
 import { usersRepo, auditRepo, applicationsRepo, dbStore } from '../../db';
 import {
   hashPassword,
   verifyPassword,
   generateAccessToken,
-  generateRefreshToken,
   verifyRefreshToken,
 } from '../../utils/security';
 import { sendSuccess, sendError } from '../../utils/response';
@@ -42,8 +42,7 @@ export const accountsController = {
       role: user.role,
       name: `${user.firstName} ${user.lastName}`.trim(),
     };
-    const access = generateAccessToken(payload);
-    const refresh = generateRefreshToken(payload);
+    const { access, refresh } = await issueTokens(payload);
 
     auditRepo.log({
       actor_user_id: user.id,
@@ -122,8 +121,7 @@ export const accountsController = {
       role: 'volunteer' as const,
       name: result.volunteer.name,
     };
-    const access = generateAccessToken(payload);
-    const refresh = generateRefreshToken(payload);
+    const { access, refresh } = await issueTokens(payload);
 
     auditRepo.log({
       actor_user_id: result.volunteer.id,
@@ -149,63 +147,18 @@ export const accountsController = {
   refresh: async (req: Request, res: Response): Promise<void> => {
     const { refresh } = req.body;
     try {
-      const payload = verifyRefreshToken(refresh);
+      const payload = await validateSession(verifyRefreshToken(refresh));
 
-      // Check users collection first (covers super_admin, staff, volunteer, donor, internship)
-      const user =
-        usersRepo.findById(payload.userId) ||
-        (payload.email ? usersRepo.findByEmail(payload.email) : null);
-
-      if (user) {
-        if (!user.isActive) {
-          sendError(res, 401, 'token_invalid', 'User inactive or no longer exists.');
-          return;
-        }
-
-        const fullName = user.name || `${user.firstName || ''} ${user.lastName || ''}`.trim() || 'Supporter';
-        const computedSystemRole =
-          user.systemRole ||
-          (user.role === 'super_admin' ? 'superadmin' : user.role === 'admin' || user.isStaff ? 'staff' : 'user');
-
-        const access = generateAccessToken({
-          userId: user.id,
-          email: user.email,
-          role: user.role,
-          systemRole: computedSystemRole,
-          name: fullName,
-        });
-
-        sendSuccess(res, { access, accessToken: access });
-        return;
-      }
-
-      // Fallback for approved volunteer applications without a user row
-      if (payload.role === 'volunteer') {
-        const volunteer = otpService.findApprovedVolunteer(payload.email);
-        if (!volunteer || !volunteer.isApproved) {
-          sendError(res, 401, 'token_invalid', 'Volunteer account no longer approved or active.');
-          return;
-        }
-
-        const access = generateAccessToken({
-          userId: volunteer.id,
-          email: volunteer.email,
-          role: 'volunteer',
-          systemRole: 'user',
-          name: volunteer.name,
-        });
-        sendSuccess(res, { access, accessToken: access });
-        return;
-      }
-
-      sendError(res, 401, 'token_invalid', 'User inactive or no longer exists.');
+      const { sid, userId, email, role, systemRole, name } = payload;
+      const access = generateAccessToken({ sid, userId, email, role, systemRole, name });
+      sendSuccess(res, { access, accessToken: access });
     } catch (err) {
       sendError(res, 401, 'token_invalid', 'Token is invalid or expired.');
     }
   },
 
-  logout: async (_req: Request, res: Response): Promise<void> => {
-    // Stateless JWT: client discards access/refresh token
+  logout: async (req: Request, res: Response): Promise<void> => {
+    if (req.user?.sid) await revokeSession(req.user.sid);
     sendSuccess(res, { message: 'Successfully logged out.' });
   },
 
@@ -290,8 +243,7 @@ export const accountsController = {
       role: user.role,
       name: fullName,
     };
-    const access = generateAccessToken(payload);
-    const refresh = generateRefreshToken(payload);
+    const { access, refresh } = await issueTokens(payload);
 
     auditRepo.log({
       actor_user_id: user.id,
@@ -352,8 +304,7 @@ export const accountsController = {
       role: newUser.role,
       name: fullName,
     };
-    const access = generateAccessToken(payload);
-    const refresh = generateRefreshToken(payload);
+    const { access, refresh } = await issueTokens(payload);
 
     auditRepo.log({
       actor_user_id: newUser.id,
@@ -441,6 +392,7 @@ export const accountsController = {
 
     const { hash, salt } = hashPassword(newPassword);
     usersRepo.updatePassword(user.id, hash, salt);
+    await dbStore.flushAuthWrites('users', user.id);
 
     auditRepo.log({
       actor_user_id: user.id,
@@ -528,8 +480,7 @@ export const accountsController = {
       systemRole: computedSystemRole,
       name: fullName,
     };
-    const access = generateAccessToken(payload);
-    const refresh = generateRefreshToken(payload);
+    const { access, refresh } = await issueTokens(payload);
 
     auditRepo.log({
       actor_user_id: user.id,
@@ -634,8 +585,7 @@ export const accountsController = {
       systemRole: computedSystemRole,
       name: fullName,
     };
-    const access = generateAccessToken(payload);
-    const refresh = generateRefreshToken(payload);
+    const { access, refresh } = await issueTokens(payload);
 
     auditRepo.log({
       actor_user_id: user.id,
@@ -743,8 +693,7 @@ export const accountsController = {
       role: newUser.role,
       name: newUser.name,
     };
-    const access = generateAccessToken(payload);
-    const refresh = generateRefreshToken(payload);
+    const { access, refresh } = await issueTokens(payload);
 
     auditRepo.log({
       actor_user_id: newUser.id,
@@ -816,38 +765,61 @@ export const accountsController = {
     state.userPortalData = state.userPortalData || {};
     if (!state.userPortalData[user.id]) {
       state.userPortalData[user.id] = {
-        eventsJoined: 5,
-        volunteerHours: 48,
-        campsSupported: 2,
-        certificatesEarned: 1,
-        joinedEventIds: ['e3333333-3333-3333-3333-333333333333', 'e1111111-1111-1111-1111-111111111111'],
-        activities: [
-          {
-            id: 'act-1',
-            text: 'You joined the Free Health Check-up Camp',
-            timestamp: '2 days ago',
-          },
-          {
-            id: 'act-2',
-            text: 'You completed your volunteer hours',
-            timestamp: '5 days ago',
-          },
-          {
-            id: 'act-3',
-            text: 'Certificate for Community Health Drive awarded',
-            timestamp: '1 week ago',
-          },
-          {
-            id: 'act-4',
-            text: 'Account registered and email verified',
-            timestamp: '2 weeks ago',
-          },
-        ],
+        eventsJoined: 0,
+        volunteerHours: 0,
+        campsSupported: 0,
+        certificatesEarned: 0,
+        joinedEventIds: [],
+        activities: [],
       };
       dbStore.update(() => { });
+      dbStore.syncDocument('userPortalData', user.id, state.userPortalData[user.id]);
     }
 
     const portalData = state.userPortalData[user.id];
+    // Remove IDs from legacy unconfirmed demo fixtures while preserving real confirmed registrations.
+    const demoEventIds = new Set(['e3333333-3333-3333-3333-333333333333', 'e1111111-1111-1111-1111-111111111111']);
+    const confirmedRegistrationIds = new Set<string>(
+      (portalData.eventRegistrations || [])
+        .filter((r: any) => r.status === 'confirmed')
+        .map((r: any) => r.eventId)
+    );
+    const joinedEventIds = [
+      ...new Set([
+        ...(portalData.joinedEventIds || []).filter(
+          (id: string) => !demoEventIds.has(id) || confirmedRegistrationIds.has(id)
+        ),
+        ...confirmedRegistrationIds,
+      ]),
+    ];
+    const registrationCount = joinedEventIds.length;
+    const volunteerHours = Number(portalData.verifiedVolunteerHours || 0);
+    const campsSupported = Number(portalData.attendedCampCount || 0);
+    const certificatesEarned = Array.isArray(portalData.certificateIds) ? portalData.certificateIds.length : 0;
+    const emailKey = String(user.email || req.user.email || '').toLowerCase().trim();
+    const matchingApplications = [
+      ...(state.volunteerApplications || []).filter((a: any) => a.email?.toLowerCase().trim() === emailKey).map((a: any) => ({ ...a, applicationType: 'Volunteer' })),
+      ...(state.internshipApplications || []).filter((a: any) => a.email?.toLowerCase().trim() === emailKey).map((a: any) => ({ ...a, applicationType: 'Internship' })),
+    ].sort((a: any, b: any) => new Date(b.updated_at || b.created_at).getTime() - new Date(a.updated_at || a.created_at).getTime());
+    const applications = matchingApplications.map((item: any) => ({
+      type: item.applicationType,
+      status: item.status === 'accepted' ? 'approved' : item.status === 'new' ? 'pending' : item.status === 'in_review' ? 'under_review' : item.status,
+      startDate: item.start_date || (item.status === 'accepted' ? [...(item.status_history || [])].reverse().find((entry: any) => entry.status === 'approved')?.at?.slice(0, 10) : null),
+      updatedAt: item.updated_at || item.created_at,
+    }));
+    const appActivities = matchingApplications.map((item: any) => {
+      const status = item.status === 'accepted' ? 'approved' : item.status === 'new' ? 'pending' : item.status === 'in_review' ? 'under_review' : item.status;
+      return {
+        id: `application-${item.id}-${status}`,
+        text: `${item.applicationType} application ${status === 'approved' ? 'approved' : status === 'rejected' ? 'declined' : status === 'under_review' ? 'under review' : 'received'}`,
+        timestamp: status === 'approved' && item.start_date ? `Starts ${item.start_date}` : new Date(item.updated_at || item.created_at).toLocaleDateString('en-IN'),
+      };
+    });
+    const application = matchingApplications[0];
+    const appStatus = applications[0]?.status || null;
+    const appStartDate = applications[0]?.startDate || null;
+    const realActivities = (portalData.activities || []).filter((a: any) => !['act-1', 'act-2', 'act-3', 'act-4'].includes(a.id));
+    const recentActivities = [...appActivities, ...realActivities].slice(0, 20);
     const upcomingEvents = (state.events || []).filter((e: any) => e.status === 'published');
     const computedSystemRole =
       user.systemRole || (user.role === 'super_admin' ? 'superadmin' : user.role === 'admin' || user.isStaff ? 'staff' : 'user');
@@ -864,16 +836,21 @@ export const accountsController = {
         systemRole: computedSystemRole,
         status: user.status || (user.isActive ? 'active' : 'suspended'),
         createdAt: user.createdAt,
+        applicationType: application?.applicationType || null,
+        applicationStatus: appStatus || null,
+        applicationStartDate: appStartDate,
+        applications,
       },
       stats: {
-        eventsJoined: portalData.eventsJoined,
-        volunteerHours: portalData.volunteerHours,
-        campsSupported: portalData.campsSupported,
-        certificatesEarned: portalData.certificatesEarned,
+        eventsJoined: registrationCount,
+        volunteerHours,
+        campsSupported,
+        certificatesEarned,
       },
-      joinedEventIds: portalData.joinedEventIds || [],
+      joinedEventIds,
+      pendingEventIds: (portalData.eventRegistrations || []).filter((r: any) => r.status === 'pending').map((r: any) => r.eventId),
       upcomingEvents,
-      recentActivities: portalData.activities || [],
+      recentActivities,
     });
   },
 
@@ -884,7 +861,10 @@ export const accountsController = {
     }
 
     const { id } = req.params;
-    const userId = req.user.userId;
+    const resolvedUser =
+      usersRepo.findById(req.user.userId) ||
+      (req.user.email ? usersRepo.findByEmail(req.user.email) : null);
+    const userId = resolvedUser?.id || req.user.userId;
     const state = dbStore.getState();
     const event = (state.events || []).find((e: any) => e.id === id || e.slug === id);
 
@@ -907,21 +887,22 @@ export const accountsController = {
 
     const data = state.userPortalData[userId];
     data.joinedEventIds = data.joinedEventIds || [];
-    if (!data.joinedEventIds.includes(event.id)) {
-      data.joinedEventIds.push(event.id);
-      data.eventsJoined = (data.eventsJoined || 0) + 1;
-      if (event.title.toLowerCase().includes('camp')) {
-        data.campsSupported = (data.campsSupported || 0) + 1;
-      }
+    data.eventRegistrations = data.eventRegistrations || [];
+    const existingRegistration = data.eventRegistrations.find((r: any) => r.eventId === event.id);
+    if (!existingRegistration) {
+      const registrationStatus = event.requires_approval ? 'pending' : 'confirmed';
+      data.eventRegistrations.push({ eventId: event.id, status: registrationStatus, registeredAt: new Date().toISOString() });
+      if (registrationStatus === 'confirmed' && !data.joinedEventIds.includes(event.id)) data.joinedEventIds.push(event.id);
       data.activities = [
         {
           id: `act-${Date.now()}`,
-          text: `You joined the ${event.title}`,
-          timestamp: 'Just now',
+          text: registrationStatus === 'confirmed' ? `Registration confirmed: ${event.title}` : `Registration requested: ${event.title}`,
+          timestamp: new Date().toLocaleDateString('en-IN'),
         },
         ...(data.activities || []),
       ];
       dbStore.update(() => { });
+      dbStore.syncDocument('userPortalData', userId, data);
     }
 
     auditRepo.log({
@@ -933,15 +914,37 @@ export const accountsController = {
       details: { eventTitle: event.title },
     });
 
+    const demoEventIds = new Set(['e3333333-3333-3333-3333-333333333333', 'e1111111-1111-1111-1111-111111111111']);
+    const confirmedRegistrationIds = new Set<string>(
+      (data.eventRegistrations || [])
+        .filter((r: any) => r.status === 'confirmed')
+        .map((r: any) => r.eventId)
+    );
+    const joinedEventIds = [
+      ...new Set([
+        ...(data.joinedEventIds || []).filter(
+          (eventId: string) => !demoEventIds.has(eventId) || confirmedRegistrationIds.has(eventId)
+        ),
+        ...confirmedRegistrationIds,
+      ]),
+    ];
+
     sendSuccess(res, {
-      message: `Successfully registered for ${event.title}!`,
+      message: existingRegistration?.status === 'confirmed'
+        ? `You are already registered for ${event.title}.`
+        : existingRegistration?.status === 'pending'
+          ? `Your registration for ${event.title} is awaiting staff approval.`
+          : event.requires_approval
+            ? `Your registration for ${event.title} is awaiting staff approval.`
+            : `Successfully registered for ${event.title}!`,
       stats: {
-        eventsJoined: data.eventsJoined,
-        volunteerHours: data.volunteerHours,
-        campsSupported: data.campsSupported,
-        certificatesEarned: data.certificatesEarned,
+        eventsJoined: joinedEventIds.length,
+        volunteerHours: Number(data.verifiedVolunteerHours || 0),
+        campsSupported: Number(data.attendedCampCount || 0),
+        certificatesEarned: Array.isArray(data.certificateIds) ? data.certificateIds.length : 0,
       },
-      joinedEventIds: data.joinedEventIds,
+      joinedEventIds,
+      pendingEventIds: data.eventRegistrations.filter((r: any) => r.status === 'pending').map((r: any) => r.eventId),
       recentActivities: data.activities,
     });
   },
@@ -954,34 +957,36 @@ export const accountsController = {
 
     const userId = req.user.userId;
     const { name, phone } = req.body;
-    let user = usersRepo.findById(userId) || (req.user.email ? usersRepo.findByEmail(req.user.email) : null);
+    const user = usersRepo.findById(userId) || (req.user.email ? usersRepo.findByEmail(req.user.email) : null);
 
     if (!user) {
       sendError(res, 404, 'not_found', 'User not found.');
       return;
     }
 
-    if (name) {
+    if (typeof name === 'string' && name.trim()) {
       const parts = name.trim().split(/\s+/);
       user.firstName = parts[0] || user.firstName;
-      user.lastName = parts.slice(1).join(' ') || user.lastName;
+      user.lastName = parts.slice(1).join(' ');
     }
-    if (phone) {
-      user.phone = phone;
+    if (typeof phone === 'string') {
+      user.phone = phone.trim();
     }
     user.updatedAt = new Date().toISOString();
     dbStore.update(() => { });
+    dbStore.syncDocument('users', user.id, user);
 
     sendSuccess(res, {
       message: 'Profile updated successfully.',
       user: {
         id: user.id,
-        name: `${user.firstName} ${user.lastName}`.trim(),
+        name: `${user.firstName || ''} ${user.lastName || ''}`.trim(),
         firstName: user.firstName,
         lastName: user.lastName,
         email: user.email,
         phone: user.phone || '',
         role: user.role,
+        systemRole: user.systemRole,
       },
     });
   },

@@ -19,7 +19,6 @@ const Partnerships   = lazy(() => import('./pages/Partnerships'))
 const Donate         = lazy(() => import('./pages/Donate'))
 const Gallery        = lazy(() => import('./pages/Gallery'))
 const Stories        = lazy(() => import('./pages/Stories'))
-const StoryDetail    = lazy(() => import('./pages/StoryDetail'))
 const Contact        = lazy(() => import('./pages/Contact'))
 const PrivacyPolicy  = lazy(() => import('./pages/legal/PrivacyPolicy'))
 const Terms          = lazy(() => import('./pages/legal/Terms'))
@@ -36,6 +35,8 @@ const AdminLayout      = lazy(() => import('./admin/AdminLayout'))
 const DashboardPage    = lazy(() => import('./admin/pages/Dashboard/DashboardPage'))
 const UsersPage        = lazy(() => import('./admin/pages/Users/UsersPage'))
 const ApplicationsPage = lazy(() => import('./admin/pages/Applications/ApplicationsPage'))
+const PartnershipRequestsPage = lazy(() => import('./admin/pages/PartnershipRequests/PartnershipRequestsPage'))
+const ContactMessagesPage = lazy(() => import('./admin/pages/ContactMessages/ContactMessagesPage'))
 const DonationsPage    = lazy(() => import('./admin/pages/Donations/DonationsPage'))
 const ContentPage      = lazy(() => import('./admin/pages/Content/ContentPage'))
 const AuditLogPage     = lazy(() => import('./admin/pages/AuditLog/AuditLogPage'))
@@ -81,6 +82,8 @@ export default function App() {
             <Route index element={<DashboardPage />} />
             <Route path="users" element={<UsersPage />} />
             <Route path="applications" element={<ApplicationsPage />} />
+            <Route path="partnership-requests" element={<RequireRole allowedRoles={['staff', 'superadmin', 'admin', 'super_admin', 'applications_reviewer']}><PartnershipRequestsPage /></RequireRole>} />
+            <Route path="contact-messages" element={<ContactMessagesPage />} />
             <Route path="donations" element={<DonationsPage />} />
             <Route path="content" element={<ContentPage />} />
             <Route
@@ -118,7 +121,7 @@ export default function App() {
             <Route path="/donate"                 element={<Donate />} />
             <Route path="/gallery"                element={<Gallery />} />
             <Route path="/stories"                element={<Stories />} />
-            <Route path="/stories/:slug"          element={<StoryDetail />} />
+            <Route path="/stories/:slug"          element={<Navigate to="/stories" replace />} />
             <Route path="/contact"                element={<Contact />} />
             <Route path="/privacy-policy"         element={<PrivacyPolicy />} />
             <Route path="/terms"                  element={<Terms />} />

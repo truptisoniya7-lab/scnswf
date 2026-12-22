@@ -96,21 +96,21 @@ const CORE_PROGRAMS = [
 const UPCOMING_CAMPS = [
   {
     title: "Multi-Specialty & Pediatric Screening Camp",
-    date: "November 28, 2026",
+    date: "November 28, 2026", startsAt: "2026-11-28T09:00:00+05:30",
     location: "Ramakrusna Balashram, Cuttack",
     badge: "Upcoming Camp",
     services: ["Pediatric Wellness", "Skin & Dermatology", "Free Medicine Dispensation"],
   },
   {
     title: "Maternal Nutrition & Prenatal Health Clinic",
-    date: "December 05, 2026",
+    date: "December 05, 2026", startsAt: "2026-12-05T09:00:00+05:30",
     location: "Rayagada Rural Block, Odisha",
     badge: "Maternal Health",
     services: ["Prenatal Checkups", "Iron Supplementation", "Hygiene Kits"],
   },
   {
     title: "Geriatric & Chronic Disease Screening",
-    date: "December 14, 2026",
+    date: "December 14, 2026", startsAt: "2026-12-14T09:00:00+05:30",
     location: "Jatni & Khurda District, Odisha",
     badge: "Chronic Care",
     services: ["Hypertension Checks", "Diabetes Screening", "Senior Mobility Support"],
@@ -147,7 +147,7 @@ const BENEFICIARY_STORIES = [
 const FAQS = [
   {
     q: "Are donations to SCNSWF tax-exempt in India?",
-    a: "Yes. SCNSWF is registered under Sections 80G and 12A for a 50% tax deduction.",
+    a: "Tax benefits depend on the applicable approval, donation type, and your tax circumstances. Contact us for current documentation before claiming a deduction.",
   },
   {
     q: "How are donor contributions allocated to ground operations?",
@@ -339,7 +339,7 @@ export default function Home() {
                 </div>
                 <div className="flex items-center gap-1.5">
                   <CheckCircle2 className="w-4 h-4 text-emerald-400" />
-                  <span>100% Tax Deductible (80G &amp; 12A)</span>
+                  <span>Donation Receipts Available</span>
                 </div>
                 <div className="flex items-center gap-1.5">
                   <CheckCircle2 className="w-4 h-4 text-emerald-400" />
@@ -362,6 +362,8 @@ export default function Home() {
                     alt="SCNSWF Project Care health and hygiene medical team in Odisha"
                     className="w-full h-full object-cover"
                     loading="eager"
+                    fetchPriority="high"
+                    decoding="async"
                   />
 
                   {/* Gradient Overlay for Caption */}
@@ -572,6 +574,7 @@ export default function Home() {
                     alt={prog.alt}
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                     loading="lazy"
+                    decoding="async"
                   />
                 </div>
 
@@ -626,6 +629,7 @@ export default function Home() {
                   alt="SCNSWF Founder and medical team with rural community members in Odisha"
                   className="rounded-2xl w-full aspect-[4/3] object-cover"
                   loading="lazy"
+                  decoding="async"
                 />
                 <div className="p-4 text-center">
                   <div className="text-xs font-bold text-emerald-300 uppercase tracking-wider">Ground Operations</div>
@@ -648,8 +652,9 @@ export default function Home() {
             description="Join our upcoming village diagnostic clinics and medical camps."
           />
 
+          {UPCOMING_CAMPS.every(camp => new Date(camp.startsAt).getTime() <= Date.now()) && <p className="text-center text-slate-600 mb-8">New camp dates will be announced here. Contact us for upcoming opportunities.</p>}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-            {UPCOMING_CAMPS.map((camp, idx) => (
+            {UPCOMING_CAMPS.filter(camp => new Date(camp.startsAt).getTime() > Date.now()).map((camp, idx) => (
               <div
                 key={idx}
                 className="rounded-2xl border border-slate-200 bg-[#fbfdfc] p-6 hover:shadow-lg transition-all duration-300 flex flex-col justify-between"
@@ -863,7 +868,7 @@ export default function Home() {
         </Container>
       </section>
 
-      {/* ── Section: Transparency, 80G Tax Exemption & Governance ── */}
+      {/* ── Section: Donation Documentation & Governance ── */}
       <section className="py-14 md:py-20 bg-slate-50 border-t border-slate-200">
         <Container size="xl">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
@@ -884,8 +889,8 @@ export default function Home() {
                     <CheckCircle2 className="w-4 h-4" />
                   </div>
                   <div>
-                    <div className="text-sm font-bold text-slate-900">100% Tax Deductible (80G &amp; 12A Certified)</div>
-                    <div className="text-xs text-slate-500">Instant 80G tax deduction receipts.</div>
+                    <div className="text-sm font-bold text-slate-900">Donation Receipts Available</div>
+                    <div className="text-xs text-slate-500">Contact us for current tax documentation.</div>
                   </div>
                 </div>
 
@@ -986,6 +991,7 @@ export default function Home() {
                     src={partner.logo}
                     alt={`${partner.name} logo`}
                     loading="lazy"
+                    decoding="async"
                     className="max-h-14 sm:max-h-16 max-w-full w-auto object-contain transition-transform duration-200 group-hover:scale-105"
                   />
                 </div>

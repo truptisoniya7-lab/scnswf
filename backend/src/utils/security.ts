@@ -4,6 +4,7 @@ import { env } from '../config/env';
 import { Role, SystemRole } from '../types';
 
 export interface TokenPayload {
+  sid?: string;
   userId: string;
   email: string;
   role: Role;

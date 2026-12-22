@@ -1,4 +1,5 @@
-import { useState, useEffect, useCallback } from 'react'
+import './profile.css'
+import { useState, useEffect, useCallback, useRef } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { portalApi, type PortalDashboardData, type PortalEvent, type PortalUser } from './api/portalApi'
 import { passwordlessAuthApi } from '../lib/api/auth'
@@ -12,7 +13,6 @@ import { ActivitiesView } from './pages/ActivitiesView'
 import { EventsView } from './pages/EventsView'
 import { ProgramsView } from './pages/ProgramsView'
 import { CommunityView } from './pages/CommunityView'
-import { ResourcesView } from './pages/ResourcesView'
 import { ProfileSettingsView } from './pages/ProfileSettingsView'
 import { HelpSupportView } from './pages/HelpSupportView'
 import { AlertCircle, CheckCircle2 } from 'lucide-react'
@@ -42,14 +42,27 @@ export default function PortalLayout() {
     }, 4000)
   }
 
-  // Load dashboard data
-  const loadDashboard = useCallback(async () => {
-    setIsLoading(true)
-    setError(null)
+  // Keep the most recent request from being overwritten by an older response.
+  const dashboardRequest = useRef(0)
+  const inFlight = useRef(false)
+  const lastLoadedAt = useRef(0)
+  const loadDashboard = useCallback(async (background = false) => {
+    if (background && inFlight.current) return
+    const request = ++dashboardRequest.current
+    inFlight.current = true
+    if (!background) {
+      setIsLoading(true)
+      setError(null)
+    }
     try {
       const res = await portalApi.getDashboard()
-      setData(res)
+      if (request === dashboardRequest.current) {
+        setData(res)
+        setError(null)
+        lastLoadedAt.current = Date.now()
+      }
     } catch (err: any) {
+      if (request !== dashboardRequest.current || background) return
       console.error('Failed to load portal data:', err)
       const msg =
         err?.response?.data?.message ||
@@ -57,13 +70,34 @@ export default function PortalLayout() {
         'Unable to load your dashboard. Please make sure you are logged in.'
       setError(msg)
     } finally {
-      setIsLoading(false)
+      if (request === dashboardRequest.current) {
+        inFlight.current = false
+        setIsLoading(false)
+      }
     }
   }, [])
 
   useEffect(() => {
     loadDashboard()
   }, [loadDashboard])
+
+  const hasDashboard = data !== null
+  useEffect(() => {
+    if (!hasDashboard) return
+    const onFocusRefresh = () => {
+      if (document.visibilityState === 'visible' && Date.now() - lastLoadedAt.current > 15_000) {
+        void loadDashboard(true)
+      }
+    }
+    const timer = window.setInterval(() => {
+      if (document.visibilityState === 'visible') void loadDashboard(true)
+    }, 30_000)
+    window.addEventListener('focus', onFocusRefresh)
+    return () => {
+      window.removeEventListener('focus', onFocusRefresh)
+      window.clearInterval(timer)
+    }
+  }, [hasDashboard, loadDashboard])
 
   // Logout handler
   const handleLogout = async () => {
@@ -84,14 +118,7 @@ export default function PortalLayout() {
     setIsJoining(true)
     try {
       const res = await portalApi.joinEvent(eventId)
-      if (data) {
-        setData({
-          ...data,
-          stats: res.stats,
-          joinedEventIds: res.joinedEventIds,
-          recentActivities: res.recentActivities,
-        })
-      }
+      await loadDashboard(true)
       showToast('success', res.message || 'You have successfully joined the event!')
       // Brief delay before closing modal
       setTimeout(() => {
@@ -107,6 +134,11 @@ export default function PortalLayout() {
 
   // Profile update handler
   const handleProfileUpdated = (updatedUser: PortalUser) => {
+    const currentUser = passwordlessAuthApi.getCurrentUser()
+    if (currentUser) {
+      localStorage.setItem('auth_user', JSON.stringify({ ...currentUser, ...updatedUser }))
+      window.dispatchEvent(new Event('authChange'))
+    }
     if (data) {
       setData({
         ...data,
@@ -118,7 +150,7 @@ export default function PortalLayout() {
   // Loading Screen
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-[#f8faf7] flex flex-col items-center justify-center p-4">
+      <div className="min-h-screen bg-[#f6f7f2] flex flex-col items-center justify-center p-4">
         <div className="w-12 h-12 rounded-full border-4 border-[#14533d]/20 border-t-[#14533d] animate-spin mb-4" />
         <p className="text-xs font-semibold text-[#14533d] tracking-wide">
           Loading your healthcare dashboard…
@@ -130,7 +162,7 @@ export default function PortalLayout() {
   // Error Screen
   if (error || !data) {
     return (
-      <div className="min-h-screen bg-[#f8faf7] flex flex-col items-center justify-center p-6 text-center">
+      <div className="min-h-screen bg-[#f6f7f2] flex flex-col items-center justify-center p-6 text-center">
         <div className="w-14 h-14 rounded-2xl bg-red-50 text-red-600 flex items-center justify-center mb-4">
           <AlertCircle className="w-7 h-7" />
         </div>
@@ -139,7 +171,7 @@ export default function PortalLayout() {
         <div className="flex items-center gap-3">
           <button
             type="button"
-            onClick={loadDashboard}
+            onClick={() => void loadDashboard()}
             className="px-5 py-2.5 rounded-xl bg-[#124734] text-white text-xs font-bold hover:bg-[#0c3325] transition-colors cursor-pointer"
           >
             Retry Loading
@@ -156,10 +188,10 @@ export default function PortalLayout() {
     )
   }
 
-  const { user, stats, upcomingEvents, recentActivities, joinedEventIds } = data
+  const { user, stats, upcomingEvents, recentActivities, joinedEventIds, pendingEventIds = [] } = data
 
   return (
-    <div className="min-h-screen bg-[#f8faf7] text-slate-800 flex">
+    <div className="profile-shell min-h-screen text-slate-800 flex">
       {/* Toast Alert */}
       {toast && (
         <div className="fixed top-5 right-5 z-60 animate-fadeIn">
@@ -193,17 +225,23 @@ export default function PortalLayout() {
       />
 
       {/* 2. Main Content Area */}
-      <div className="flex-1 flex flex-col min-w-0 lg:ml-64 transition-all">
+      <div className="flex-1 flex flex-col min-w-0 transition-all">
         {/* Topbar */}
         <PortalTopbar
           user={user}
+          activeTab={activeTab}
+          stats={stats}
+          upcomingEvents={upcomingEvents}
+          recentActivities={recentActivities}
+          joinedEventIds={joinedEventIds}
+          pendingEventIds={pendingEventIds}
           onOpenMobileMenu={() => setIsMobileSidebarOpen(true)}
           onSelectTab={setActiveTab}
           onLogout={handleLogout}
         />
 
         {/* View Page */}
-        <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto">
+        <main className="profile-main flex-1 p-4 sm:p-6 max-w-[1600px] w-full mx-auto">
           {activeTab === 'dashboard' && (
             <DashboardView
               user={user}
@@ -211,6 +249,7 @@ export default function PortalLayout() {
               upcomingEvents={upcomingEvents}
               recentActivities={recentActivities}
               joinedEventIds={joinedEventIds}
+              pendingEventIds={pendingEventIds}
               onSelectEvent={handleSelectEvent}
               onNavigateTab={(tab) => {
                 setActiveTab(tab)
@@ -220,29 +259,41 @@ export default function PortalLayout() {
           )}
 
           {activeTab === 'activities' && (
-            <ActivitiesView stats={stats} activities={recentActivities} />
+            <ActivitiesView stats={stats} activities={recentActivities} applicationType={user.applicationType} applicationStatus={user.applicationStatus} applicationStartDate={user.applicationStartDate} applications={user.applications} />
           )}
 
           {activeTab === 'events' && (
             <EventsView
               events={upcomingEvents}
               joinedEventIds={joinedEventIds}
+              pendingEventIds={pendingEventIds}
               onSelectEvent={handleSelectEvent}
             />
           )}
 
           {activeTab === 'programs' && <ProgramsView />}
 
-          {activeTab === 'community' && <CommunityView />}
-
-          {activeTab === 'resources' && <ResourcesView />}
+          {activeTab === 'community' && (
+            <CommunityView
+              onNavigateTab={(tab) => {
+                setActiveTab(tab)
+                window.scrollTo({ top: 0, behavior: 'smooth' })
+              }}
+            />
+          )}
 
           {activeTab === 'settings' && (
-            <ProfileSettingsView user={user} onProfileUpdated={handleProfileUpdated} />
+            <ProfileSettingsView
+              user={user}
+              onProfileUpdated={handleProfileUpdated}
+              onShowToast={showToast}
+            />
           )}
 
           {activeTab === 'help' && (
             <HelpSupportView
+              user={user}
+              onShowToast={showToast}
               onNavigateTab={(tab) => {
                 setActiveTab(tab)
                 window.scrollTo({ top: 0, behavior: 'smooth' })
@@ -258,6 +309,7 @@ export default function PortalLayout() {
         isOpen={isEventModalOpen}
         onClose={() => setIsEventModalOpen(false)}
         isJoined={selectedEvent ? joinedEventIds.includes(selectedEvent.id) : false}
+        isPending={selectedEvent ? pendingEventIds.includes(selectedEvent.id) : false}
         onJoin={handleJoinEvent}
         isJoining={isJoining}
       />

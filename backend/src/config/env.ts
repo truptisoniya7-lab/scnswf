@@ -3,9 +3,9 @@ import path from 'path';
 import { z } from 'zod';
 
 // Load environment variables from .env
-dotenv.config({ path: path.resolve(__dirname, '../../.env') });
+if (process.env.NODE_ENV !== 'test') dotenv.config({ path: path.resolve(__dirname, '../../.env') });
 
-const envSchema = z.object({
+export const envSchema = z.object({
   PAYMENT_MODE: z.enum(['test', 'live']).default('test'),
   RAZORPAY_KEY_ID: z.string().optional(),
   RAZORPAY_KEY_SECRET: z.string().optional(),
@@ -13,12 +13,13 @@ const envSchema = z.object({
   PORT: z.coerce.number().default(8000),
   NODE_ENV: z.enum(['development', 'production', 'test']).default('development'),
   CORS_ALLOWED_ORIGINS: z.string().default('http://localhost:5173,http://127.0.0.1:5173'),
-  JWT_SECRET: z.string().default('scnswf-jwt-secret-key-development-2026-secure'),
-  JWT_REFRESH_SECRET: z.string().default('scnswf-jwt-refresh-secret-key-development-2026-secure'),
+  JWT_SECRET: z.string().min(32),
+  JWT_REFRESH_SECRET: z.string().min(32),
   JWT_ACCESS_EXPIRES_IN: z.string().default('1h'),
   JWT_REFRESH_EXPIRES_IN: z.string().default('7d'),
-  DEFAULT_ADMIN_EMAIL: z.string().email().default('adityahota777@gmail.com'),
-  DEFAULT_ADMIN_PASSWORD: z.string().default('AdminSecure@2026'),
+  DEFAULT_ADMIN_EMAIL: z.union([z.string().email(), z.literal('')]).default(''),
+  DEFAULT_ADMIN_PASSWORD: z.union([z.string().min(16), z.literal('')]).default(''),
+  BOOTSTRAP_ADMIN: z.enum(['true', 'false']).default('false'),
   DATA_STORE: z.enum(['local', 'firebase']).default('local'),
   FIREBASE_PROJECT_ID: z.string().default('project-ngo-scnswf'),
   FIREBASE_SERVICE_ACCOUNT_PATH: z.string().optional(),
@@ -36,6 +37,16 @@ const envSchema = z.object({
   RESEND_API_KEY: z.string().optional(),
   BREVO_API_KEY: z.string().optional(),
   BREVO_FROM: z.string().email().optional(),
+}).superRefine((config, ctx) => {
+  if (config.JWT_SECRET === config.JWT_REFRESH_SECRET || config.JWT_SECRET.startsWith('scnswf-jwt-') || config.JWT_REFRESH_SECRET.startsWith('scnswf-jwt-')) {
+    ctx.addIssue({ code: z.ZodIssueCode.custom, path: ['JWT_SECRET'], message: 'Configure independent, randomly generated signing secrets; built-in legacy values are not allowed.' });
+  }
+  if (config.NODE_ENV === 'production' && config.DATA_STORE !== 'firebase') {
+    ctx.addIssue({ code: z.ZodIssueCode.custom, path: ['DATA_STORE'], message: 'Production must use Firebase so sessions and account revocations are shared across instances.' });
+  }
+  if (config.BOOTSTRAP_ADMIN === 'true' && (!config.DEFAULT_ADMIN_EMAIL || !config.DEFAULT_ADMIN_PASSWORD)) {
+    ctx.addIssue({ code: z.ZodIssueCode.custom, path: ['BOOTSTRAP_ADMIN'], message: 'Explicit admin email and a unique password of at least 16 characters are required.' });
+  }
 });
 
 const parseEnv = () => {

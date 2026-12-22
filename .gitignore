@@ -35,3 +35,7 @@ firestore-debug.log*
 # OS
 .DS_Store
 Thumbs.db
+
+# Runtime records and local backups must never be committed
+backend/data/
+*.tsbuildinfo

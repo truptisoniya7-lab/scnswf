@@ -45,6 +45,7 @@ export interface AdminApplication {
   phone?: string;
   status: 'pending' | 'under_review' | 'approved' | 'rejected';
   submittedAt: string;
+  startDate?: string | null;
   reviewerId?: string | null;
   reviewerName?: string | null;
   rejectionReason?: string;
@@ -258,9 +259,17 @@ export const adminApi = {
     return res.data.data;
   },
 
-  updateApplicationStatus: async (id: string, status: string, reason?: string) => {
-    const res = await apiClient.patch(`/admin/applications/${id}/status`, { status, reason });
+  updateApplicationStatus: async (id: string, status: string, reason?: string, startDate?: string) => {
+    const res = await apiClient.patch(`/admin/applications/${id}/status`, { status, reason, startDate });
     return res.data;
+  },
+  listPendingEventRegistrations: async () => {
+    const res = await apiClient.get('/admin/event-registrations/pending');
+    return res.data?.data ?? res.data;
+  },
+  updateEventRegistrationStatus: async (userId: string, eventId: string, status: 'confirmed' | 'rejected') => {
+    const res = await apiClient.patch(`/admin/event-registrations/${encodeURIComponent(userId)}/${encodeURIComponent(eventId)}`, { status });
+    return res.data?.data ?? res.data;
   },
 
   addApplicationNote: async (id: string, text: string) => {
@@ -362,6 +371,11 @@ export const adminApi = {
 
   createContent: async (type: string, data: any) => {
     const res = await apiClient.post(`/admin/content/${type}`, data);
+    return res.data.data;
+  },
+
+  updateProgram: async (id: string, data: any) => {
+    const res = await apiClient.patch(`/admin/content/programs/${id}`, data);
     return res.data.data;
   },
 

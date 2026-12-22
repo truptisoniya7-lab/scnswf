@@ -1,5 +1,8 @@
-import { Users, Clock, Heart, Award, Calendar, MapPin, ArrowRight } from 'lucide-react'
+import { useState } from 'react'
+import { Link } from 'react-router-dom'
+import { ArrowRight, Award, Calendar, CheckCircle2, Clock, HeartHandshake, HeartPulse, MapPin, Plus, Star, Users } from 'lucide-react'
 import type { PortalUser, PortalStats, PortalEvent, PortalActivity } from '../api/portalApi'
+import { getProfileRole } from '../profileRole'
 
 interface DashboardViewProps {
   user: PortalUser
@@ -7,282 +10,165 @@ interface DashboardViewProps {
   upcomingEvents: PortalEvent[]
   recentActivities: PortalActivity[]
   joinedEventIds: string[]
+  pendingEventIds?: string[]
   onSelectEvent: (event: PortalEvent) => void
   onNavigateTab: (tab: string) => void
 }
 
-export function DashboardView({
-  user,
-  stats,
-  upcomingEvents,
-  recentActivities,
-  joinedEventIds,
-  onSelectEvent,
-  onNavigateTab,
-}: DashboardViewProps) {
-  const featuredEvent = upcomingEvents[0] || null
+function eventDate(value: string) {
+  const date = new Date(value)
+  return Number.isNaN(date.getTime()) ? 'Date to be announced' : date.toLocaleDateString('en-IN', { month: 'short', day: 'numeric', year: 'numeric' })
+}
 
-  const formatEventDate = (dateStr: string) => {
-    try {
-      const d = new Date(dateStr)
-      return d.toLocaleDateString('en-US', {
-        month: 'short',
-        day: 'numeric',
-        year: 'numeric',
-      })
-    } catch {
-      return dateStr
-    }
+function activityStyle(text: string) {
+  if (/certificate|awarded/i.test(text)) return { icon: Star, label: 'Achievement', tone: 'gold' }
+  if (/hours|volunteer/i.test(text)) return { icon: Clock, label: 'Volunteering', tone: 'green' }
+  if (/joined|camp/i.test(text)) return { icon: CheckCircle2, label: 'Participation', tone: 'orange' }
+  return { icon: CheckCircle2, label: 'Account', tone: 'sage' }
+}
+
+function statusBadgeClass(status: string) {
+  switch (status) {
+    case 'approved':
+      return 'bg-[#e7f5ec] text-[#14533d] border-[#bfe3cb]'
+    case 'under_review':
+      return 'bg-amber-50 text-amber-800 border-amber-200'
+    case 'rejected':
+      return 'bg-rose-50 text-rose-700 border-rose-200'
+    default:
+      return 'bg-slate-100 text-slate-700 border-slate-200'
   }
+}
 
-  const formatEventTime = (dateStr: string) => {
-    try {
-      const d = new Date(dateStr)
-      return d.toLocaleTimeString('en-US', {
-        hour: 'numeric',
-        minute: '2-digit',
-        hour12: true,
-      })
-    } catch {
-      return '9:00 AM'
-    }
-  }
+function statusLabel(status: string) {
+  if (status === 'rejected') return 'Declined'
+  if (status === 'under_review') return 'Under Review'
+  if (status === 'pending') return 'Pending Review'
+  return status.replace('_', ' ')
+}
 
-  const isEventJoined = featuredEvent ? joinedEventIds.includes(featuredEvent.id) : false
+export function DashboardView({ user, stats, upcomingEvents, recentActivities, joinedEventIds, pendingEventIds = [], onSelectEvent, onNavigateTab }: DashboardViewProps) {
+  const role = getProfileRole(user)
+  const [now] = useState(() => Date.now())
+  const futureEvents = upcomingEvents.filter((e) => new Date(e.end_datetime || e.start_datetime).getTime() >= now)
+  const hasFutureEvents = futureEvents.length > 0
+  const event = futureEvents[0] || upcomingEvents[0]
+  const isPastEvent = event ? new Date(event.end_datetime || event.start_datetime).getTime() < now : false
+  const isJoined = event ? joinedEventIds.includes(event.id) : false
+  const isPending = event ? pendingEventIds.includes(event.id) : false
+  const hoursGoal = Math.max(50, Math.ceil(stats.volunteerHours / 50) * 50)
+  const hoursPercent = Math.min(100, Math.max(0, stats.volunteerHours / hoursGoal * 100))
+  const applicationsList = user.applications?.length
+    ? user.applications
+    : user.applicationStatus
+      ? [{ type: user.applicationType || 'Participation', status: user.applicationStatus, startDate: user.applicationStartDate }]
+      : []
 
   return (
-    <div className="space-y-6">
-      {/* 1. HERO BANNER */}
-      <div className="relative overflow-hidden rounded-3xl bg-linear-to-r from-[#eaf4ed] via-[#e4f0e7] to-[#ddeadf] border border-[#d8e8dc] p-6 sm:p-8 shadow-xs">
-        {/* Soft leaf watermark illustration */}
-        <div className="absolute right-0 top-0 bottom-0 w-80 opacity-20 pointer-events-none text-[#124734]">
-          <svg viewBox="0 0 200 200" fill="currentColor" className="w-full h-full object-cover">
-            <path d="M40 180 C80 120 140 80 190 20 C180 80 140 140 80 180 Z" />
-            <path d="M20 190 C60 140 110 100 160 50 C140 100 110 150 50 190 Z" opacity="0.5" />
-          </svg>
-        </div>
-
-        <div className="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-          <div>
-            <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold text-[#11382a] tracking-tight">
-              Welcome back, {user.name}!
-            </h2>
-            <p className="text-xs sm:text-sm text-[#356150] font-medium mt-1.5">
-              Together for a healthier and brighter Odisha
-            </p>
+    <div className="profile-overview">
+      <div className="profile-overview-top">
+        <section className="profile-welcome" aria-labelledby="profile-welcome-title">
+          <img className="profile-welcome-photo" src="/images/gallery/urban-clinic.jpg" alt="Community healthcare at an SCNSWF clinic" />
+          <div className="profile-welcome-content">
+            <span className="profile-eyebrow">A LITTLE TIME. A LASTING DIFFERENCE.</span>
+            <h1 id="profile-welcome-title">Welcome back,<br />{user.name || 'SCNSWF Member'}! <span aria-hidden="true">&#128075;</span></h1>
+            <p>{role.description}</p>
+            <div className="profile-next-event"><Calendar size={15} /><span>{event ? `${isPastEvent ? 'Latest camp' : 'Next event'}: ${eventDate(event.start_datetime)} | ${event.location}` : 'Your next opportunity to make a difference awaits.'}</span></div>
+            <div className="profile-button-row">
+              <button className="profile-button profile-button-orange" onClick={() => onNavigateTab('programs')}>Explore Programs <ArrowRight size={16} /></button>
+              <button className="profile-button profile-button-glass" onClick={() => event ? onSelectEvent(event) : onNavigateTab('events')}><Plus size={16} />{event ? 'View Camp' : 'Find Events'}</button>
+            </div>
           </div>
+        </section>
 
-          {/* Cursive "Health for All" with flourish underline */}
-          <div className="hidden md:flex flex-col items-end pr-4 select-none">
-            <span
-              className="font-serif italic text-2xl lg:text-3xl text-[#1e5641] font-semibold tracking-wide drop-shadow-2xs"
-              style={{ fontFamily: 'Georgia, Cambria, serif' }}
-            >
-              Health for All
-            </span>
-            <svg
-              className="w-28 h-3 text-[#1e5641] -mt-1 opacity-80"
-              viewBox="0 0 120 12"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2.5"
-              strokeLinecap="round"
-            >
-              <path d="M2 7 C30 1, 80 12, 118 4" />
-            </svg>
-          </div>
-        </div>
+        <section className="profile-metrics" aria-label="Your community contribution">
+          <article className="profile-card profile-metric">
+            <Calendar className="profile-metric-icon" />
+            <strong>{stats.eventsJoined}</strong><h2>Events Joined</h2>
+            <div className="profile-metric-footer"><Calendar size={14} />{upcomingEvents.length} {hasFutureEvents ? 'upcoming' : 'listed'} {upcomingEvents.length === 1 ? 'event' : 'events'}<button aria-label="Browse events and camps" onClick={() => onNavigateTab('events')}><ArrowRight size={17} /></button></div>
+          </article>
+          <article className="profile-card profile-metric">
+            <svg className="profile-hours-ring" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="17" fill="none" stroke="#eeece5" strokeWidth="6" /><circle cx="22" cy="22" r="17" fill="none" stroke="#ce7a16" strokeWidth="6" strokeLinecap="round" pathLength="100" strokeDasharray={`${hoursPercent} 100`} transform="rotate(-90 22 22)" /></svg>
+            <strong>{stats.volunteerHours} <small>hrs</small></strong><h2>Volunteer Hours</h2>
+            <progress className="profile-hours-progress" value={stats.volunteerHours} max={hoursGoal} aria-label="Volunteer hours milestone" />
+            <div className="profile-hours-caption"><span>Your next milestone</span><span>{stats.volunteerHours}/{hoursGoal} hrs</span></div>
+          </article>
+          <article className="profile-card profile-metric">
+            <HeartPulse className="profile-metric-icon profile-orange" /><strong>{stats.campsSupported}</strong><h2>Health Camps Supported</h2>
+            <div className="profile-metric-footer">SCNSWF community drives</div>
+          </article>
+          <article className="profile-card profile-metric">
+            <Award className="profile-metric-icon profile-gold" /><strong>{stats.certificatesEarned}</strong><h2>{stats.certificatesEarned === 1 ? 'Certificate Earned' : 'Certificates Earned'}</h2>
+            <div className="profile-metric-footer"><button className="profile-text-link profile-orange" onClick={() => onNavigateTab('activities')}>View achievements <ArrowRight size={14} /></button></div>
+          </article>
+        </section>
       </div>
 
-      {/* 2. FOUR METRIC / STAT CARDS */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
-        {/* Card 1: Events Joined */}
-        <div className="bg-white rounded-2xl p-5 border border-[#edf3ee] shadow-xs flex items-center gap-4 transition-all hover:shadow-md">
-          <div className="w-13 h-13 rounded-full bg-[#eaf5ed] text-[#14533d] flex items-center justify-center shrink-0">
-            <Users className="w-6 h-6 stroke-[2.2]" />
+      {applicationsList.length > 0 && (
+        <section className="profile-card profile-applications-card" aria-label="Volunteer and Internship Applications">
+          <div className="profile-section-heading mb-3!">
+            <h2>Volunteer &amp; Internship Applications</h2>
+            <button type="button" onClick={() => onNavigateTab('activities')}>View All <ArrowRight size={16} /></button>
           </div>
-          <div>
-            <span className="block text-2xl font-extrabold font-heading text-slate-900 leading-none mb-1">
-              {stats.eventsJoined}
-            </span>
-            <span className="text-xs text-[#526058] font-medium">Events Joined</span>
-          </div>
-        </div>
-
-        {/* Card 2: Volunteer Hours */}
-        <div className="bg-white rounded-2xl p-5 border border-[#edf3ee] shadow-xs flex items-center gap-4 transition-all hover:shadow-md">
-          <div className="w-13 h-13 rounded-full bg-[#eaf5ed] text-[#14533d] flex items-center justify-center shrink-0">
-            <Clock className="w-6 h-6 stroke-[2.2]" />
-          </div>
-          <div>
-            <span className="block text-2xl font-extrabold font-heading text-slate-900 leading-none mb-1">
-              {stats.volunteerHours} hrs
-            </span>
-            <span className="text-xs text-[#526058] font-medium">Volunteer Hours</span>
-          </div>
-        </div>
-
-        {/* Card 3: Health Camps Supported */}
-        <div className="bg-white rounded-2xl p-5 border border-[#edf3ee] shadow-xs flex items-center gap-4 transition-all hover:shadow-md">
-          <div className="w-13 h-13 rounded-full bg-[#eaf5ed] text-[#14533d] flex items-center justify-center shrink-0">
-            <Heart className="w-6 h-6 stroke-[2.2]" />
-          </div>
-          <div>
-            <span className="block text-2xl font-extrabold font-heading text-slate-900 leading-none mb-1">
-              {stats.campsSupported}
-            </span>
-            <span className="text-xs text-[#526058] font-medium">Health Camps Supported</span>
-          </div>
-        </div>
-
-        {/* Card 4: Certificate Earned */}
-        <div className="bg-white rounded-2xl p-5 border border-[#edf3ee] shadow-xs flex items-center gap-4 transition-all hover:shadow-md">
-          <div className="w-13 h-13 rounded-full bg-[#eaf5ed] text-[#14533d] flex items-center justify-center shrink-0">
-            <Award className="w-6 h-6 stroke-[2.2]" />
-          </div>
-          <div>
-            <span className="block text-2xl font-extrabold font-heading text-slate-900 leading-none mb-1">
-              {stats.certificatesEarned}
-            </span>
-            <span className="text-xs text-[#526058] font-medium">Certificate Earned</span>
-          </div>
-        </div>
-      </div>
-
-      {/* 3. TWO-COLUMN GRID: UPCOMING EVENTS & RECENT ACTIVITIES */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        {/* LEFT COLUMN: UPCOMING EVENTS */}
-        <div className="bg-white rounded-3xl p-6 border border-[#edf3ee] shadow-xs flex flex-col justify-between">
-          <div>
-            <div className="flex items-center justify-between pb-4 border-b border-slate-100 mb-5">
-              <h3 className="font-serif text-lg sm:text-xl font-bold text-[#143d2e]">
-                Upcoming Events
-              </h3>
-              <button
-                type="button"
-                onClick={() => onNavigateTab('events')}
-                className="text-xs font-bold text-[#14533d] hover:text-[#0c3325] flex items-center gap-1 transition-colors cursor-pointer"
-              >
-                <span>View All</span>
-                <span>&rarr;</span>
-              </button>
-            </div>
-
-            {featuredEvent ? (
-              <div className="flex flex-col sm:flex-row items-start gap-4">
-                {/* Event Thumbnail */}
-                <div className="w-full sm:w-36 h-32 rounded-2xl bg-slate-100 overflow-hidden shrink-0 shadow-2xs">
-                  <img
-                    src={
-                      featuredEvent.cover_image_url ||
-                      'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=600&q=80'
-                    }
-                    alt={featuredEvent.title}
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-
-                {/* Details */}
-                <div className="flex-1 min-w-0 space-y-2">
-                  <h4 className="font-heading font-bold text-base text-[#153e30] leading-snug">
-                    {featuredEvent.title}
-                  </h4>
-
-                  <div className="flex items-center gap-2 text-xs text-[#526058]">
-                    <Calendar className="w-3.5 h-3.5 text-[#14533d] shrink-0" />
-                    <span>
-                      {formatEventDate(featuredEvent.start_datetime)} |{' '}
-                      {formatEventTime(featuredEvent.start_datetime)}
-                    </span>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            {applicationsList.map((application, index) => {
+              const start = application.startDate ? new Date(`${application.startDate}T00:00:00`) : null
+              const active = !!start && start.getTime() <= new Date().setHours(0, 0, 0, 0)
+              return (
+                <div key={`${application.type}-${index}`} className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#eee8de] bg-[#faf9f5] px-4 py-3">
+                  <div>
+                    <p className="text-sm font-semibold text-[#143d2e]">{application.type}</p>
+                    {application.status === 'approved' && start && (
+                      <p className="mt-0.5 text-xs text-[#526058]">
+                        {active ? 'Active since' : 'Starts on'} {start.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}
+                      </p>
+                    )}
                   </div>
-
-                  <div className="flex items-center gap-2 text-xs text-[#526058]">
-                    <MapPin className="w-3.5 h-3.5 text-[#14533d] shrink-0" />
-                    <span className="truncate">{featuredEvent.location}</span>
-                  </div>
-
-                  <div className="pt-2">
-                    <button
-                      type="button"
-                      onClick={() => onSelectEvent(featuredEvent)}
-                      className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer shadow-2xs ${
-                        isEventJoined
-                          ? 'bg-[#d8eedf] text-[#0f3d2c]'
-                          : 'bg-[#eaf5ed] hover:bg-[#d8eedf] text-[#14533d]'
-                      }`}
-                    >
-                      <span>{isEventJoined ? 'Attending ✓' : 'View Details →'}</span>
-                    </button>
-                  </div>
-                </div>
-              </div>
-            ) : (
-              <div className="py-12 text-center text-xs text-slate-400">
-                No upcoming events right now. Check back soon!
-              </div>
-            )}
-          </div>
-        </div>
-
-        {/* RIGHT COLUMN: RECENT ACTIVITIES */}
-        <div className="bg-white rounded-3xl p-6 border border-[#edf3ee] shadow-xs flex flex-col justify-between">
-          <div>
-            <div className="flex items-center justify-between pb-4 border-b border-slate-100 mb-5">
-              <h3 className="font-serif text-lg sm:text-xl font-bold text-[#143d2e]">
-                Recent Activities
-              </h3>
-              <button
-                type="button"
-                onClick={() => onNavigateTab('activities')}
-                className="text-xs font-bold text-[#14533d] hover:text-[#0c3325] flex items-center gap-1 transition-colors cursor-pointer"
-              >
-                <span>View All</span>
-                <span>&rarr;</span>
-              </button>
-            </div>
-
-            <div className="space-y-4">
-              {recentActivities.slice(0, 4).map((activity) => (
-                <div key={activity.id} className="flex items-center justify-between gap-3 text-xs sm:text-sm">
-                  <div className="flex items-center gap-3 min-w-0">
-                    <span className="w-2 h-2 rounded-full bg-[#1e825a] shrink-0" />
-                    <span className="text-[#243c31] font-medium truncate">{activity.text}</span>
-                  </div>
-                  <span className="text-[#87998e] text-xs shrink-0 whitespace-nowrap">
-                    {activity.timestamp}
+                  <span className={`inline-flex items-center px-2.5 py-1 rounded-full border text-xs font-bold capitalize ${statusBadgeClass(application.status)}`}>
+                    {statusLabel(application.status)}
                   </span>
                 </div>
-              ))}
+              )
+            })}
+          </div>
+        </section>
+      )}
+
+      <div className="profile-details-grid">
+        <section className="profile-card profile-event-card">
+          <div className="profile-section-heading"><h2>{hasFutureEvents ? 'Upcoming Events' : 'Events & Health Camps'}</h2><button onClick={() => onNavigateTab('events')}>View All <ArrowRight size={16} /></button></div>
+          {event ? <div className="profile-event-layout">
+            <div className="profile-event-copy">
+              <h3>{event.title}</h3>
+              <div className="profile-tags">
+                <span className="profile-tag green">Community Event</span>
+                {isPastEvent ? <span className="profile-tag sage">Completed</span> : <span className="profile-tag gold">Get Involved</span>}
+              </div>
+              <p><Calendar size={15} /><span>{eventDate(event.start_datetime)}{!Number.isNaN(new Date(event.start_datetime).getTime()) && ` | ${new Date(event.start_datetime).toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit' })}`}</span></p>
+              <p><MapPin size={15} /><span>{event.location || 'Location to be announced'}</span></p>
+              <p><Users size={15} /><span>SCNSWF Community</span></p>
             </div>
-          </div>
-        </div>
+            <div className="profile-event-preview">
+              <img src={event.cover_image_url || '/images/gallery/urban-clinic.jpg'} alt={event.title} onError={e => { e.currentTarget.onerror = null; e.currentTarget.src = '/images/gallery/urban-clinic.jpg' }} />
+              <div className="profile-button-row"><button className="profile-button profile-button-outline" onClick={() => onSelectEvent(event)}>View Details</button><button className="profile-button profile-button-green" onClick={() => onSelectEvent(event)}>{isJoined ? 'Attending' : isPending ? 'Awaiting Approval' : 'Join Camp'}</button></div>
+            </div>
+          </div> : <div className="profile-empty"><Calendar size={30} /><h3>More opportunities are on the way</h3><p>New events and camps will appear here when announced.</p><button className="profile-text-link" onClick={() => onNavigateTab('programs')}>Explore our programs <ArrowRight size={16} /></button></div>}
+        </section>
+
+        <section className="profile-card profile-activity-card">
+          <div className="profile-section-heading"><h2>Recent Activities</h2><button onClick={() => onNavigateTab('activities')}>View All <ArrowRight size={16} /></button></div>
+          {recentActivities.length ? <ol className="profile-timeline">{recentActivities.slice(0, 4).map(activity => {
+            const { icon: Icon, label, tone } = activityStyle(activity.text)
+            return <li key={activity.id}><span className={`profile-timeline-icon ${tone}`}><Icon size={16} /></span><div><p>{activity.text}</p><time>{activity.timestamp}</time></div><span className={`profile-tag ${tone}`}>{label}</span></li>
+          })}</ol> : <div className="profile-empty"><HeartHandshake size={30} /><h3>Your story starts here</h3><p>Join an event to start building your community impact.</p></div>}
+        </section>
       </div>
 
-      {/* 4. BOTTOM BANNER */}
-      <div className="rounded-2xl bg-[#eaf4ed] p-4 sm:p-5 border border-[#d8e8dc] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-2xs">
-        <div className="flex items-center gap-3.5">
-          <div className="w-10 h-10 rounded-full bg-white text-[#14533d] flex items-center justify-center shrink-0 shadow-2xs">
-            <Heart className="w-5 h-5 text-[#14533d] fill-[#eaf4ed]" />
-          </div>
-          <div>
-            <h4 className="font-heading font-bold text-sm text-[#11382a]">
-              Thank you for being a part of SCNSWF!
-            </h4>
-            <p className="text-xs text-[#486b5c] mt-0.5">
-              Your contribution helps build a healthier Odisha.
-            </p>
-          </div>
-        </div>
-
-        <button
-          type="button"
-          onClick={() => onNavigateTab('programs')}
-          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#124734] hover:bg-[#0c3325] text-white text-xs font-semibold transition-all shadow-xs shrink-0 cursor-pointer"
-        >
-          <span>Explore More</span>
-          <ArrowRight className="w-3.5 h-3.5" />
-        </button>
-      </div>
+      <section className="profile-impact-banner">
+        <div className="profile-impact-icon"><HeartHandshake size={30} strokeWidth={1.3} /></div>
+        <div className="profile-impact-copy"><h2>Thank you for being an essential part of SCNSWF!</h2><p>Your contribution helps build a healthier, brighter Odisha.</p></div>
+        <div className="profile-button-row"><Link to={role.href} className="profile-button profile-button-orange">{role.action === 'Explore More' ? 'Explore More Opportunities' : role.action} <ArrowRight size={16} /></Link><Link to="/impact" className="profile-button profile-button-glass">Our Impact</Link></div>
+      </section>
     </div>
   )
 }

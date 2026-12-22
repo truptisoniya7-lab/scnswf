@@ -14,6 +14,14 @@ import {
 } from '../../db';
 import { sendSuccess, sendPaginated, sendError } from '../../utils/response';
 import { emailService } from '../../services/email.service';
+import type { User } from '../../types';
+import { programDetails } from '../programs/programs.controller';
+
+function publicUser(user: User | null) {
+  if (!user) return null;
+  const { passwordHash: _hash, salt: _salt, authVersion: _version, ...profile } = user;
+  return profile;
+}
 
 export const adminController = {
   // ==========================================
@@ -160,7 +168,7 @@ export const adminController = {
       pageSize: parsedPageSize,
     });
 
-    sendPaginated(res, result.data, result.meta);
+    sendPaginated(res, result.data.map(publicUser), result.meta);
   },
 
   getUser: async (req: Request, res: Response): Promise<void> => {
@@ -182,7 +190,7 @@ export const adminController = {
     );
 
     sendSuccess(res, {
-      user,
+      user: publicUser(user),
       linkedApplications: {
         volunteer: volApps,
         internship: internApps,
@@ -201,13 +209,17 @@ export const adminController = {
       return;
     }
 
+    if (status === 'suspended' && (existing.role === 'super_admin' || existing.systemRole === 'superadmin')) {
+      sendError(res, 403, 'forbidden', 'Cannot suspend a superadmin account.');
+      return;
+    }
     const updated = usersRepo.update(id, {
-      name,
-      phone,
-      registrationRole,
-      status,
-      isActive: status !== 'suspended',
+      ...(name !== undefined ? { name } : {}),
+      ...(phone !== undefined ? { phone } : {}),
+      ...(registrationRole !== undefined ? { registrationRole } : {}),
+      ...(status !== undefined ? { status, isActive: status === 'active' } : {}),
     });
+    await dbStore.flushAuthWrites('users', id);
 
     auditRepo.log({
       actor_user_id: req.user?.userId || 'admin',
@@ -215,10 +227,10 @@ export const adminController = {
       action: 'user.update',
       entity_type: 'User',
       entity_id: id,
-      details: { before: existing, after: updated },
+      details: { before: publicUser(existing), after: publicUser(updated) },
     });
 
-    sendSuccess(res, updated);
+    sendSuccess(res, publicUser(updated));
   },
 
   suspendUser: async (req: Request, res: Response): Promise<void> => {
@@ -235,6 +247,7 @@ export const adminController = {
     }
 
     const updated = usersRepo.suspend(id);
+    await dbStore.flushAuthWrites('users', id);
     auditRepo.log({
       actor_user_id: req.user?.userId || 'admin',
       actor_email: req.user?.email || env.DEFAULT_ADMIN_EMAIL,
@@ -244,7 +257,7 @@ export const adminController = {
       details: { targetEmail: target.email },
     });
 
-    sendSuccess(res, { message: 'User suspended successfully.', user: updated });
+    sendSuccess(res, { message: 'User suspended successfully.', user: publicUser(updated) });
   },
 
   reactivateUser: async (req: Request, res: Response): Promise<void> => {
@@ -256,6 +269,7 @@ export const adminController = {
     }
 
     const updated = usersRepo.reactivate(id);
+    await dbStore.flushAuthWrites('users', id);
     auditRepo.log({
       actor_user_id: req.user?.userId || 'admin',
       actor_email: req.user?.email || env.DEFAULT_ADMIN_EMAIL,
@@ -265,7 +279,7 @@ export const adminController = {
       details: { targetEmail: target.email },
     });
 
-    sendSuccess(res, { message: 'User reactivated successfully.', user: updated });
+    sendSuccess(res, { message: 'User reactivated successfully.', user: publicUser(updated) });
   },
 
   deleteUser: async (req: Request, res: Response): Promise<void> => {
@@ -282,6 +296,7 @@ export const adminController = {
     }
 
     usersRepo.delete(id);
+    await dbStore.flushAuthWrites('users', id);
     auditRepo.log({
       actor_user_id: req.user?.userId || 'admin',
       actor_email: req.user?.email || env.DEFAULT_ADMIN_EMAIL,
@@ -305,6 +320,7 @@ export const adminController = {
     }
 
     const updated = usersRepo.changeSystemRole(id, systemRole);
+    await dbStore.flushAuthWrites('users', id);
     auditRepo.log({
       actor_user_id: req.user?.userId || 'admin',
       actor_email: req.user?.email || env.DEFAULT_ADMIN_EMAIL,
@@ -314,7 +330,7 @@ export const adminController = {
       details: { targetEmail: target.email, previousRole: target.systemRole, newRole: systemRole },
     });
 
-    sendSuccess(res, { message: `System role changed to ${systemRole}.`, user: updated });
+    sendSuccess(res, { message: `System role changed to ${systemRole}.`, user: publicUser(updated) });
   },
 
   // ==========================================
@@ -356,7 +372,7 @@ export const adminController = {
 
   updateApplicationStatus: async (req: Request, res: Response): Promise<void> => {
     const { id } = req.params;
-    const { status, reason } = req.body;
+    const { status, reason, startDate } = req.body;
 
     const app = applicationsRepo.findUnifiedById(id);
     if (!app) {
@@ -365,7 +381,7 @@ export const adminController = {
     }
 
     const actor = req.user?.email || 'Admin';
-    const updated = applicationsRepo.updateUnifiedStatus(id, status, actor, reason?.trim() || undefined);
+    const updated = applicationsRepo.updateUnifiedStatus(id, status, actor, reason?.trim() || undefined, startDate);
 
     auditRepo.log({
       actor_user_id: req.user?.userId || 'admin',
@@ -373,7 +389,7 @@ export const adminController = {
       action: `application.${status}`,
       entity_type: 'Application',
       entity_id: id,
-      details: { previousStatus: app.status, newStatus: status, reason: reason || null },
+      details: { previousStatus: app.status, newStatus: status, reason: reason || null, startDate: status === 'approved' ? startDate || null : null },
     });
 
     // Fire email notification to applicant
@@ -381,7 +397,7 @@ export const adminController = {
       emailService.sendGenericEmail({
         toEmail: app.email,
         subject: `Your ${app.type === 'internship' ? 'Internship' : 'Volunteer'} Application has been Approved!`,
-        bodyText: `Dear ${app.applicantName},\n\nWe are pleased to inform you that your application for the ${app.type} program at Suresh Chandra Nayak Social Welfare Foundation has been approved!\n\nOur team will contact you soon with next steps.\n\nWarm regards,\nSCNSWF Team`,
+        bodyText: `Dear ${app.applicantName},\n\nWe are pleased to inform you that your application for the ${app.type} program at Suresh Chandra Nayak Social Welfare Foundation has been approved!\n\nYour start date is ${updated?.start_date || startDate || new Date().toISOString().slice(0, 10)}.\n\nOur team will contact you with next steps.\n\nWarm regards,\nSCNSWF Team`,
       }).catch((e: any) => console.warn('[Email] App approved email warning:', e));
     } else if (status === 'rejected') {
       const reasonLine = reason?.trim() ? `\n\nReason: ${reason.trim()}` : '';
@@ -393,6 +409,45 @@ export const adminController = {
     }
 
     sendSuccess(res, { message: `Application marked as ${status}.`, application: updated });
+  },
+
+  listPendingEventRegistrations: async (_req: Request, res: Response): Promise<void> => {
+    const state = dbStore.getState();
+    const events = new Map((state.events || []).map((event: any) => [event.id, event]));
+    const registrations = Object.entries(state.userPortalData || {}).flatMap(([userId, data]: [string, any]) =>
+      (data.eventRegistrations || []).filter((registration: any) => registration.status === 'pending').map((registration: any) => ({
+        userId,
+        eventId: registration.eventId,
+        registeredAt: registration.registeredAt,
+        event: events.get(registration.eventId) || null,
+        user: usersRepo.findById(userId) || null,
+      }))
+    );
+    sendSuccess(res, registrations);
+  },
+
+  updateEventRegistrationStatus: async (req: Request, res: Response): Promise<void> => {
+    const { userId, eventId } = req.params;
+    const { status } = req.body;
+    const state = dbStore.getState();
+    const data = state.userPortalData?.[userId];
+    const registration = data?.eventRegistrations?.find((item: any) => item.eventId === eventId);
+    if (!registration) {
+      sendError(res, 404, 'not_found', 'Event registration not found.');
+      return;
+    }
+    registration.status = status;
+    registration.reviewedAt = new Date().toISOString();
+    registration.reviewedBy = req.user?.email || 'Staff';
+    data.joinedEventIds = data.joinedEventIds || [];
+    if (status === 'confirmed' && !data.joinedEventIds.includes(eventId)) data.joinedEventIds.push(eventId);
+    if (status === 'rejected') data.joinedEventIds = data.joinedEventIds.filter((id: string) => id !== eventId);
+    const event = (state.events || []).find((item: any) => item.id === eventId);
+    data.activities = [{ id: `act-${Date.now()}`, text: `Event registration ${status}: ${event?.title || eventId}`, timestamp: new Date().toLocaleDateString('en-IN') }, ...(data.activities || [])];
+    dbStore.update(() => { });
+    dbStore.syncDocument('userPortalData', userId, data);
+    auditRepo.log({ actor_user_id: req.user?.userId || 'staff', actor_email: req.user?.email || 'Staff', action: `event_registration.${status}`, entity_type: 'Event', entity_id: eventId, details: { userId } });
+    sendSuccess(res, { message: `Event registration ${status}.`, registration });
   },
 
   assignApplicationReviewer: async (req: Request, res: Response): Promise<void> => {
@@ -1087,7 +1142,7 @@ export const adminController = {
 
     switch (type) {
       case 'programs':
-        sendSuccess(res, state.programs || []);
+        sendSuccess(res, (state.programs || []).map(programDetails));
         break;
       case 'events':
         sendSuccess(res, state.events || []);
@@ -1108,9 +1163,7 @@ export const adminController = {
     const { type } = req.params;
     let created: any = null;
 
-    if (type === 'programs') {
-      created = programsRepo.create(req.body);
-    } else if (type === 'events') {
+    if (type === 'events') {
       created = eventsRepo.create(req.body);
     } else if (type === 'gallery') {
       created = galleryRepo.createAlbum(req.body);

@@ -26,7 +26,6 @@ interface ProgramDisplayItem {
   bg: string
   image?: string
   placeholderLabel?: string
-  isLive?: boolean
 }
 
 const DEFAULT_PROGRAMS: ProgramDisplayItem[] = [
@@ -160,36 +159,31 @@ export default function Programs() {
 
   // Normalize and merge live API data with icon/styling metadata
   const programsList: ProgramDisplayItem[] = useMemo(() => {
-    if (apiResponse && apiResponse.data && apiResponse.data.length > 0) {
+    if (apiResponse && apiResponse.data) {
       return apiResponse.data.map((p: Program) => {
-        // match default styling by slug or title keyword
+        // Match only styling for the exact program slug.
         const matched = DEFAULT_PROGRAMS.find(
-          (d) => d.slug === p.slug || d.title.toLowerCase().includes(p.title.toLowerCase().slice(0, 5))
+          (d) => d.slug === p.slug
         )
         return {
           id: p.id,
           slug: p.slug,
           icon: matched?.icon || Activity,
-          tag: matched?.tag || "Active Program",
+          tag: matched?.tag || "Program",
           title: p.title,
           summary: p.summary,
           description: p.description,
-          coverage: p.geographical_coverage || matched?.coverage || "Odisha field areas",
-          focus: p.problem_addressed || matched?.focus || "Community Development & Relief",
-          services: matched?.services || [
-            "Doorstep Consultations & Health Rallies",
-            "Essential Medicine & Nutrition Distribution",
-            "Continuous Community Monitoring & Linkages"
-          ],
+          coverage: p.geographical_coverage || "Not specified",
+          focus: p.problem_addressed || "Not specified",
+          services: p.key_services ?? [],
           color: matched?.color || "#1b6b68",
           bg: matched?.bg || "#edfafa",
-          image: p.cover_image_url || matched?.image || "/images/events/free-skin-health-camp-balashram.jpg",
+          image: p.cover_image_url || matched?.image,
           placeholderLabel: p.title,
-          isLive: true,
         }
       })
     }
-    // Fallback if backend is offline or empty
+    // Fallback only if backend data is unavailable
     return DEFAULT_PROGRAMS
   }, [apiResponse])
 
@@ -366,7 +360,7 @@ export default function Programs() {
           )}
 
           <AnimatePresence>
-            {!isLoading && filteredPrograms.map(({ slug, icon: Icon, tag, title, summary, coverage, focus, services, color, bg, image, placeholderLabel, isLive }) => (
+            {!isLoading && filteredPrograms.map(({ slug, icon: Icon, tag, title, summary, coverage, focus, services, color, bg, image, placeholderLabel }) => (
               <motion.div
                 key={slug}
                 id={slug}
@@ -389,11 +383,6 @@ export default function Programs() {
                       >
                         {tag}
                       </span>
-                      {isLive && (
-                        <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200">
-                          Active · Live
-                        </span>
-                      )}
                     </div>
 
                     <h2 className="font-display text-2xl sm:text-3xl font-bold mb-2.5 text-slate-900">
@@ -443,19 +432,19 @@ export default function Programs() {
                       />
                     </div>
 
-                    <div className="p-4 rounded-2xl border" style={{ background: bg, borderColor: `${color}25` }}>
+                    {services.length > 0 && <div className="p-4 rounded-2xl border" style={{ background: bg, borderColor: `${color}25` }}>
                       <h3 className="font-display font-bold text-xs uppercase tracking-wider mb-2.5 text-slate-900">
                         Key Services
                       </h3>
                       <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                        {services.slice(0, 4).map(s => (
+                        {services.map(s => (
                           <li key={s} className="flex items-center gap-2 text-xs font-medium text-slate-700">
                             <CheckCircle2 size={14} style={{ color }} className="shrink-0" />
                             <span>{s}</span>
                           </li>
                         ))}
                       </ul>
-                    </div>
+                    </div>}
                   </div>
                 </div>
               </motion.div>

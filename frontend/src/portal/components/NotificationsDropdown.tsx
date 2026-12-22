@@ -1,42 +1,132 @@
-import { useState, useRef, useEffect } from 'react'
-import { Bell, CheckCheck, Calendar, Award } from 'lucide-react'
+import { useState, useRef, useEffect, useMemo } from 'react'
+import { Bell, CheckCheck, Calendar, Award, CheckCircle2 } from 'lucide-react'
+import type { PortalActivity, PortalEvent, PortalStats, PortalUser } from '../api/portalApi'
 
 interface NotificationItem {
   id: string
   title: string
   time: string
-  read: boolean
   type: 'event' | 'award' | 'general'
+  tab?: string
 }
 
-export function NotificationsDropdown() {
+interface NotificationsDropdownProps {
+  user?: PortalUser
+  stats?: PortalStats
+  upcomingEvents?: PortalEvent[]
+  recentActivities?: PortalActivity[]
+  joinedEventIds?: string[]
+  pendingEventIds?: string[]
+  onNavigateTab?: (tab: string) => void
+}
+
+function formatDateLabel(value?: string) {
+  if (!value) return 'Recently'
+  const date = new Date(value)
+  return Number.isNaN(date.getTime())
+    ? value
+    : date.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })
+}
+
+export function NotificationsDropdown({
+  user,
+  stats,
+  upcomingEvents = [],
+  recentActivities = [],
+  joinedEventIds = [],
+  pendingEventIds = [],
+  onNavigateTab,
+}: NotificationsDropdownProps) {
   const [isOpen, setIsOpen] = useState(false)
-  const [notifications, setNotifications] = useState<NotificationItem[]>([
-    {
-      id: '1',
-      title: 'Free Health Check-up Camp scheduled for Nov 25 in Bhubaneswar',
-      time: '1 hour ago',
-      read: false,
-      type: 'event',
-    },
-    {
-      id: '2',
-      title: 'Your volunteer hours for previous medical drive verified',
-      time: 'Yesterday',
-      read: false,
-      type: 'award',
-    },
-    {
-      id: '3',
-      title: 'Welcome to Suresh Chandra Nayak Social Welfare Foundation!',
-      time: '3 days ago',
-      read: true,
-      type: 'general',
-    },
-  ])
+  const storageKey = `portal_read_notifications_${user?.id || 'member'}`
+  const [readIds, setReadIds] = useState<string[]>(() => {
+    try {
+      const raw = localStorage.getItem(storageKey)
+      return raw ? (JSON.parse(raw) as string[]) : []
+    } catch {
+      return []
+    }
+  })
 
   const dropdownRef = useRef<HTMLDivElement>(null)
-  const unreadCount = notifications.filter((n) => !n.read).length
+
+  const items = useMemo<NotificationItem[]>(() => {
+    const list: NotificationItem[] = []
+    const latestApp = user?.applications?.[0] || (user?.applicationStatus
+      ? { type: user.applicationType || 'Member', status: user.applicationStatus, startDate: user.applicationStartDate }
+      : null)
+
+    if (latestApp?.status) {
+      const statusText = latestApp.status === 'approved'
+        ? `Your ${latestApp.type} application is approved${latestApp.startDate ? ` (Active since ${formatDateLabel(latestApp.startDate)})` : ''}.`
+        : latestApp.status === 'rejected'
+          ? `Your ${latestApp.type} application was not approved.`
+          : `Your ${latestApp.type} application is ${latestApp.status.replace('_', ' ')}.`
+      list.push({
+        id: `app-${latestApp.type}-${latestApp.status}`,
+        title: statusText,
+        time: latestApp.startDate ? formatDateLabel(latestApp.startDate) : 'Status update',
+        type: 'award',
+        tab: 'activities',
+      })
+    }
+
+    if ((stats?.volunteerHours || 0) > 0) {
+      list.push({
+        id: `hours-${stats?.volunteerHours}`,
+        title: `${stats?.volunteerHours} verified volunteer hours recorded on your account.`,
+        time: 'Verified',
+        type: 'award',
+        tab: 'activities',
+      })
+    }
+
+    if (pendingEventIds.length > 0) {
+      list.push({
+        id: `pending-events-${pendingEventIds.join('-')}`,
+        title: `${pendingEventIds.length} event registration${pendingEventIds.length === 1 ? ' is' : 's are'} awaiting staff approval.`,
+        time: 'Pending review',
+        type: 'event',
+        tab: 'events',
+      })
+    }
+
+    const latestEvent = upcomingEvents[0]
+    if (latestEvent) {
+      const alreadyJoined = joinedEventIds.includes(latestEvent.id)
+      list.push({
+        id: `evt-${latestEvent.id}-${alreadyJoined ? 'joined' : 'open'}`,
+        title: alreadyJoined
+          ? `Registered for ${latestEvent.title}`
+          : `${latestEvent.title} · ${latestEvent.location}`,
+        time: formatDateLabel(latestEvent.start_datetime),
+        type: 'event',
+        tab: 'events',
+      })
+    }
+
+    const latestActivity = recentActivities[0]
+    if (latestActivity && list.length < 4) {
+      list.push({
+        id: `act-${latestActivity.id}`,
+        title: latestActivity.text,
+        time: latestActivity.timestamp,
+        type: 'general',
+        tab: 'activities',
+      })
+    }
+
+    list.push({
+      id: `welcome-${user?.id || 'member'}`,
+      title: 'Welcome to the Suresh Chandra Nayak Social Welfare Foundation portal.',
+      time: user?.createdAt ? `Joined ${formatDateLabel(user.createdAt)}` : 'SCNSWF Member',
+      type: 'general',
+    })
+
+    return list
+  }, [user, stats, upcomingEvents, recentActivities, joinedEventIds, pendingEventIds])
+
+  const unreadCount = items.filter((n) => !readIds.includes(n.id)).length
 
   useEffect(() => {
     function handleClickOutside(e: MouseEvent) {
@@ -48,8 +138,16 @@ export function NotificationsDropdown() {
     return () => document.removeEventListener('mousedown', handleClickOutside)
   }, [])
 
-  const markAllRead = () => {
-    setNotifications((prev) => prev.map((n) => ({ ...n, read: true })))
+  const markRead = (ids: string[]) => {
+    setReadIds((prev) => {
+      const next = [...new Set([...prev, ...ids])]
+      try {
+        localStorage.setItem(storageKey, JSON.stringify(next))
+      } catch {
+        // ignore storage quota errors
+      }
+      return next
+    })
   }
 
   return (
@@ -57,6 +155,7 @@ export function NotificationsDropdown() {
       <button
         type="button"
         onClick={() => setIsOpen(!isOpen)}
+        aria-expanded={isOpen}
         className="relative p-2 rounded-full text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors cursor-pointer"
         aria-label="Notifications"
       >
@@ -67,7 +166,11 @@ export function NotificationsDropdown() {
       </button>
 
       {isOpen && (
-        <div className="absolute right-0 mt-2 w-80 sm:w-96 bg-white rounded-2xl shadow-xl border border-slate-100 py-3 z-50 animate-fadeIn">
+        <div
+          role="region"
+          aria-label="Notifications"
+          className="fixed inset-x-3 top-16 sm:inset-x-auto sm:top-auto sm:absolute sm:right-0 sm:mt-2 sm:w-96 bg-white rounded-2xl shadow-xl border border-slate-200 py-3 z-50 animate-fadeIn"
+        >
           <div className="flex items-center justify-between px-4 pb-2 border-b border-slate-100">
             <div className="flex items-center gap-2">
               <span className="font-heading font-bold text-sm text-slate-800">Notifications</span>
@@ -80,7 +183,7 @@ export function NotificationsDropdown() {
             {unreadCount > 0 && (
               <button
                 type="button"
-                onClick={markAllRead}
+                onClick={() => markRead(items.map((n) => n.id))}
                 className="text-xs text-[#14533d] hover:underline flex items-center gap-1 font-medium cursor-pointer"
               >
                 <CheckCheck className="w-3.5 h-3.5" />
@@ -89,29 +192,38 @@ export function NotificationsDropdown() {
             )}
           </div>
 
-          <div className="max-h-72 overflow-y-auto divide-y divide-slate-50">
-            {notifications.map((item) => (
-              <div
-                key={item.id}
-                className={`p-3.5 flex items-start gap-3 transition-colors hover:bg-slate-50 ${
-                  !item.read ? 'bg-[#f7faf8]' : ''
-                }`}
-              >
-                <div className="w-8 h-8 rounded-full bg-[#edf7f0] text-[#14533d] flex items-center justify-center shrink-0 mt-0.5">
-                  {item.type === 'event' ? (
-                    <Calendar className="w-4 h-4" />
-                  ) : item.type === 'award' ? (
-                    <Award className="w-4 h-4" />
-                  ) : (
-                    <Bell className="w-4 h-4" />
-                  )}
-                </div>
-                <div className="flex-1 min-w-0">
-                  <p className="text-xs text-slate-800 font-medium leading-snug">{item.title}</p>
-                  <span className="text-[10px] text-slate-400 mt-1 block">{item.time}</span>
-                </div>
-              </div>
-            ))}
+          <div className="max-h-72 overflow-y-auto divide-y divide-slate-100">
+            {items.map((item) => {
+              const isRead = readIds.includes(item.id)
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => {
+                    markRead([item.id])
+                    setIsOpen(false)
+                    if (item.tab && onNavigateTab) onNavigateTab(item.tab)
+                  }}
+                  className={`w-full text-left p-3.5 flex items-start gap-3 transition-colors hover:bg-slate-50 cursor-pointer ${
+                    !isRead ? 'bg-[#f4fbf6]' : ''
+                  }`}
+                >
+                  <div className="w-8 h-8 rounded-full bg-[#edf7f0] text-[#14533d] flex items-center justify-center shrink-0 mt-0.5">
+                    {item.type === 'event' ? (
+                      <Calendar className="w-4 h-4" />
+                    ) : item.type === 'award' ? (
+                      <Award className="w-4 h-4" />
+                    ) : (
+                      <CheckCircle2 className="w-4 h-4" />
+                    )}
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <p className="text-xs text-slate-800 font-medium leading-snug">{item.title}</p>
+                    <span className="text-[10px] text-slate-500 mt-1 block">{item.time}</span>
+                  </div>
+                </button>
+              )
+            })}
           </div>
         </div>
       )}

@@ -1,6 +1,10 @@
 import { Users, Award, Shield, MessageSquare } from 'lucide-react'
 
-export function CommunityView() {
+interface CommunityViewProps {
+  onNavigateTab?: (tab: string) => void
+}
+
+export function CommunityView({ onNavigateTab }: CommunityViewProps) {
   return (
     <div className="space-y-6">
       <div>
@@ -42,23 +46,24 @@ export function CommunityView() {
         </div>
       </div>
 
-      {/* WhatsApp Community Banner */}
+      {/* District Coordination Banner */}
       <div className="bg-[#edf7f0] rounded-3xl p-6 border border-[#d6ecdc] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div>
-          <h4 className="font-heading font-bold text-sm text-[#14533d]">Join the Official WhatsApp Volunteer Group</h4>
+          <h4 className="font-heading font-bold text-sm text-[#14533d]">Join Your District Volunteer Coordination Group</h4>
           <p className="text-xs text-[#44725e] mt-1">
-            Get instant camp dispatch alerts, emergency blood requests, and ride-shares directly on WhatsApp.
+            Get camp dispatch updates, blood drive alerts, and team coordination details from your district coordinator.
           </p>
         </div>
-        <a
-          href="https://chat.whatsapp.com"
-          target="_blank"
-          rel="noreferrer"
-          className="px-5 py-2.5 rounded-xl bg-[#14533d] hover:bg-[#0c3929] text-white text-xs font-bold transition-colors inline-flex items-center gap-2 shrink-0 cursor-pointer"
-        >
-          <MessageSquare className="w-4 h-4" />
-          <span>Join WhatsApp Group</span>
-        </a>
+        {onNavigateTab ? (
+          <button
+            type="button"
+            onClick={() => onNavigateTab('help')}
+            className="px-5 py-2.5 rounded-xl bg-[#14533d] hover:bg-[#0c3929] text-white text-xs font-bold transition-colors inline-flex items-center gap-2 shrink-0 cursor-pointer"
+          >
+            <MessageSquare className="w-4 h-4" />
+            <span>Request Group Invite</span>
+          </button>
+        ) : null}
       </div>
     </div>
   )

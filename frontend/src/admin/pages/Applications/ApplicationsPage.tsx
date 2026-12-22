@@ -66,6 +66,7 @@ export default function ApplicationsPage() {
   const [pageSize, setPageSize] = useState<number>(25);
   const [isLoading, setIsLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
+  const [pendingEventRegistrations, setPendingEventRegistrations] = useState<any[]>([]);
 
   // Filters & Sorting
   const [activeTab, setActiveTab] = useState<'all' | 'volunteer' | 'internship'>('all');
@@ -148,6 +149,17 @@ export default function ApplicationsPage() {
     fetchApplications();
   }, [fetchApplications]);
 
+  const fetchPendingEventRegistrations = useCallback(() => {
+    adminApi.listPendingEventRegistrations().then((items) => setPendingEventRegistrations(items || [])).catch(() => setPendingEventRegistrations([]));
+  }, []);
+  useEffect(() => { fetchPendingEventRegistrations(); }, [fetchPendingEventRegistrations]);
+
+  const decideEventRegistration = async (request: any, status: 'confirmed' | 'rejected') => {
+    await adminApi.updateEventRegistrationStatus(request.userId, request.eventId, status);
+    fetchPendingEventRegistrations();
+    notifyAdminChanged();
+  };
+
   useEffect(() => {
     adminApi
       .listStaff()
@@ -200,7 +212,8 @@ export default function ApplicationsPage() {
       message: `Are you sure you want to mark ${app.applicantName}'s application as ${status}? An email notification will be sent to ${app.email}.`,
       isDestructive: status === 'rejected',
       action: async () => {
-        await adminApi.updateApplicationStatus(app.id, status);
+        const localToday = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+        await adminApi.updateApplicationStatus(app.id, status, undefined, status === 'approved' ? localToday : undefined);
         setConfirmDialog((prev) => ({ ...prev, isOpen: false }));
         await fetchApplications();
         notifyAdminChanged();
@@ -473,6 +486,16 @@ export default function ApplicationsPage() {
         title="Applications Review"
         subtitle="Review and manage incoming volunteer and internship submissions"
       />
+
+      {pendingEventRegistrations.length > 0 && <section className="rounded-xl border border-amber-300/25 bg-[#122526] p-4 text-[#CFCAC0]">
+        <h2 className="text-sm font-semibold text-[#E9DDCA]">Event registrations awaiting approval ({pendingEventRegistrations.length})</h2>
+        <div className="mt-3 space-y-2">
+          {pendingEventRegistrations.map((request) => <div key={`${request.userId}-${request.eventId}`} className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[#263D38] bg-[#091719] px-3 py-2.5">
+            <div><p className="text-xs font-semibold">{request.user?.name || `${request.user?.firstName || ''} ${request.user?.lastName || ''}`.trim() || request.user?.email || 'Member'}</p><p className="text-[11px] text-[#8EA39D]">{request.event?.title || 'Event'} · {request.user?.email}</p></div>
+            <div className="flex gap-2"><button type="button" onClick={() => decideEventRegistration(request, 'rejected')} className="rounded-md border border-red-400/30 px-3 py-1.5 text-[11px] text-red-200">Decline</button><button type="button" onClick={() => decideEventRegistration(request, 'confirmed')} className="rounded-md bg-[#D8C3A5] px-3 py-1.5 text-[11px] font-semibold text-[#091719]">Confirm</button></div>
+          </div>)}
+        </div>
+      </section>}
 
       {error && (
         <AdminErrorBanner

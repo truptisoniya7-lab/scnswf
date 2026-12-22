@@ -1,11 +1,18 @@
+import { getProfileRole } from '../profileRole'
 import { useState, useRef, useEffect } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { NotificationsDropdown } from './NotificationsDropdown'
-import { ChevronDown, User, Globe, LogOut, Menu, ArrowLeft } from 'lucide-react'
-import type { PortalUser } from '../api/portalApi'
+import { ChevronDown, User, Globe, LogOut, Menu, ArrowLeft, Plus } from 'lucide-react'
+import type { PortalUser, PortalStats, PortalEvent, PortalActivity } from '../api/portalApi'
 
 interface PortalTopbarProps {
+  activeTab: string
   user: PortalUser
+  stats: PortalStats
+  upcomingEvents: PortalEvent[]
+  recentActivities: PortalActivity[]
+  joinedEventIds: string[]
+  pendingEventIds?: string[]
   onOpenMobileMenu: () => void
   onSelectTab: (tab: string) => void
   onLogout: () => void
@@ -13,11 +20,18 @@ interface PortalTopbarProps {
 
 export function PortalTopbar({
   user,
+  activeTab,
+  stats,
+  upcomingEvents,
+  recentActivities,
+  joinedEventIds,
+  pendingEventIds = [],
   onOpenMobileMenu,
   onSelectTab,
   onLogout,
 }: PortalTopbarProps) {
   const navigate = useNavigate()
+  const titles: Record<string, string> = { dashboard: 'Dashboard', activities: 'My Activities', events: 'Events & Camps', programs: 'Health Programs', community: 'Community Impact', settings: 'Profile Settings', help: 'Help & Support' }
   const [isProfileOpen, setIsProfileOpen] = useState(false)
   const profileRef = useRef<HTMLDivElement>(null)
 
@@ -32,12 +46,10 @@ export function PortalTopbar({
   }, [])
 
   const initial = user.name ? user.name.charAt(0).toUpperCase() : 'U'
-  const displayRole = user.role
-    ? user.role.charAt(0).toUpperCase() + user.role.slice(1).toLowerCase()
-    : 'Volunteer'
+  const displayRole = getProfileRole(user).label
 
   return (
-    <header className="sticky top-0 z-30 h-16 bg-white/95 backdrop-blur-xs border-b border-[#edf2ee] px-4 sm:px-8 flex items-center justify-between">
+    <header className="profile-topbar sticky top-0 z-30">
       {/* Left side: Mobile menu toggle + Back */}
       <div className="flex items-center gap-2 sm:gap-3">
         <button
@@ -63,32 +75,44 @@ export function PortalTopbar({
           aria-label="Go back"
         >
           <ArrowLeft className="w-4 h-4 shrink-0" />
-          <span>Back</span>
+          <span className="sr-only">Back</span>
         </button>
+        <h2 className="profile-page-title">{titles[activeTab] || 'My Profile'}</h2>
+        <span className="profile-date">{new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}</span>
       </div>
-
       {/* Right side: Notifications + User Profile */}
-      <div className="flex items-center gap-3 sm:gap-4 ml-auto">
+      <div className="flex items-center gap-2 ml-auto shrink-0">
+        <button type="button" className="profile-button profile-button-orange profile-topbar-cta" onClick={() => onSelectTab('events')}><Plus size={16} />Join a Camp</button>
         {/* Notifications */}
-        <NotificationsDropdown />
+        <NotificationsDropdown
+          user={user}
+          stats={stats}
+          upcomingEvents={upcomingEvents}
+          recentActivities={recentActivities}
+          joinedEventIds={joinedEventIds}
+          pendingEventIds={pendingEventIds}
+          onNavigateTab={onSelectTab}
+        />
 
         {/* User Profile Pill */}
         <div className="relative" ref={profileRef}>
           <button
             type="button"
             onClick={() => setIsProfileOpen(!isProfileOpen)}
+            aria-expanded={isProfileOpen}
+            aria-label="Account menu"
             className="flex items-center gap-3 pl-2 pr-3 py-1.5 rounded-full hover:bg-slate-50 border border-transparent hover:border-slate-200 transition-all cursor-pointer"
           >
             {/* Avatar Circle with initial */}
-            <div className="w-9 h-9 rounded-full bg-[#124734] text-white flex items-center justify-center font-bold text-sm shadow-xs">
-              {initial}
+            <div className="w-9 h-9 rounded-full bg-[#243c22] text-white flex items-center justify-center font-bold text-sm shadow-xs">
+              {user.avatarUrl ? <img src={user.avatarUrl} alt="" className="w-full h-full object-cover rounded-full" /> : initial}
             </div>
 
             <div className="text-left hidden sm:block">
-              <span className="block text-xs font-bold text-slate-900 leading-tight">
+              <span className="block text-sm font-bold text-slate-900 leading-tight">
                 {user.name}
               </span>
-              <span className="block text-[11px] text-slate-500 font-medium">
+              <span className="block text-xs text-slate-500 font-medium">
                 {displayRole}
               </span>
             </div>

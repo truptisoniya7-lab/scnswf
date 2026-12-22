@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import { Calendar, MapPin, Clock, X, Check, Loader2 } from 'lucide-react'
 import type { PortalEvent } from '../api/portalApi'
 
@@ -6,6 +7,7 @@ interface EventDetailsModalProps {
   isOpen: boolean
   onClose: () => void
   isJoined: boolean
+  isPending: boolean
   onJoin: (eventId: string) => Promise<void>
   isJoining: boolean
 }
@@ -15,9 +17,19 @@ export function EventDetailsModal({
   isOpen,
   onClose,
   isJoined,
+  isPending,
   onJoin,
   isJoining,
 }: EventDetailsModalProps) {
+  useEffect(() => {
+    if (!isOpen) return
+    const handleKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose()
+    }
+    window.addEventListener('keydown', handleKey)
+    return () => window.removeEventListener('keydown', handleKey)
+  }, [isOpen, onClose])
+
   if (!isOpen || !event) return null
 
   const startDate = new Date(event.start_datetime)
@@ -33,20 +45,34 @@ export function EventDetailsModal({
   })
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs animate-fadeIn">
-      <div className="relative w-full max-w-lg bg-white rounded-3xl shadow-2xl border border-slate-100 overflow-hidden">
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs animate-fadeIn"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose()
+      }}
+    >
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="portal-event-modal-title"
+        className="relative w-full max-w-lg bg-white rounded-3xl shadow-2xl border border-slate-100 overflow-hidden"
+      >
         {/* Cover Image */}
         {event.cover_image_url && (
           <div className="relative h-48 w-full bg-slate-100 overflow-hidden">
             <img
               src={event.cover_image_url}
               alt={event.title}
-              className="w-full h-full object-cover"
+              onError={(e) => {
+                e.currentTarget.onerror = null
+                e.currentTarget.src = '/images/gallery/urban-clinic.jpg'
+              }}
+              className="w-full h-full object-cover object-[50%_25%]"
             />
             <button
               type="button"
               onClick={onClose}
-              className="absolute top-3 right-3 w-8 h-8 rounded-full bg-black/40 text-white hover:bg-black/60 flex items-center justify-center transition-colors cursor-pointer"
+              className="absolute top-3 right-3 w-8 h-8 rounded-full bg-black/50 text-white hover:bg-black/70 flex items-center justify-center transition-colors cursor-pointer"
               aria-label="Close"
             >
               <X className="w-4 h-4" />
@@ -68,7 +94,7 @@ export function EventDetailsModal({
             </div>
           )}
 
-          <h3 className="text-xl font-bold font-heading text-slate-900 leading-snug mb-3">
+          <h3 id="portal-event-modal-title" className="text-xl font-bold font-heading text-slate-900 leading-snug mb-3">
             {event.title}
           </h3>
 
@@ -100,10 +126,10 @@ export function EventDetailsModal({
               Close
             </button>
 
-            {isJoined ? (
+            {isJoined || isPending ? (
               <div className="flex-1 py-2.5 rounded-xl bg-[#edf7f0] text-[#14533d] text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 shadow-xs">
                 <Check className="w-4 h-4" />
-                <span>You're Attending</span>
+                <span>{isPending ? 'Awaiting Staff Approval' : "You're Confirmed"}</span>
               </div>
             ) : (
               <button

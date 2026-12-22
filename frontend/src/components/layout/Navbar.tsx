@@ -131,7 +131,7 @@ export default function Navbar() {
           <Link
             to="/"
             className="flex items-center gap-2 sm:gap-3 group select-none shrink-0"
-            aria-label="SCNSWF Home"
+            aria-label="SCNSWF Healthcare for All"
           >
             <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-white p-1.5 shadow-xs border border-[#cbd8cf] group-hover:border-[#105e49] transition-colors flex items-center justify-center shrink-0">
               <img
@@ -229,7 +229,7 @@ export default function Navbar() {
           <div className="flex items-center gap-1.5 min-[360px]:gap-2 lg:hidden shrink-0">
             <Link
               to="/donate"
-              className="flex items-center gap-1 min-[360px]:gap-1.5 px-2.5 min-[360px]:px-3 py-1.5 rounded-full border border-emerald-600 bg-emerald-600 text-white text-[11px] min-[360px]:text-xs font-semibold shadow-xs whitespace-nowrap"
+              className="flex items-center gap-1 min-[360px]:gap-1.5 px-2.5 min-[360px]:px-3 py-1.5 rounded-full border border-[#c24b14] bg-[#c24b14] hover:bg-[#a83d0d] text-white text-[11px] min-[360px]:text-xs font-semibold shadow-xs whitespace-nowrap transition-colors"
             >
               <Heart className="w-3.5 h-3.5 fill-white shrink-0" />
               <span>Donate</span>

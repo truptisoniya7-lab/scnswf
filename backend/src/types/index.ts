@@ -4,6 +4,7 @@ export type SystemRole = 'user' | 'staff' | 'superadmin';
 export type RegistrationRole = 'internship' | 'donor' | 'volunteer';
 
 export interface User {
+  authVersion?: string;
   id: string;
   email: string;
   passwordHash: string;
@@ -40,6 +41,9 @@ export interface Program {
   description: string;
   problem_addressed: string;
   geographical_coverage: string;
+  key_services?: string[];
+  operational_approach?: string;
+  operational_status?: "" | "planned" | "active" | "completed" | "on_hold";
   cover_image_url: string | null;
   status: 'draft' | 'published' | 'archived';
   display_order: number;
@@ -112,6 +116,7 @@ export interface Event {
   start_datetime: string;
   end_datetime: string;
   cover_image_url?: string | null;
+  requires_approval?: boolean;
   status: 'draft' | 'published' | 'cancelled';
   created_at: string;
   updated_at: string;
@@ -143,6 +148,7 @@ export interface TeamMember {
 }
 
 export interface VolunteerApplication {
+  authVersion?: string;
   id: string;
   name: string;
   email: string;

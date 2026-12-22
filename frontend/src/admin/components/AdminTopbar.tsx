@@ -7,6 +7,8 @@ import {
   X,
   Users,
   FileText,
+  Inbox,
+  HeartHandshake,
   IndianRupee,
   Layers,
   LayoutDashboard,
@@ -88,6 +90,8 @@ export const AdminTopbar: React.FC<AdminTopbarProps> = ({
     { label: 'Dashboard Overview', path: '/admin', icon: LayoutDashboard },
     { label: 'User Accounts', path: '/admin/users', icon: Users },
     { label: 'Applications Review', path: '/admin/applications', icon: FileText },
+    ...((isSuperadmin || systemRole === 'staff' || user?.role === 'admin' || user?.role === 'applications_reviewer') ? [{ label: 'Partnership Requests', path: '/admin/partnership-requests', icon: HeartHandshake }] : []),
+    { label: 'Contact Messages', path: '/admin/contact-messages', icon: Inbox },
     { label: 'Donations & Receipts', path: '/admin/donations', icon: IndianRupee },
     { label: 'Website Content', path: '/admin/content', icon: Layers },
     ...(isSuperadmin

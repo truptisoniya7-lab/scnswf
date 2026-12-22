@@ -27,7 +27,7 @@ const ORG_LINKS = [
 ]
 
 const GET_INVOLVED_LINKS = [
-  { label: 'Make a Tax-Deductible Donation', to: '/donate' },
+  { label: 'Make a Donation', to: '/donate' },
   { label: 'Volunteer in Odisha', to: '/get-involved/volunteer' },
   { label: 'Medical & Social Internships', to: '/get-involved/internship' },
   { label: 'Institutional & CSR Partners', to: '/partnerships' },
@@ -54,7 +54,7 @@ export default function Footer() {
             </span>
             <span className="inline-flex items-center gap-2 text-xs sm:text-sm text-slate-200 font-medium">
               <Award className="w-5 h-5 text-[#55d5b3]" />
-              <span>100% Tax Exemption Eligible (80G & 12A)</span>
+              <span>Donation Receipts Available</span>
             </span>
             <span className="inline-flex items-center gap-2 text-xs sm:text-sm text-slate-200 font-medium">
               <FileText className="w-5 h-5 text-[#55d5b3]" />
@@ -104,12 +104,12 @@ export default function Footer() {
             <div className="flex flex-col gap-2.5 text-xs text-slate-400">
               <div className="flex items-start gap-2.5">
                 <MapPin className="w-4 h-4 text-[#55d5b3] shrink-0 mt-0.5" />
-                <span>Registered Office: Bhubaneswar, Odisha, 751007, India</span>
+                <span>Registered Office: HIG-161, Kanan Vihar, Phase 1, Patia, Bhubaneswar, Odisha 751024, India</span>
               </div>
               <div className="flex items-center gap-2.5">
                 <Phone className="w-4 h-4 text-[#55d5b3] shrink-0" />
-                <a href="tel:+916742350100" className="hover:text-white transition-colors">
-                  +91 674 235 0100 / +91 94370 00000
+                <a href="tel:+917327094576" className="hover:text-white transition-colors">
+                  +91 7327 094 576
                 </a>
               </div>
               <div className="flex items-center gap-2.5">
@@ -180,12 +180,12 @@ export default function Footer() {
             <h4 className="text-xs font-bold text-slate-300 uppercase tracking-wider mb-2.5">
               Compliance & Legal
             </h4>
-            <div className="flex flex-wrap gap-x-3 gap-y-1.5 text-xs text-slate-500">
+            <div className="flex flex-wrap gap-x-3 gap-y-1.5 text-xs text-slate-400">
               {LEGAL_LINKS.map((link) => (
                 <Link
                   key={link.to}
                   to={link.to}
-                  className="hover:text-slate-300 transition-colors"
+                  className="hover:text-white transition-colors"
                 >
                   {link.label}
                 </Link>
@@ -223,7 +223,7 @@ export default function Footer() {
         </div>
 
         {/* Bottom Bar */}
-        <div className="mt-14 pt-8 border-t border-[#0f4737]/40 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-slate-500 text-center md:text-left">
+        <div className="mt-14 pt-8 border-t border-[#0f4737]/40 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-slate-400 text-center md:text-left">
           <p>
             © {new Date().getFullYear()} Suresh Chandra Nayak Social Welfare Foundation. All rights reserved.
           </p>

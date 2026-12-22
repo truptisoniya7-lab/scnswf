@@ -270,7 +270,7 @@ export default function DesignSystem() {
             <StatCard
               icon={Heart}
               value="100%"
-              label="Tax Deductible"
+              label="Donation Receipt"
               description="Eligible for Section 80G deductions under Indian Income Tax Act."
               variant="accent"
               badge="80G / 12A"
@@ -439,7 +439,7 @@ export default function DesignSystem() {
             title="Help Us Bring Doctors and Medicine to Remote Villages"
             description="Every contribution directly powers our Mobile Health Units, prenatal screenings, and life-saving community healthcare interventions across Odisha."
             primaryAction={{
-              label: 'Make a Tax-Deductible Donation',
+              label: 'Make a Donation',
               to: '/donate',
               icon: <Heart className="w-4 h-4 fill-white" />,
             }}

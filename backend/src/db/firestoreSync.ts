@@ -25,6 +25,7 @@ export const FIRESTORE_COLLECTIONS: { key: FirestoreCollectionKey; name: string 
   { key: 'annualReports', name: 'annualReports' },
   { key: 'newsletterSubscribers', name: 'newsletterSubscribers' },
   { key: 'users', name: 'users' },
+  { key: 'userPortalData', name: 'userPortalData' },
   { key: 'adminProfiles', name: 'adminProfiles' },
   { key: 'auditLogs', name: 'auditLogs' },
 ];
@@ -75,7 +76,9 @@ export async function seedFirestoreDatabase(
   console.log('🚀 Seeding initial collections into Cloud Firestore...');
 
   for (const { key, name } of FIRESTORE_COLLECTIONS) {
-    const items = data[key] as any[];
+    const items = key === 'userPortalData'
+      ? Object.entries(data.userPortalData || {}).map(([id, value]) => ({ id, ...(value as Record<string, any>) }))
+      : data[key] as any[];
     if (!items || items.length === 0) continue;
 
     // Firestore batch limit is 500 operations
@@ -112,10 +115,13 @@ export async function loadStateFromFirestore(db: admin.firestore.Firestore): Pro
     try {
       const snapshot = await db.collection(name).get();
       if (!snapshot.empty) {
-        state[key] = snapshot.docs.map((doc) => ({
+        const rows = snapshot.docs.map((doc) => ({
           id: doc.id,
           ...doc.data(),
         }));
+        state[key] = key === 'userPortalData'
+          ? Object.fromEntries(rows.map(({ id, ...value }) => [id, value]))
+          : rows;
       }
     } catch (err: any) {
       console.warn(`[Firestore] Error loading collection '${name}':`, err.message || err);
