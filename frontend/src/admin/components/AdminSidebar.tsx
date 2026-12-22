@@ -53,6 +53,7 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({
       items: [
         { label: 'Users', path: '/admin/users', icon: Users },
         { label: 'Applications', path: '/admin/applications', icon: FileText, badge: pendingCount },
+        ...((isSuperadmin || user?.systemRole === 'staff' || user?.role === 'admin' || user?.role === 'applications_reviewer') ? [{ label: 'Partnership Requests', path: '/admin/partnership-requests', icon: HeartHandshake }] : []),
         { label: 'Contact Messages', path: '/admin/contact-messages', icon: Inbox },
         { label: 'Donations', path: '/admin/donations', icon: IndianRupee },
         { label: 'Content', path: '/admin/content', icon: Layers },

@@ -1,5 +1,6 @@
 import { Router, type RequestHandler, type Request, type Response } from 'express';
 import { adminController } from './admin.controller';
+import { applicationsController } from '../applications/applications.controller';
 import { authenticate, authorize } from '../../middleware/auth';
 import { validateRequest } from '../../middleware/validate';
 import {
@@ -58,6 +59,8 @@ router.patch(
 // 3. APPLICATIONS (staff+)
 // ==========================================
 router.get('/applications', authorize(applicationRoles), asyncRoute(adminController.listApplications));
+// Partnership requests have their own collection; do not mix them with member approvals.
+router.get('/partnership-requests', authorize(applicationRoles), asyncRoute(applicationsController.listPartnership));
 router.get('/applications/:id', authorize(applicationRoles), asyncRoute(adminController.getApplication));
 router.patch(
   '/applications/:id/status',

@@ -35,6 +35,7 @@ const AdminLayout      = lazy(() => import('./admin/AdminLayout'))
 const DashboardPage    = lazy(() => import('./admin/pages/Dashboard/DashboardPage'))
 const UsersPage        = lazy(() => import('./admin/pages/Users/UsersPage'))
 const ApplicationsPage = lazy(() => import('./admin/pages/Applications/ApplicationsPage'))
+const PartnershipRequestsPage = lazy(() => import('./admin/pages/PartnershipRequests/PartnershipRequestsPage'))
 const ContactMessagesPage = lazy(() => import('./admin/pages/ContactMessages/ContactMessagesPage'))
 const DonationsPage    = lazy(() => import('./admin/pages/Donations/DonationsPage'))
 const ContentPage      = lazy(() => import('./admin/pages/Content/ContentPage'))
@@ -81,6 +82,7 @@ export default function App() {
             <Route index element={<DashboardPage />} />
             <Route path="users" element={<UsersPage />} />
             <Route path="applications" element={<ApplicationsPage />} />
+            <Route path="partnership-requests" element={<RequireRole allowedRoles={['staff', 'superadmin', 'admin', 'super_admin', 'applications_reviewer']}><PartnershipRequestsPage /></RequireRole>} />
             <Route path="contact-messages" element={<ContactMessagesPage />} />
             <Route path="donations" element={<DonationsPage />} />
             <Route path="content" element={<ContentPage />} />
