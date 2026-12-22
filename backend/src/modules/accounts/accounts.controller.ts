@@ -777,9 +777,21 @@ export const accountsController = {
     }
 
     const portalData = state.userPortalData[user.id];
-    // Remove IDs and timeline entries that came from the old demo profile fixture.
+    // Remove IDs from legacy unconfirmed demo fixtures while preserving real confirmed registrations.
     const demoEventIds = new Set(['e3333333-3333-3333-3333-333333333333', 'e1111111-1111-1111-1111-111111111111']);
-    const joinedEventIds = [...new Set((portalData.joinedEventIds || []).filter((id: string) => !demoEventIds.has(id)))];
+    const confirmedRegistrationIds = new Set<string>(
+      (portalData.eventRegistrations || [])
+        .filter((r: any) => r.status === 'confirmed')
+        .map((r: any) => r.eventId)
+    );
+    const joinedEventIds = [
+      ...new Set([
+        ...(portalData.joinedEventIds || []).filter(
+          (id: string) => !demoEventIds.has(id) || confirmedRegistrationIds.has(id)
+        ),
+        ...confirmedRegistrationIds,
+      ]),
+    ];
     const registrationCount = joinedEventIds.length;
     const volunteerHours = Number(portalData.verifiedVolunteerHours || 0);
     const campsSupported = Number(portalData.attendedCampCount || 0);
@@ -849,7 +861,10 @@ export const accountsController = {
     }
 
     const { id } = req.params;
-    const userId = req.user.userId;
+    const resolvedUser =
+      usersRepo.findById(req.user.userId) ||
+      (req.user.email ? usersRepo.findByEmail(req.user.email) : null);
+    const userId = resolvedUser?.id || req.user.userId;
     const state = dbStore.getState();
     const event = (state.events || []).find((e: any) => e.id === id || e.slug === id);
 
@@ -899,6 +914,21 @@ export const accountsController = {
       details: { eventTitle: event.title },
     });
 
+    const demoEventIds = new Set(['e3333333-3333-3333-3333-333333333333', 'e1111111-1111-1111-1111-111111111111']);
+    const confirmedRegistrationIds = new Set<string>(
+      (data.eventRegistrations || [])
+        .filter((r: any) => r.status === 'confirmed')
+        .map((r: any) => r.eventId)
+    );
+    const joinedEventIds = [
+      ...new Set([
+        ...(data.joinedEventIds || []).filter(
+          (eventId: string) => !demoEventIds.has(eventId) || confirmedRegistrationIds.has(eventId)
+        ),
+        ...confirmedRegistrationIds,
+      ]),
+    ];
+
     sendSuccess(res, {
       message: existingRegistration?.status === 'confirmed'
         ? `You are already registered for ${event.title}.`
@@ -908,12 +938,12 @@ export const accountsController = {
             ? `Your registration for ${event.title} is awaiting staff approval.`
             : `Successfully registered for ${event.title}!`,
       stats: {
-        eventsJoined: (data.joinedEventIds || []).length,
+        eventsJoined: joinedEventIds.length,
         volunteerHours: Number(data.verifiedVolunteerHours || 0),
         campsSupported: Number(data.attendedCampCount || 0),
         certificatesEarned: Array.isArray(data.certificateIds) ? data.certificateIds.length : 0,
       },
-      joinedEventIds: data.joinedEventIds || [],
+      joinedEventIds,
       pendingEventIds: data.eventRegistrations.filter((r: any) => r.status === 'pending').map((r: any) => r.eventId),
       recentActivities: data.activities,
     });
@@ -927,34 +957,36 @@ export const accountsController = {
 
     const userId = req.user.userId;
     const { name, phone } = req.body;
-    let user = usersRepo.findById(userId) || (req.user.email ? usersRepo.findByEmail(req.user.email) : null);
+    const user = usersRepo.findById(userId) || (req.user.email ? usersRepo.findByEmail(req.user.email) : null);
 
     if (!user) {
       sendError(res, 404, 'not_found', 'User not found.');
       return;
     }
 
-    if (name) {
+    if (typeof name === 'string' && name.trim()) {
       const parts = name.trim().split(/\s+/);
       user.firstName = parts[0] || user.firstName;
-      user.lastName = parts.slice(1).join(' ') || user.lastName;
+      user.lastName = parts.slice(1).join(' ');
     }
-    if (phone) {
-      user.phone = phone;
+    if (typeof phone === 'string') {
+      user.phone = phone.trim();
     }
     user.updatedAt = new Date().toISOString();
     dbStore.update(() => { });
+    dbStore.syncDocument('users', user.id, user);
 
     sendSuccess(res, {
       message: 'Profile updated successfully.',
       user: {
         id: user.id,
-        name: `${user.firstName} ${user.lastName}`.trim(),
+        name: `${user.firstName || ''} ${user.lastName || ''}`.trim(),
         firstName: user.firstName,
         lastName: user.lastName,
         email: user.email,
         phone: user.phone || '',
         role: user.role,
+        systemRole: user.systemRole,
       },
     });
   },

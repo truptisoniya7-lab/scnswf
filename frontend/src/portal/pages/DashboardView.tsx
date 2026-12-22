@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowRight, Award, Calendar, CheckCircle2, Clock, HeartHandshake, HeartPulse, MapPin, Plus, Star, Users } from 'lucide-react'
 import type { PortalUser, PortalStats, PortalEvent, PortalActivity } from '../api/portalApi'
@@ -26,13 +27,42 @@ function activityStyle(text: string) {
   return { icon: CheckCircle2, label: 'Account', tone: 'sage' }
 }
 
+function statusBadgeClass(status: string) {
+  switch (status) {
+    case 'approved':
+      return 'bg-[#e7f5ec] text-[#14533d] border-[#bfe3cb]'
+    case 'under_review':
+      return 'bg-amber-50 text-amber-800 border-amber-200'
+    case 'rejected':
+      return 'bg-rose-50 text-rose-700 border-rose-200'
+    default:
+      return 'bg-slate-100 text-slate-700 border-slate-200'
+  }
+}
+
+function statusLabel(status: string) {
+  if (status === 'rejected') return 'Declined'
+  if (status === 'under_review') return 'Under Review'
+  if (status === 'pending') return 'Pending Review'
+  return status.replace('_', ' ')
+}
+
 export function DashboardView({ user, stats, upcomingEvents, recentActivities, joinedEventIds, pendingEventIds = [], onSelectEvent, onNavigateTab }: DashboardViewProps) {
   const role = getProfileRole(user)
-  const event = upcomingEvents[0]
+  const [now] = useState(() => Date.now())
+  const futureEvents = upcomingEvents.filter((e) => new Date(e.end_datetime || e.start_datetime).getTime() >= now)
+  const hasFutureEvents = futureEvents.length > 0
+  const event = futureEvents[0] || upcomingEvents[0]
+  const isPastEvent = event ? new Date(event.end_datetime || event.start_datetime).getTime() < now : false
   const isJoined = event ? joinedEventIds.includes(event.id) : false
   const isPending = event ? pendingEventIds.includes(event.id) : false
   const hoursGoal = Math.max(50, Math.ceil(stats.volunteerHours / 50) * 50)
   const hoursPercent = Math.min(100, Math.max(0, stats.volunteerHours / hoursGoal * 100))
+  const applicationsList = user.applications?.length
+    ? user.applications
+    : user.applicationStatus
+      ? [{ type: user.applicationType || 'Participation', status: user.applicationStatus, startDate: user.applicationStartDate }]
+      : []
 
   return (
     <div className="profile-overview">
@@ -43,10 +73,10 @@ export function DashboardView({ user, stats, upcomingEvents, recentActivities, j
             <span className="profile-eyebrow">A LITTLE TIME. A LASTING DIFFERENCE.</span>
             <h1 id="profile-welcome-title">Welcome back,<br />{user.name || 'SCNSWF Member'}! <span aria-hidden="true">&#128075;</span></h1>
             <p>{role.description}</p>
-            <div className="profile-next-event"><Calendar size={15} /><span>{event ? `Next event: ${eventDate(event.start_datetime)} | ${event.location}` : 'Your next opportunity to make a difference awaits.'}</span></div>
+            <div className="profile-next-event"><Calendar size={15} /><span>{event ? `${isPastEvent ? 'Latest camp' : 'Next event'}: ${eventDate(event.start_datetime)} | ${event.location}` : 'Your next opportunity to make a difference awaits.'}</span></div>
             <div className="profile-button-row">
               <button className="profile-button profile-button-orange" onClick={() => onNavigateTab('programs')}>Explore Programs <ArrowRight size={16} /></button>
-              <button className="profile-button profile-button-glass" onClick={() => event ? onSelectEvent(event) : onNavigateTab('events')}><Plus size={16} />{event ? 'Join a Camp' : 'Find Events'}</button>
+              <button className="profile-button profile-button-glass" onClick={() => event ? onSelectEvent(event) : onNavigateTab('events')}><Plus size={16} />{event ? 'View Camp' : 'Find Events'}</button>
             </div>
           </div>
         </section>
@@ -55,7 +85,7 @@ export function DashboardView({ user, stats, upcomingEvents, recentActivities, j
           <article className="profile-card profile-metric">
             <Calendar className="profile-metric-icon" />
             <strong>{stats.eventsJoined}</strong><h2>Events Joined</h2>
-            <div className="profile-metric-footer"><Calendar size={14} />{upcomingEvents.length} upcoming {upcomingEvents.length === 1 ? 'event' : 'events'}<button aria-label="Browse upcoming events" onClick={() => onNavigateTab('events')}><ArrowRight size={17} /></button></div>
+            <div className="profile-metric-footer"><Calendar size={14} />{upcomingEvents.length} {hasFutureEvents ? 'upcoming' : 'listed'} {upcomingEvents.length === 1 ? 'event' : 'events'}<button aria-label="Browse events and camps" onClick={() => onNavigateTab('events')}><ArrowRight size={17} /></button></div>
           </article>
           <article className="profile-card profile-metric">
             <svg className="profile-hours-ring" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="17" fill="none" stroke="#eeece5" strokeWidth="6" /><circle cx="22" cy="22" r="17" fill="none" stroke="#ce7a16" strokeWidth="6" strokeLinecap="round" pathLength="100" strokeDasharray={`${hoursPercent} 100`} transform="rotate(-90 22 22)" /></svg>
@@ -74,21 +104,46 @@ export function DashboardView({ user, stats, upcomingEvents, recentActivities, j
         </section>
       </div>
 
+      {applicationsList.length > 0 && (
+        <section className="profile-card profile-applications-card" aria-label="Volunteer and Internship Applications">
+          <div className="profile-section-heading mb-3!">
+            <h2>Volunteer &amp; Internship Applications</h2>
+            <button type="button" onClick={() => onNavigateTab('activities')}>View All <ArrowRight size={16} /></button>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            {applicationsList.map((application, index) => {
+              const start = application.startDate ? new Date(`${application.startDate}T00:00:00`) : null
+              const active = !!start && start.getTime() <= new Date().setHours(0, 0, 0, 0)
+              return (
+                <div key={`${application.type}-${index}`} className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#eee8de] bg-[#faf9f5] px-4 py-3">
+                  <div>
+                    <p className="text-sm font-semibold text-[#143d2e]">{application.type}</p>
+                    {application.status === 'approved' && start && (
+                      <p className="mt-0.5 text-xs text-[#526058]">
+                        {active ? 'Active since' : 'Starts on'} {start.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}
+                      </p>
+                    )}
+                  </div>
+                  <span className={`inline-flex items-center px-2.5 py-1 rounded-full border text-xs font-bold capitalize ${statusBadgeClass(application.status)}`}>
+                    {statusLabel(application.status)}
+                  </span>
+                </div>
+              )
+            })}
+          </div>
+        </section>
+      )}
+
       <div className="profile-details-grid">
-        {(user.applications?.length || user.applicationStatus) && <section className="profile-card profile-activity-card">
-          <div className="profile-section-heading"><h2>Volunteer & Internship Applications</h2></div>
-          {(user.applications?.length ? user.applications : [{ type: user.applicationType || 'Participation', status: user.applicationStatus || '', startDate: user.applicationStartDate }]).map((application, index) => {
-            const start = application.startDate ? new Date(`${application.startDate}T00:00:00`) : null
-            const active = !!start && start.getTime() <= new Date().setHours(0, 0, 0, 0)
-            return <div key={`${application.type}-${index}`} className="mt-3 border-t border-[#eee8de] pt-3 first:border-0 first:pt-0"><p className="text-sm font-semibold text-[#143d2e]">{application.type}</p><p className="mt-1 text-sm capitalize text-[#526058]">{application.status.replace('_', ' ')}</p>{application.status === 'approved' && start && <p className="mt-1 text-sm text-[#526058]">{active ? 'Active since' : 'Starts on'} {start.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}</p>}</div>
-          })}
-        </section>}
         <section className="profile-card profile-event-card">
-          <div className="profile-section-heading"><h2>Upcoming Events</h2><button onClick={() => onNavigateTab('events')}>View All <ArrowRight size={16} /></button></div>
+          <div className="profile-section-heading"><h2>{hasFutureEvents ? 'Upcoming Events' : 'Events & Health Camps'}</h2><button onClick={() => onNavigateTab('events')}>View All <ArrowRight size={16} /></button></div>
           {event ? <div className="profile-event-layout">
             <div className="profile-event-copy">
               <h3>{event.title}</h3>
-              <div className="profile-tags"><span className="profile-tag green">Community Event</span><span className="profile-tag gold">Get Involved</span></div>
+              <div className="profile-tags">
+                <span className="profile-tag green">Community Event</span>
+                {isPastEvent ? <span className="profile-tag sage">Completed</span> : <span className="profile-tag gold">Get Involved</span>}
+              </div>
               <p><Calendar size={15} /><span>{eventDate(event.start_datetime)}{!Number.isNaN(new Date(event.start_datetime).getTime()) && ` | ${new Date(event.start_datetime).toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit' })}`}</span></p>
               <p><MapPin size={15} /><span>{event.location || 'Location to be announced'}</span></p>
               <p><Users size={15} /><span>SCNSWF Community</span></p>

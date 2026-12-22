@@ -64,3 +64,44 @@ it('approves an older application beyond the first 100 results', async () => {
   expect(approved.status).toBe(200);
   expect(approved.body.data.application.start_date).toBe('2027-01-15');
 });
+
+it('retains real confirmed event registrations including e1111111 and persists portal profile updates', async () => {
+  const app = createApp();
+  const email = 'portal-qa@example.invalid';
+  const registered = await request(app).post('/api/v1/auth/register').send({
+    email,
+    password: 'PortalQaPassword123!',
+    name: 'Portal QA Member',
+  });
+  expect(registered.status).toBe(201);
+  const token = 'Bearer ' + registered.body.data.access;
+
+  const joined = await request(app)
+    .post('/api/v1/portal/events/e1111111-1111-1111-1111-111111111111/join')
+    .set('Authorization', token);
+  expect(joined.status).toBe(200);
+  expect(joined.body.data.joinedEventIds).toContain('e1111111-1111-1111-1111-111111111111');
+  expect(joined.body.data.stats.eventsJoined).toBe(1);
+
+  const dashboard = await request(app)
+    .get('/api/v1/portal/dashboard')
+    .set('Authorization', token);
+  expect(dashboard.status).toBe(200);
+  expect(dashboard.body.data.joinedEventIds).toContain('e1111111-1111-1111-1111-111111111111');
+  expect(dashboard.body.data.stats.eventsJoined).toBe(1);
+
+  const updated = await request(app)
+    .put('/api/v1/portal/profile')
+    .set('Authorization', token)
+    .send({ name: 'Soubhagya', phone: '+91 98765 43210' });
+  expect(updated.status).toBe(200);
+  expect(updated.body.data.user.name).toBe('Soubhagya');
+  expect(updated.body.data.user.phone).toBe('+91 98765 43210');
+
+  const afterProfile = await request(app)
+    .get('/api/v1/portal/dashboard')
+    .set('Authorization', token);
+  expect(afterProfile.status).toBe(200);
+  expect(afterProfile.body.data.user.name).toBe('Soubhagya');
+  expect(afterProfile.body.data.user.phone).toBe('+91 98765 43210');
+});

@@ -43,12 +43,13 @@ export function ProgramsView() {
               <div>
                 <div className="h-40 bg-slate-100 overflow-hidden relative">
                   <img
-                    src={
-                      prog.cover_image_url ||
-                      'https://images.unsplash.com/photo-1584515979956-d9f6e5d09982?auto=format&fit=crop&w=800&q=80'
-                    }
+                    src={prog.cover_image_url || '/images/about/project-care-health-hygiene-team.jpg'}
                     alt={prog.title}
-                    className="w-full h-full object-cover"
+                    onError={(e) => {
+                      e.currentTarget.onerror = null
+                      e.currentTarget.src = '/images/about/project-care-health-hygiene-team.jpg'
+                    }}
+                    className="w-full h-full object-cover object-[50%_20%]"
                   />
                   <div className="absolute top-3 left-3 px-3 py-1 rounded-full bg-white/90 backdrop-blur-xs text-[#14533d] text-[11px] font-bold flex items-center gap-1 shadow-2xs">
                     <HeartPulse className="w-3.5 h-3.5" />

@@ -48,7 +48,7 @@ export function PortalSidebar({
       )}
 
       <aside
-        className={`fixed top-0 bottom-0 left-0 z-50 overflow-y-auto profile-sidebar w-64 bg-[#123629] text-white border-r border-[#314a2c] flex flex-col justify-between transition-transform duration-300 ease-in-out lg:translate-x-0 ${
+        className={`fixed top-0 bottom-0 left-0 z-50 overflow-y-auto profile-sidebar w-64 bg-[#123629] text-white border-r border-[#314a2c] flex flex-col justify-between transition-transform duration-300 ease-in-out lg:sticky lg:top-0 lg:h-dvh lg:shrink-0 lg:translate-x-0 ${
           isMobileOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
       >
@@ -74,7 +74,7 @@ export function PortalSidebar({
                 type="button"
                 onClick={onCloseMobile}
                 aria-label="Close navigation"
-                className="lg:hidden p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100"
+                className="lg:hidden p-1.5 rounded-lg text-white/80 hover:text-white hover:bg-white/15"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -97,7 +97,7 @@ export function PortalSidebar({
                   }}
                   className={`profile-nav-item ${item.id === 'settings' ? 'profile-nav-divider' : ''} w-full flex items-center gap-3.5 px-3 py-3 rounded-lg text-sm font-medium transition-all duration-150 cursor-pointer text-left ${
                     isActive
-                      ? 'bg-[#d47a09] text-white shadow-2xs font-bold'
+                      ? 'bg-[#b84410] text-white shadow-2xs font-bold'
                       : 'text-[#f1f4ed] hover:text-white hover:bg-white/10'
                   }`}
                 >

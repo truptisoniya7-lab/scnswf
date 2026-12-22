@@ -43,9 +43,12 @@ export function EventsView({ events, joinedEventIds, pendingEventIds = [], onSel
 
         {/* Search Input */}
         <div className="relative w-full sm:w-64">
+          <label htmlFor="portal-events-search" className="sr-only">Search events or location</label>
           <Search className="w-4 h-4 text-slate-400 absolute left-3 top-3" />
           <input
-            type="text"
+            id="portal-events-search"
+            name="events_search"
+            type="search"
             placeholder="Search events or location..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
@@ -54,33 +57,62 @@ export function EventsView({ events, joinedEventIds, pendingEventIds = [], onSel
         </div>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        {filteredEvents.map((evt) => {
-          const isJoined = joinedEventIds.includes(evt.id)
-          const isPending = pendingEventIds.includes(evt.id)
-          return (
-            <div
-              key={evt.id}
-              className="bg-white rounded-3xl overflow-hidden border border-[#edf3ee] shadow-xs flex flex-col justify-between hover:shadow-md transition-shadow"
+      {filteredEvents.length === 0 ? (
+        <div className="bg-white rounded-3xl border border-[#edf3ee] p-10 text-center shadow-xs">
+          <Calendar className="w-8 h-8 text-[#14533d] mx-auto mb-3 opacity-80" />
+          <h3 className="font-heading font-bold text-base text-slate-900 mb-1">
+            {searchTerm.trim() ? 'No matching events found' : 'No events listed right now'}
+          </h3>
+          <p className="text-xs text-slate-500 mb-4">
+            {searchTerm.trim()
+              ? `We could not find any events matching "${searchTerm}".`
+              : 'New health check-up camps and community events will appear here soon.'}
+          </p>
+          {searchTerm.trim() && (
+            <button
+              type="button"
+              onClick={() => setSearchTerm('')}
+              className="px-4 py-2 rounded-xl bg-[#124734] text-white text-xs font-bold hover:bg-[#0c3325] transition-colors cursor-pointer"
             >
-              <div>
-                <div className="h-44 bg-slate-100 overflow-hidden relative">
-                  <img
-                    src={
-                      evt.cover_image_url ||
-                      'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=600&q=80'
-                    }
-                    alt={evt.title}
-                    className="w-full h-full object-cover"
-                  />
-                  {isJoined && (
-                    <span className="absolute top-3 right-3 px-3 py-1 rounded-full bg-emerald-600 text-white text-[11px] font-bold flex items-center gap-1 shadow-md">
-                      <Check className="w-3.5 h-3.5" />
-                      <span>Attending</span>
-                    </span>
-                  )}
-                  {isPending && <span className="absolute top-3 right-3 px-3 py-1 rounded-full bg-amber-500 text-white text-[11px] font-bold shadow-md">Awaiting approval</span>}
-                </div>
+              Clear Search
+            </button>
+          )}
+        </div>
+      ) : (
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {filteredEvents.map((evt) => {
+            const isJoined = joinedEventIds.includes(evt.id)
+            const isPending = pendingEventIds.includes(evt.id)
+            const isCompleted = new Date(evt.end_datetime || evt.start_datetime).getTime() < Date.now()
+            return (
+              <div
+                key={evt.id}
+                className="bg-white rounded-3xl overflow-hidden border border-[#edf3ee] shadow-xs flex flex-col justify-between hover:shadow-md transition-shadow"
+              >
+                <div>
+                  <div className="h-44 bg-slate-100 overflow-hidden relative">
+                    <img
+                      src={evt.cover_image_url || '/images/gallery/urban-clinic.jpg'}
+                      alt={evt.title}
+                      onError={(e) => {
+                        e.currentTarget.onerror = null
+                        e.currentTarget.src = '/images/gallery/urban-clinic.jpg'
+                      }}
+                      className="w-full h-full object-cover object-[50%_25%]"
+                    />
+                    {isCompleted && !isJoined && !isPending && (
+                      <span className="absolute top-3 left-3 px-3 py-1 rounded-full bg-slate-800/85 text-white text-[11px] font-bold shadow-md">
+                        Completed
+                      </span>
+                    )}
+                    {isJoined && (
+                      <span className="absolute top-3 right-3 px-3 py-1 rounded-full bg-emerald-600 text-white text-[11px] font-bold flex items-center gap-1 shadow-md">
+                        <Check className="w-3.5 h-3.5" />
+                        <span>Attending</span>
+                      </span>
+                    )}
+                    {isPending && <span className="absolute top-3 right-3 px-3 py-1 rounded-full bg-amber-600 text-white text-[11px] font-bold shadow-md">Awaiting approval</span>}
+                  </div>
 
                 <div className="p-5 space-y-2">
                   <h3 className="font-heading font-bold text-base text-slate-900 leading-snug">
@@ -103,23 +135,24 @@ export function EventsView({ events, joinedEventIds, pendingEventIds = [], onSel
                 </div>
               </div>
 
-              <div className="p-5 pt-0">
-                <button
-                  type="button"
-                  onClick={() => onSelectEvent(evt)}
-                  className={`w-full py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-                    isJoined || isPending
-                      ? 'bg-[#edf7f0] text-[#14533d] hover:bg-[#d8eedf]'
-                      : 'bg-[#124734] hover:bg-[#0c3325] text-white shadow-xs'
-                  }`}
-                >
-                  {isJoined || isPending ? 'View Registration Details' : 'View Details & Join \u2192'}
-                </button>
+                <div className="p-5 pt-0">
+                  <button
+                    type="button"
+                    onClick={() => onSelectEvent(evt)}
+                    className={`w-full py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                      isJoined || isPending
+                        ? 'bg-[#edf7f0] text-[#14533d] hover:bg-[#d8eedf]'
+                        : 'bg-[#124734] hover:bg-[#0c3325] text-white shadow-xs'
+                    }`}
+                  >
+                    {isJoined || isPending ? 'View Registration Details' : 'View Details & Join \u2192'}
+                  </button>
+                </div>
               </div>
-            </div>
-          )
-        })}
-      </div>
+            )
+          })}
+        </div>
+      )}
     </div>
   )
 }

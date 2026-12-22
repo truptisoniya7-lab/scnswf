@@ -45,8 +45,12 @@ export default function PortalLayout() {
 
   // Keep the most recent request from being overwritten by an older response.
   const dashboardRequest = useRef(0)
+  const inFlight = useRef(false)
+  const lastLoadedAt = useRef(0)
   const loadDashboard = useCallback(async (background = false) => {
+    if (background && inFlight.current) return
     const request = ++dashboardRequest.current
+    inFlight.current = true
     if (!background) {
       setIsLoading(true)
       setError(null)
@@ -56,6 +60,7 @@ export default function PortalLayout() {
       if (request === dashboardRequest.current) {
         setData(res)
         setError(null)
+        lastLoadedAt.current = Date.now()
       }
     } catch (err: any) {
       if (request !== dashboardRequest.current || background) return
@@ -66,7 +71,10 @@ export default function PortalLayout() {
         'Unable to load your dashboard. Please make sure you are logged in.'
       setError(msg)
     } finally {
-      if (request === dashboardRequest.current) setIsLoading(false)
+      if (request === dashboardRequest.current) {
+        inFlight.current = false
+        setIsLoading(false)
+      }
     }
   }, [])
 
@@ -77,13 +85,17 @@ export default function PortalLayout() {
   const hasDashboard = data !== null
   useEffect(() => {
     if (!hasDashboard) return
-    const refresh = () => {
-      if (document.visibilityState === 'visible') void loadDashboard(true)
+    const onFocusRefresh = () => {
+      if (document.visibilityState === 'visible' && Date.now() - lastLoadedAt.current > 15_000) {
+        void loadDashboard(true)
+      }
     }
-    window.addEventListener('focus', refresh)
-    const timer = window.setInterval(refresh, 30_000)
+    const timer = window.setInterval(() => {
+      if (document.visibilityState === 'visible') void loadDashboard(true)
+    }, 30_000)
+    window.addEventListener('focus', onFocusRefresh)
     return () => {
-      window.removeEventListener('focus', refresh)
+      window.removeEventListener('focus', onFocusRefresh)
       window.clearInterval(timer)
     }
   }, [hasDashboard, loadDashboard])
@@ -214,11 +226,16 @@ export default function PortalLayout() {
       />
 
       {/* 2. Main Content Area */}
-      <div className="flex-1 flex flex-col min-w-0 lg:ml-64 transition-all">
+      <div className="flex-1 flex flex-col min-w-0 transition-all">
         {/* Topbar */}
         <PortalTopbar
           user={user}
           activeTab={activeTab}
+          stats={stats}
+          upcomingEvents={upcomingEvents}
+          recentActivities={recentActivities}
+          joinedEventIds={joinedEventIds}
+          pendingEventIds={pendingEventIds}
           onOpenMobileMenu={() => setIsMobileSidebarOpen(true)}
           onSelectTab={setActiveTab}
           onLogout={handleLogout}
@@ -257,16 +274,29 @@ export default function PortalLayout() {
 
           {activeTab === 'programs' && <ProgramsView />}
 
-          {activeTab === 'community' && <CommunityView />}
+          {activeTab === 'community' && (
+            <CommunityView
+              onNavigateTab={(tab) => {
+                setActiveTab(tab)
+                window.scrollTo({ top: 0, behavior: 'smooth' })
+              }}
+            />
+          )}
 
-          {activeTab === 'resources' && <ResourcesView />}
+          {activeTab === 'resources' && <ResourcesView onShowToast={showToast} />}
 
           {activeTab === 'settings' && (
-            <ProfileSettingsView user={user} onProfileUpdated={handleProfileUpdated} />
+            <ProfileSettingsView
+              user={user}
+              onProfileUpdated={handleProfileUpdated}
+              onShowToast={showToast}
+            />
           )}
 
           {activeTab === 'help' && (
             <HelpSupportView
+              user={user}
+              onShowToast={showToast}
               onNavigateTab={(tab) => {
                 setActiveTab(tab)
                 window.scrollTo({ top: 0, behavior: 'smooth' })

@@ -6,9 +6,10 @@ import { portalApi, type PortalUser } from '../api/portalApi'
 interface ProfileSettingsViewProps {
   user: PortalUser
   onProfileUpdated: (updatedUser: PortalUser) => void
+  onShowToast?: (type: 'success' | 'error', message: string) => void
 }
 
-export function ProfileSettingsView({ user, onProfileUpdated }: ProfileSettingsViewProps) {
+export function ProfileSettingsView({ user, onProfileUpdated, onShowToast }: ProfileSettingsViewProps) {
   const [name, setName] = useState(user.name || '')
   const [phone, setPhone] = useState(user.phone || '')
   const [isSaving, setIsSaving] = useState(false)
@@ -16,17 +17,27 @@ export function ProfileSettingsView({ user, onProfileUpdated }: ProfileSettingsV
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
+    const trimmedName = name.trim()
+    if (!trimmedName) {
+      const text = 'Full name is required.'
+      setMessage({ type: 'error', text })
+      onShowToast?.('error', text)
+      return
+    }
     setIsSaving(true)
     setMessage(null)
 
     try {
-      const res = await portalApi.updateProfile({ name, phone })
-      onProfileUpdated(res.user)
-      setMessage({ type: 'success', text: 'Profile updated successfully!' })
-      setTimeout(() => setMessage(null), 4000)
+      const res = await portalApi.updateProfile({ name: trimmedName, phone: phone.trim() })
+      const updated = res.user || { ...user, name: trimmedName, phone: phone.trim() }
+      onProfileUpdated(updated)
+      const text = 'Profile updated successfully!'
+      setMessage({ type: 'success', text })
+      onShowToast?.('success', text)
     } catch (err: any) {
       const errMsg = err?.response?.data?.message || err?.message || 'Failed to update profile.'
       setMessage({ type: 'error', text: errMsg })
+      onShowToast?.('error', errMsg)
     } finally {
       setIsSaving(false)
     }
@@ -45,6 +56,7 @@ export function ProfileSettingsView({ user, onProfileUpdated }: ProfileSettingsV
 
       {message && (
         <div
+          role={message.type === 'error' ? 'alert' : 'status'}
           className={`p-4 rounded-2xl flex items-center gap-3 text-xs font-semibold ${
             message.type === 'success'
               ? 'bg-[#edf7f0] text-[#14533d] border border-[#d6ecdc]'
@@ -89,7 +101,9 @@ export function ProfileSettingsView({ user, onProfileUpdated }: ProfileSettingsV
                 <User className="w-4 h-4 text-slate-400 absolute left-3.5 top-3" />
                 <input
                   id="profile-name"
+                  name="full_name"
                   type="text"
+                  autoComplete="name"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   required
@@ -107,6 +121,7 @@ export function ProfileSettingsView({ user, onProfileUpdated }: ProfileSettingsV
                 <Mail className="w-4 h-4 text-slate-400 absolute left-3.5 top-3" />
                 <input
                   id="profile-email"
+                  name="email"
                   type="email"
                   value={user.email}
                   readOnly
@@ -125,7 +140,9 @@ export function ProfileSettingsView({ user, onProfileUpdated }: ProfileSettingsV
                 <Phone className="w-4 h-4 text-slate-400 absolute left-3.5 top-3" />
                 <input
                   id="profile-phone"
+                  name="phone"
                   type="tel"
+                  autoComplete="tel"
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                   className="w-full bg-slate-50 border border-slate-200 rounded-xl pl-10 pr-3 py-2.5 text-xs sm:text-sm text-slate-900 focus:bg-white focus:border-[#14533d] outline-hidden transition-all"
@@ -136,7 +153,13 @@ export function ProfileSettingsView({ user, onProfileUpdated }: ProfileSettingsV
           </div>
 
           {/* Submit */}
-          <div className="pt-4 border-t border-slate-100 flex justify-end">
+          <div className="pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+            {message?.type === 'success' ? (
+              <span role="status" className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#14533d]">
+                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                <span>{message.text}</span>
+              </span>
+            ) : <span />}
             <button
               type="submit"
               disabled={isSaving}

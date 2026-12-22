@@ -3,11 +3,16 @@ import { useState, useRef, useEffect } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { NotificationsDropdown } from './NotificationsDropdown'
 import { ChevronDown, User, Globe, LogOut, Menu, ArrowLeft, Plus } from 'lucide-react'
-import type { PortalUser } from '../api/portalApi'
+import type { PortalUser, PortalStats, PortalEvent, PortalActivity } from '../api/portalApi'
 
 interface PortalTopbarProps {
   activeTab: string
   user: PortalUser
+  stats: PortalStats
+  upcomingEvents: PortalEvent[]
+  recentActivities: PortalActivity[]
+  joinedEventIds: string[]
+  pendingEventIds?: string[]
   onOpenMobileMenu: () => void
   onSelectTab: (tab: string) => void
   onLogout: () => void
@@ -16,6 +21,11 @@ interface PortalTopbarProps {
 export function PortalTopbar({
   user,
   activeTab,
+  stats,
+  upcomingEvents,
+  recentActivities,
+  joinedEventIds,
+  pendingEventIds = [],
   onOpenMobileMenu,
   onSelectTab,
   onLogout,
@@ -74,7 +84,15 @@ export function PortalTopbar({
       <div className="flex items-center gap-2 ml-auto shrink-0">
         <button type="button" className="profile-button profile-button-orange profile-topbar-cta" onClick={() => onSelectTab('events')}><Plus size={16} />Join a Camp</button>
         {/* Notifications */}
-        <NotificationsDropdown />
+        <NotificationsDropdown
+          user={user}
+          stats={stats}
+          upcomingEvents={upcomingEvents}
+          recentActivities={recentActivities}
+          joinedEventIds={joinedEventIds}
+          pendingEventIds={pendingEventIds}
+          onNavigateTab={onSelectTab}
+        />
 
         {/* User Profile Pill */}
         <div className="relative" ref={profileRef}>
