@@ -123,7 +123,7 @@ export const AdminTopbar: React.FC<AdminTopbarProps> = ({
             type="button"
             onClick={onOpenMobile}
             aria-label="Open navigation menu"
-            className="flex md:hidden h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#263D38] bg-[#122526] text-[#8EA39D] hover:text-[#CFCAC0] hover:border-[#D8C3A5]/50 cursor-pointer"
+            className="flex lg:hidden h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#263D38] bg-[#122526] text-[#8EA39D] hover:text-[#CFCAC0] hover:border-[#D8C3A5]/50 cursor-pointer"
           >
             <Menu className="h-5 w-5" />
           </button>

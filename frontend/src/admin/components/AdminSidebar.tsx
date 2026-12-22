@@ -82,7 +82,7 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({
       {/* Mobile Backdrop */}
       {isMobileOpen && (
         <div
-          className="fixed inset-0 z-40 bg-black/75 backdrop-blur-sm md:hidden"
+          className="fixed inset-0 z-40 bg-black/75 backdrop-blur-sm lg:hidden"
           onClick={onCloseMobile}
         />
       )}
@@ -92,7 +92,7 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({
         className={`fixed top-0 bottom-0 left-0 z-40 flex flex-col border-r border-[#263D38] bg-[#0B1D1F] transition-all duration-300 ${
           isCollapsed ? 'w-20' : 'w-64'
         } ${
-          isMobileOpen ? 'translate-x-0' : '-translate-x-full md:translate-x-0'
+          isMobileOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'
         }`}
       >
         {/* Logo / Header */}
@@ -121,7 +121,7 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({
             type="button"
             onClick={onToggleCollapse}
             aria-label="Toggle sidebar collapse"
-            className="hidden md:flex h-7 w-7 items-center justify-center rounded-md border border-[#263D38] bg-[#122526] text-[#8EA39D] hover:text-[#CFCAC0] hover:border-[#D8C3A5]/50 hover:bg-[#1B3633] transition-colors cursor-pointer"
+            className="hidden lg:flex h-7 w-7 items-center justify-center rounded-md border border-[#263D38] bg-[#122526] text-[#8EA39D] hover:text-[#CFCAC0] hover:border-[#D8C3A5]/50 hover:bg-[#1B3633] transition-colors cursor-pointer"
           >
             {isCollapsed ? (
               <ChevronRight className="h-4 w-4" />
