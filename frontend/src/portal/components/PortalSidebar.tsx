@@ -4,7 +4,6 @@ import {
   Tent,
   HeartPulse,
   Users,
-  BookOpen,
   Settings,
   HelpCircle,
   LogOut,
@@ -25,7 +24,6 @@ const navItems = [
   { id: 'events', label: 'Events & Camps', icon: Tent },
   { id: 'programs', label: 'Health Programs', icon: HeartPulse },
   { id: 'community', label: 'Community Impact', icon: Users },
-  { id: 'resources', label: 'Resources & Kits', icon: BookOpen },
   { id: 'settings', label: 'Profile Settings', icon: Settings },
   { id: 'help', label: 'Help & Support', icon: HelpCircle },
 ]

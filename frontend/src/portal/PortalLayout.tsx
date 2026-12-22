@@ -13,7 +13,6 @@ import { ActivitiesView } from './pages/ActivitiesView'
 import { EventsView } from './pages/EventsView'
 import { ProgramsView } from './pages/ProgramsView'
 import { CommunityView } from './pages/CommunityView'
-import { ResourcesView } from './pages/ResourcesView'
 import { ProfileSettingsView } from './pages/ProfileSettingsView'
 import { HelpSupportView } from './pages/HelpSupportView'
 import { AlertCircle, CheckCircle2 } from 'lucide-react'
@@ -282,8 +281,6 @@ export default function PortalLayout() {
               }}
             />
           )}
-
-          {activeTab === 'resources' && <ResourcesView onShowToast={showToast} />}
 
           {activeTab === 'settings' && (
             <ProfileSettingsView

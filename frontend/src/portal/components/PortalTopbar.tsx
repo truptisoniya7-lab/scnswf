@@ -31,7 +31,7 @@ export function PortalTopbar({
   onLogout,
 }: PortalTopbarProps) {
   const navigate = useNavigate()
-  const titles: Record<string, string> = { dashboard: 'Dashboard', activities: 'My Activities', events: 'Events & Camps', programs: 'Health Programs', community: 'Community Impact', resources: 'Resources & Kits', settings: 'Profile Settings', help: 'Help & Support' }
+  const titles: Record<string, string> = { dashboard: 'Dashboard', activities: 'My Activities', events: 'Events & Camps', programs: 'Health Programs', community: 'Community Impact', settings: 'Profile Settings', help: 'Help & Support' }
   const [isProfileOpen, setIsProfileOpen] = useState(false)
   const profileRef = useRef<HTMLDivElement>(null)
 
