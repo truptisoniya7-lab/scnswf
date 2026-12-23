@@ -27,6 +27,22 @@ const BENEFICIARY_STORIES = [
     location: "Bhubaneswar",
     tag: "Hygiene Outreach",
   },
+  {
+    quote:
+      "Before SCNSWF's health camp, I never had a proper check-up. They diagnosed my blood pressure early and provided medicines. Now I feel hopeful.",
+    author: "Lakshmi Devi",
+    role: "Rural Beneficiary",
+    location: "Puri",
+    tag: "Health Camp",
+  },
+  {
+    quote:
+      "The menstrual hygiene session at my college was eye-opening. I learned sustainable practices and now I'm more confident about my health.",
+    author: "Rohan S.",
+    role: "Student",
+    location: "Bhubaneswar",
+    tag: "Menstrual Hygiene",
+  },
 ]
 
 export default function BeneficiaryStories({ showArchiveLink = false }: { showArchiveLink?: boolean }) {
@@ -41,11 +57,11 @@ export default function BeneficiaryStories({ showArchiveLink = false }: { showAr
             description="Voices from rural mothers, elders, and youth we serve."
           />
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="flex flex-wrap justify-center gap-6">
             {BENEFICIARY_STORIES.map((story) => (
               <div
                 key={story.author}
-                className="p-6 sm:p-7 rounded-2xl border border-slate-200 bg-[#fcfefd] flex flex-col justify-between shadow-xs hover:shadow-md transition-shadow"
+                className="w-full md:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)] p-6 sm:p-7 rounded-2xl border border-slate-200 bg-[#fcfefd] flex flex-col justify-between shadow-xs hover:shadow-md transition-shadow"
               >
                 <div>
                   <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
