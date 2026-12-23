@@ -4,11 +4,33 @@ import { Link } from "react-router-dom"
 import {
   Heart, MapPin, ArrowRight, Activity,
   Baby, GraduationCap, Megaphone, Droplets, HandHeart,
-  Stethoscope, CheckCircle2, RefreshCw, AlertCircle, Wifi
+  Stethoscope, CheckCircle2, RefreshCw, AlertCircle, Wifi,
+  TestTube, Pill, TrendingUp
 } from "lucide-react"
 import { ImagePlaceholder } from "../components/ui/ImagePlaceholder"
 import { usePrograms } from "../hooks/usePrograms"
 import type { Program } from "../types"
+
+const SERVICE_OVERVIEW = [
+  { icon: Stethoscope, title: "Medical Consultations", description: "Free consultations by qualified doctors", iconStyle: "bg-blue-100 text-blue-600" },
+  { icon: TestTube, title: "Diagnostic Tests", description: "Basic blood pressure, sugar, fever detection", iconStyle: "bg-emerald-100 text-emerald-600" },
+  { icon: Pill, title: "Medicine Distribution", description: "Free medicines for common ailments", iconStyle: "bg-purple-100 text-purple-600" },
+  { icon: GraduationCap, title: "Health Education", description: "Awareness sessions on hygiene & prevention", iconStyle: "bg-orange-100 text-orange-600" },
+]
+
+const AREAS_COVERED = [
+  "Rural blocks across Odisha",
+  "Urban slum clusters in Bhubaneswar",
+  "Remote tribal hamlets",
+  "Coastal fishing communities",
+]
+
+const IMPACT_ACHIEVED = [
+  "Thousands of beneficiaries reached annually",
+  "Significant reduction in preventable illnesses",
+  "Increased health awareness in communities",
+  "Strengthened referral linkages with hospitals",
+]
 
 /* ── Fallback Program Data ── */
 interface ProgramDisplayItem {
@@ -450,6 +472,52 @@ export default function Programs() {
               </motion.div>
             ))}
           </AnimatePresence>
+        </div>
+      </section>
+
+      {/* ── Organization-wide services and reach ── */}
+      <section aria-labelledby="our-services-heading" className="py-14 md:py-20 bg-white border-t border-slate-200">
+        <div className="container-custom">
+          <h2 id="our-services-heading" className="font-display text-2xl sm:text-3xl font-bold text-center text-slate-900 mb-8 sm:mb-10">
+            Our Services
+          </h2>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+            {SERVICE_OVERVIEW.map(({ icon: Icon, title, description, iconStyle }) => (
+              <article key={title} className="flex flex-col items-center rounded-2xl bg-slate-50 border border-slate-100 p-6 sm:p-7 text-center">
+                <div className={`w-14 h-14 sm:w-16 sm:h-16 rounded-2xl flex items-center justify-center mb-4 ${iconStyle}`}>
+                  <Icon size={28} aria-hidden="true" />
+                </div>
+                <h3 className="font-display font-bold text-base sm:text-lg text-slate-900 mb-2">{title}</h3>
+                <p className="text-sm leading-relaxed text-slate-600">{description}</p>
+              </article>
+            ))}
+          </div>
+
+          <div className="mt-8 sm:mt-12 grid grid-cols-1 lg:grid-cols-2 gap-5 sm:gap-8">
+            <article className="rounded-2xl bg-[#f0f7f4] p-6 sm:p-8">
+              <h3 className="font-display text-xl font-bold text-slate-900 mb-5">Areas Covered</h3>
+              <ul className="space-y-3.5">
+                {AREAS_COVERED.map(area => (
+                  <li key={area} className="flex items-start gap-3 text-sm sm:text-base text-slate-700 leading-relaxed">
+                    <CheckCircle2 size={19} aria-hidden="true" className="mt-0.5 shrink-0 text-emerald-700" />
+                    <span>{area}</span>
+                  </li>
+                ))}
+              </ul>
+            </article>
+            <article className="rounded-2xl bg-[#fdf5ef] p-6 sm:p-8">
+              <h3 className="font-display text-xl font-bold text-slate-900 mb-5">Impact Achieved</h3>
+              <ul className="space-y-3.5">
+                {IMPACT_ACHIEVED.map(impact => (
+                  <li key={impact} className="flex items-start gap-3 text-sm sm:text-base text-slate-700 leading-relaxed">
+                    <TrendingUp size={19} aria-hidden="true" className="mt-0.5 shrink-0 text-orange-600" />
+                    <span>{impact}</span>
+                  </li>
+                ))}
+              </ul>
+            </article>
+          </div>
         </div>
       </section>
 
