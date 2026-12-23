@@ -3,7 +3,7 @@ import { Link } from "react-router-dom"
 import {
   Heart, Target, Eye, Star, Users,
   ArrowRight, CheckCircle2, Shield, FileText, Stethoscope,
-  Baby
+  Baby, Calendar
 } from "lucide-react"
 import { ImagePlaceholder } from "../components/ui/ImagePlaceholder"
 
@@ -23,7 +23,7 @@ const TIMELINE = [
   {
     year: "2022",
     title: "Foundation Incorporation",
-    desc: "Registered as a Section 8 non-profit in Bhubaneswar, Odisha.",
+    desc: "Registered on 21st June 2022 as a Section 8 non-profit in Bhubaneswar, Odisha.",
   },
   {
     year: "2023",
@@ -72,8 +72,8 @@ const LEADERSHIP = [
 ]
 
 const CERTIFICATIONS = [
-  { label: "Section 8 Non-Profit", desc: "Incorporated under Companies Act, 2013 (Govt. of India)." },
-  { label: "ROC Cuttack Registered", desc: "MCA registered (CIN: U85300OR2022NPL040087)." },
+  { label: "Section 8 Non-Profit", desc: "Incorporated 21st June 2022 under Companies Act, 2013 (Govt. of India)." },
+  { label: "ROC Cuttack Registered", desc: "MCA registered (CIN: U85300OR2022NPL040040)." },
   { label: "Charitable Welfare Mandate", desc: "Focused on primary healthcare, child hygiene, and welfare." },
   { label: "Statutory Reporting", desc: "Regular independent CA audits and statutory filings." },
 ]
@@ -151,9 +151,12 @@ export default function About() {
                 initial="hidden"
                 animate="visible"
                 custom={1}
-                className="font-display text-4xl sm:text-5xl font-extrabold text-white leading-tight mb-5"
+                className="font-display text-4xl sm:text-5xl font-extrabold text-white leading-tight mb-4"
               >
                 About <span className="text-gradient">SCNSWF</span>
+                <span className="block text-xl sm:text-2xl font-bold text-teal-100/95 mt-2 leading-snug">
+                  Leading Healthcare NGO in Rural &amp; Urban Odisha
+                </span>
               </motion.h1>
 
               <motion.p
@@ -161,10 +164,12 @@ export default function About() {
                 initial="hidden"
                 animate="visible"
                 custom={2}
-                className="text-base sm:text-lg leading-relaxed mb-6 font-normal"
+                className="text-base sm:text-lg leading-relaxed mb-5 font-normal max-w-2xl"
                 style={{ color: "rgba(255,255,255,0.85)" }}
               >
-                Grassroots healthcare, maternal wellness, and livelihood support across Odisha.
+                A registered Section 8 healthcare NGO in India working to make quality healthcare and
+                hygiene awareness accessible to all—especially among rural and urban underprivileged
+                communities through sustainable healthcare initiatives.
               </motion.p>
 
               <motion.div
@@ -172,6 +177,53 @@ export default function About() {
                 initial="hidden"
                 animate="visible"
                 custom={3}
+                className="flex flex-wrap gap-2.5 mb-6"
+              >
+                <span
+                  className="inline-flex items-center gap-1.5 text-xs sm:text-sm px-3 py-1.5 rounded-lg border text-white/95"
+                  style={{
+                    background: "rgba(255,255,255,0.1)",
+                    borderColor: "rgba(255,255,255,0.2)",
+                    backdropFilter: "blur(8px)",
+                  }}
+                >
+                  <Calendar size={14} className="text-teal-200 shrink-0" />
+                  <span className="font-semibold text-white">Founded:</span>
+                  <span>21st June 2022</span>
+                </span>
+                <a
+                  href="#compliance"
+                  className="inline-flex items-center gap-1.5 text-xs sm:text-sm px-3 py-1.5 rounded-lg border text-white/95 hover:bg-white/15 transition-colors"
+                  style={{
+                    background: "rgba(255,255,255,0.1)",
+                    borderColor: "rgba(255,255,255,0.2)",
+                    backdropFilter: "blur(8px)",
+                  }}
+                >
+                  <Shield size={14} className="text-teal-200 shrink-0" />
+                  <span className="font-semibold text-white">Registration:</span>
+                  <span className="underline underline-offset-2 decoration-white/60">Section 8 Company</span>
+                </a>
+                <a
+                  href="#compliance"
+                  className="inline-flex items-center gap-1.5 text-xs sm:text-sm px-3 py-1.5 rounded-lg border text-white/95 hover:bg-white/15 transition-colors"
+                  style={{
+                    background: "rgba(255,255,255,0.1)",
+                    borderColor: "rgba(255,255,255,0.2)",
+                    backdropFilter: "blur(8px)",
+                  }}
+                >
+                  <FileText size={14} className="text-teal-200 shrink-0" />
+                  <span className="font-semibold text-white">CIN:</span>
+                  <span className="underline underline-offset-2 decoration-white/60 font-mono text-xs sm:text-[13px]">U85300OR2022NPL040040</span>
+                </a>
+              </motion.div>
+
+              <motion.div
+                variants={fadeUp}
+                initial="hidden"
+                animate="visible"
+                custom={4}
                 className="flex flex-wrap gap-3"
               >
                 <Link to="/programs" className="btn btn-accent">
@@ -371,7 +423,7 @@ export default function About() {
       </section>
 
       {/* ── Compliance & Legal Framework ── */}
-      <section className="py-14 md:py-18 bg-slate-50 border-t border-slate-200">
+      <section id="compliance" className="scroll-mt-20 py-14 md:py-18 bg-slate-50 border-t border-slate-200">
         <div className="container-custom max-w-4xl">
           <div className="text-center mb-10">
             <span className="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full text-teal-800 bg-teal-100/70 inline-block mb-2">
